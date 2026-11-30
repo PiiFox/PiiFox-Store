@@ -13,6 +13,8 @@
 {%- assign cart_has_keyboard = false -%}
 {%- assign keycaps_count = 0 -%}
 {%- assign keycaps_total_price = 0 -%}
+{%- assign keycaps_disc_85_total = 0 -%}
+{%- assign keycaps_disc_90_total = 0 -%}
 {%- assign keycaps_discount_total = 0 -%}
 
 {%- for ci in cart.items -%}
@@ -34,18 +36,25 @@
   {%- if ci_t == 'keycaps' or ci_t == 'keycap' or ci_title contains 'keycap' or ci.product.tags contains 'keycaps' or ci.product.tags contains 'Keycaps' -%}
     {%- unless ci_title contains 'puller' or ci_title contains 'installation' or ci_title contains 'service' or ci_h contains 'puller' or ci_h contains 'installation' -%}
       {%- assign keycaps_count = keycaps_count | plus: ci.quantity -%}
+      {%- assign item_orig_unit = ci.original_price | default: ci.final_price -%}
       {%- assign item_lp = ci.original_line_price | default: ci.final_line_price -%}
       {%- assign keycaps_total_price = keycaps_total_price | plus: item_lp -%}
+      {%- assign item_unit_85 = item_orig_unit | times: 0.85 | round -%}
+      {%- assign item_line_85 = item_unit_85 | times: ci.quantity -%}
+      {%- assign keycaps_disc_85_total = keycaps_disc_85_total | plus: item_line_85 -%}
+      {%- assign item_unit_90 = item_orig_unit | times: 0.9 | round -%}
+      {%- assign item_line_90 = item_unit_90 | times: ci.quantity -%}
+      {%- assign keycaps_disc_90_total = keycaps_disc_90_total | plus: item_line_90 -%}
     {%- endunless -%}
   {%- endif -%}
 {%- endfor -%}
 
 {%- assign keycaps_discount_active = false -%}
 {%- if cart_has_keyboard and keycaps_count > 0 -%}
-  {%- assign keycaps_discount_total = keycaps_total_price | times: 0.15 | round -%}
+  {%- assign keycaps_discount_total = keycaps_total_price | minus: keycaps_disc_85_total -%}
   {%- assign keycaps_discount_active = true -%}
 {%- elsif cart_has_keyboard == false and keycaps_count >= 2 -%}
-  {%- assign keycaps_discount_total = keycaps_total_price | times: 0.10 | round -%}
+  {%- assign keycaps_discount_total = keycaps_total_price | minus: keycaps_disc_90_total -%}
   {%- assign keycaps_discount_active = true -%}
 {%- else -%}
   {%- assign keycaps_discount_total = 0 -%}

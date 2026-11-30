@@ -70,6 +70,8 @@
               {%- assign cart_has_keyboard = false -%}
               {%- assign keycaps_count = 0 -%}
               {%- assign keycaps_total_price = 0 -%}
+              {%- assign keycaps_disc_85_total = 0 -%}
+              {%- assign keycaps_disc_90_total = 0 -%}
               {%- assign keycaps_discount_total = 0 -%}
               {%- for ci in cart.items -%}
                 {%- assign ci_t = ci.product.type | downcase -%}
@@ -83,29 +85,36 @@
                 {%- if ci_t == 'keycaps' or ci_t == 'keycap' or ci_title contains 'keycap' or ci.product.tags contains 'keycaps' or ci.product.tags contains 'Keycaps' -%}
                   {%- unless ci_title contains 'puller' or ci_title contains 'installation' or ci_title contains 'service' or ci_h contains 'puller' or ci_h contains 'installation' -%}
                     {%- assign keycaps_count = keycaps_count | plus: ci.quantity -%}
+                    {%- assign item_orig_unit = ci.original_price | default: ci.final_price -%}
                     {%- assign item_lp = ci.original_line_price | default: ci.final_line_price -%}
                     {%- assign keycaps_total_price = keycaps_total_price | plus: item_lp -%}
+                    {%- assign item_unit_85 = item_orig_unit | times: 0.85 | round -%}
+                    {%- assign item_line_85 = item_unit_85 | times: ci.quantity -%}
+                    {%- assign keycaps_disc_85_total = keycaps_disc_85_total | plus: item_line_85 -%}
+                    {%- assign item_unit_90 = item_orig_unit | times: 0.9 | round -%}
+                    {%- assign item_line_90 = item_unit_90 | times: ci.quantity -%}
+                    {%- assign keycaps_disc_90_total = keycaps_disc_90_total | plus: item_line_90 -%}
                   {%- endunless -%}
                 {%- endif -%}
               {%- endfor -%}
               {%- if cart_has_keyboard and keycaps_count > 0 -%}
-                {%- assign keycaps_discount_total = keycaps_total_price | times: 0.15 | round -%}
+                {%- assign keycaps_discount_total = keycaps_total_price | minus: keycaps_disc_85_total -%}
               {%- elsif cart_has_keyboard == false and keycaps_count >= 2 -%}
-                {%- assign keycaps_discount_total = keycaps_total_price | times: 0.1 | round -%}
+                {%- assign keycaps_discount_total = keycaps_total_price | minus: keycaps_disc_90_total -%}
               {%- endif -%}
 
               <div class="cart__item-sub cart__item-row">
                 <div class="ajaxcart__subtotal">{{ 'cart.general.total' | t }}</div>
-                <div data-subtotal>
+                <div data-subtotal data-orig-subtotal="{{ cart.original_total_price }}">
                   {%- if keycaps_discount_total > 0 -%}
                     <small style="text-decoration: line-through; color: #888; font-size: 13px; font-weight: 400; margin-right: 6px;">
-                      {{ cart.total_price | money }}
+                      {{ cart.original_total_price | money }}
                     </small>
                     <span style="color: #0A6830; font-weight: 700; font-size: 16px;">
-                      {{ cart.total_price | minus: keycaps_discount_total | money }}
+                      {{ cart.original_total_price | minus: keycaps_discount_total | money }}
                     </span>
                   {%- else -%}
-                    {{ cart.total_price | money }}
+                    {{ cart.original_total_price | money }}
                   {%- endif -%}
                 </div>
               </div>
@@ -223,11 +232,22 @@
           return { matchesKb, matchesKc, isService };
         }
 
+        function getCanonicalCartItems() {
+          const drawerItems = document.querySelectorAll('#CartDrawer .cart__item');
+          const pageItems = document.querySelectorAll('#CartPageForm .cart__item');
+          if (pageItems.length > 0) return pageItems;
+          if (drawerItems.length > 0) return drawerItems;
+          return document.querySelectorAll('.cart__item');
+        }
+
         function scanCartBundle() {
-          const itemEls = document.querySelectorAll('.cart__item');
+          const itemEls = getCanonicalCartItems();
           let hasKeyboard = false;
           let hasKeycap = false;
+          let totalOrigPriceCents = 0;
           let keycapsTotalPriceCents = 0;
+          let keycapsDisc85TotalCents = 0;
+          let keycapsDisc90TotalCents = 0;
           let keycapsCount = 0;
           let totalItems = 0;
 
@@ -235,10 +255,10 @@
             totalItems++;
             const { matchesKb, matchesKc } = classifyCartItem(el);
 
-            // 获取商品行价格 (cents)
+            // 获取商品行原价 (cents)
             let linePrice = parseFloat(el.getAttribute('data-line-price'));
             if (isNaN(linePrice) || linePrice <= 0) {
-              const priceText = el.querySelector('.cart__price, .cart__item-price')?.textContent || '';
+              const priceText = el.querySelector('.cart__price--strikethrough, .cart__price, .cart__item-price')?.textContent || '';
               const match = priceText.match(/[\d,.]+/);
               if (match) {
                 linePrice = parseFloat(match[0].replace(/,/g, '')) * 100;
@@ -256,11 +276,21 @@
             }
             if (isNaN(itemQty) || itemQty <= 0) itemQty = 1;
 
+            // 获取单品原价 (cents)
+            let unitPrice = parseFloat(el.getAttribute('data-item-price'));
+            if (isNaN(unitPrice) || unitPrice <= 0) {
+              unitPrice = itemQty > 0 ? Math.round(linePrice / itemQty) : linePrice;
+            }
+
+            totalOrigPriceCents += linePrice;
+
             if (matchesKb) hasKeyboard = true;
             if (matchesKc) {
               hasKeycap = true;
               keycapsCount += itemQty;
               keycapsTotalPriceCents += linePrice;
+              keycapsDisc85TotalCents += Math.round(unitPrice * 0.85) * itemQty;
+              keycapsDisc90TotalCents += Math.round(unitPrice * 0.9) * itemQty;
             }
           });
 
@@ -277,19 +307,20 @@
             discountRatio = 0.85;
             discountCode = 'KEYCAP15';
             if (hasKeycap) {
-              discountAmountCents = Math.round(keycapsTotalPriceCents * 0.15);
+              discountAmountCents = Math.max(0, keycapsTotalPriceCents - keycapsDisc85TotalCents);
             }
           } else if (hasKeycap && keycapsCount >= 2) {
             discountMode = 'keycap';
             discountRatio = 0.9;
             discountCode = 'KEYCAP10';
-            discountAmountCents = Math.round(keycapsTotalPriceCents * 0.1);
+            discountAmountCents = Math.max(0, keycapsTotalPriceCents - keycapsDisc90TotalCents);
           }
 
           return {
             hasKeyboard,
             hasKeycap,
             keycapsCount,
+            totalOrigPriceCents,
             keycapsTotalPriceCents,
             discountMode,
             discountRatio,
@@ -360,7 +391,7 @@
         function updateBundleUI() {
           syncCustomKeycapsNotice();
           const bundleState = scanCartBundle();
-          const { hasKeyboard, hasKeycap, discountMode, discountRatio, discountCode, discountAmountCents } = bundleState;
+          const { hasKeyboard, hasKeycap, discountMode, discountRatio, discountCode, discountAmountCents, totalOrigPriceCents } = bundleState;
           const itemEls = document.querySelectorAll('.cart__item');
           const subtotalEls = document.querySelectorAll('[data-subtotal]');
 
@@ -440,7 +471,11 @@
                   if (match) linePrice = parseFloat(match[0].replace(/,/g, '')) * 100;
                 }
                 if (linePrice > 0) {
-                  const discPrice = Math.round(linePrice * discountRatio);
+                  const itemPrice = parseFloat(el.getAttribute('data-item-price'));
+                  const itemQty = parseInt(el.getAttribute('data-item-quantity'), 10) || 1;
+                  const discPrice = (!isNaN(itemPrice) && itemPrice > 0)
+                    ? Math.round(itemPrice * discountRatio) * itemQty
+                    : Math.round(linePrice * discountRatio);
                   const discountColor = '#107a44';
                   priceCol.innerHTML = `
                     <small class="cart__price cart__price--strikethrough" style="text-decoration: line-through; color: #999; margin-right: 6px;">
@@ -460,15 +495,30 @@
               }
             });
 
-            // 底部 Subtotal / Total 划线并展示折后总价
+            // 底部 Subtotal / Total 划线并展示折后总价（始终基于未打折原价计算，避免叠加扣减）
             let origTotalCents = 0;
-            const cartItemsEl = document.querySelector('.cart__items');
-            if (cartItemsEl && cartItemsEl.getAttribute('data-cart-subtotal')) {
-              origTotalCents = parseFloat(cartItemsEl.getAttribute('data-cart-subtotal'));
+            const ajaxCartItemsEl = document.querySelector('.cart__items[data-cart-subtotal]');
+            if (ajaxCartItemsEl && ajaxCartItemsEl.getAttribute('data-cart-subtotal')) {
+              origTotalCents = parseFloat(ajaxCartItemsEl.getAttribute('data-cart-subtotal'));
+            }
+            if ((!origTotalCents || isNaN(origTotalCents)) && totalOrigPriceCents > 0) {
+              origTotalCents = totalOrigPriceCents;
+            }
+            if (!origTotalCents || isNaN(origTotalCents)) {
+              const ssrProductsEl = document.querySelector('[data-products][data-cart-subtotal]');
+              if (ssrProductsEl && ssrProductsEl.getAttribute('data-cart-subtotal')) {
+                origTotalCents = parseFloat(ssrProductsEl.getAttribute('data-cart-subtotal'));
+              }
             }
 
             subtotalEls.forEach(subtotalEl => {
               let currentOrig = origTotalCents;
+              if (!currentOrig || isNaN(currentOrig)) {
+                const attrOrig = parseFloat(subtotalEl.getAttribute('data-orig-subtotal'));
+                if (!isNaN(attrOrig) && attrOrig > 0) {
+                  currentOrig = attrOrig;
+                }
+              }
               if (!currentOrig || isNaN(currentOrig)) {
                 const match = subtotalEl.textContent.match(/[\d,.]+/);
                 if (match) currentOrig = parseFloat(match[0].replace(/,/g, '')) * 100;
@@ -524,14 +574,28 @@
             });
 
             let origTotalCents = 0;
-            const cartItemsEl = document.querySelector('.cart__items');
-            if (cartItemsEl && cartItemsEl.getAttribute('data-cart-subtotal')) {
-              origTotalCents = parseFloat(cartItemsEl.getAttribute('data-cart-subtotal'));
+            const ajaxCartItemsEl = document.querySelector('.cart__items[data-cart-subtotal]');
+            if (ajaxCartItemsEl && ajaxCartItemsEl.getAttribute('data-cart-subtotal')) {
+              origTotalCents = parseFloat(ajaxCartItemsEl.getAttribute('data-cart-subtotal'));
+            }
+            if ((!origTotalCents || isNaN(origTotalCents)) && totalOrigPriceCents > 0) {
+              origTotalCents = totalOrigPriceCents;
+            }
+            if (!origTotalCents || isNaN(origTotalCents)) {
+              const ssrProductsEl = document.querySelector('[data-products][data-cart-subtotal]');
+              if (ssrProductsEl && ssrProductsEl.getAttribute('data-cart-subtotal')) {
+                origTotalCents = parseFloat(ssrProductsEl.getAttribute('data-cart-subtotal'));
+              }
             }
             subtotalEls.forEach(subtotalEl => {
               subtotalEl.removeAttribute('data-original-html');
-              if (origTotalCents > 0) {
-                subtotalEl.innerHTML = formatMoney(origTotalCents);
+              let restoreCents = origTotalCents;
+              if (!restoreCents || isNaN(restoreCents)) {
+                const attrOrig = parseFloat(subtotalEl.getAttribute('data-orig-subtotal'));
+                if (!isNaN(attrOrig) && attrOrig > 0) restoreCents = attrOrig;
+              }
+              if (restoreCents > 0) {
+                subtotalEl.innerHTML = formatMoney(restoreCents);
               } else {
                 const compEl = subtotalEl.querySelector('small');
                 if (compEl) {

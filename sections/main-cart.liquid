@@ -39,10 +39,12 @@
     <form action="{{ routes.cart_url }}" method="post" novalidate data-location="page" id="CartPageForm">
       <div class="cart__page">
         <div class="cart__page-col">
-          <div data-products>
+          <div data-products data-cart-subtotal="{{ cart.original_total_price }}">
             {%- assign cart_has_keyboard = false -%}
             {%- assign keycaps_count = 0 -%}
             {%- assign keycaps_total_price = 0 -%}
+            {%- assign keycaps_disc_85_total = 0 -%}
+            {%- assign keycaps_disc_90_total = 0 -%}
             {%- assign keycaps_discount_total = 0 -%}
             {%- for ci in cart.items -%}
               {%- assign ci_t = ci.product.type | downcase -%}
@@ -56,17 +58,24 @@
               {%- if ci_t == 'keycaps' or ci_t == 'keycap' or ci_title contains 'keycap' or ci.product.tags contains 'keycaps' or ci.product.tags contains 'Keycaps' -%}
                 {%- unless ci_title contains 'puller' or ci_title contains 'installation' or ci_title contains 'service' or ci_h contains 'puller' or ci_h contains 'installation' -%}
                   {%- assign keycaps_count = keycaps_count | plus: ci.quantity -%}
+                  {%- assign item_orig_unit = ci.original_price | default: ci.final_price -%}
                   {%- assign item_lp = ci.original_line_price | default: ci.final_line_price -%}
                   {%- assign keycaps_total_price = keycaps_total_price | plus: item_lp -%}
+                  {%- assign item_unit_85 = item_orig_unit | times: 0.85 | round -%}
+                  {%- assign item_line_85 = item_unit_85 | times: ci.quantity -%}
+                  {%- assign keycaps_disc_85_total = keycaps_disc_85_total | plus: item_line_85 -%}
+                  {%- assign item_unit_90 = item_orig_unit | times: 0.9 | round -%}
+                  {%- assign item_line_90 = item_unit_90 | times: ci.quantity -%}
+                  {%- assign keycaps_disc_90_total = keycaps_disc_90_total | plus: item_line_90 -%}
                 {%- endunless -%}
               {%- endif -%}
             {%- endfor -%}
             {%- assign keycaps_discount_active = false -%}
             {%- if cart_has_keyboard and keycaps_count > 0 -%}
-              {%- assign keycaps_discount_total = keycaps_total_price | times: 0.15 | round -%}
+              {%- assign keycaps_discount_total = keycaps_total_price | minus: keycaps_disc_85_total -%}
               {%- assign keycaps_discount_active = true -%}
             {%- elsif cart_has_keyboard == false and keycaps_count >= 2 -%}
-              {%- assign keycaps_discount_total = keycaps_total_price | times: 0.1 | round -%}
+              {%- assign keycaps_discount_total = keycaps_total_price | minus: keycaps_disc_90_total -%}
               {%- assign keycaps_discount_active = true -%}
             {%- endif -%}
             {%- assign cart_has_custom_keyboard = false -%}
@@ -152,16 +161,16 @@
 
             <div class="cart__item-sub cart__item-row">
               <div>{{ 'cart.general.subtotal' | t }}</div>
-              <div data-subtotal>
+              <div data-subtotal data-orig-subtotal="{{ cart.original_total_price }}">
                 {%- if keycaps_discount_total > 0 -%}
                   <small style="text-decoration: line-through; color: #888; font-size: 13px; font-weight: 400; margin-right: 6px;">
-                    {{ cart.total_price | money }}
+                    {{ cart.original_total_price | money }}
                   </small>
                   <span style="color: #0A6830; font-weight: 700; font-size: 16px;">
-                    {{ cart.total_price | minus: keycaps_discount_total | money }}
+                    {{ cart.original_total_price | minus: keycaps_discount_total | money }}
                   </span>
                 {%- else -%}
-                  {{ cart.total_price | money }}
+                  {{ cart.original_total_price | money }}
                 {%- endif -%}
               </div>
             </div>
