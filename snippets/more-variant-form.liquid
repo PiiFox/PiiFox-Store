@@ -188,7 +188,7 @@
             <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
             <line x1="7" y1="7" x2="7.01" y2="7"></line>
           </svg>
-          <span>Pair a keyboard with keycaps to get <strong>20% off keycaps.</strong></span>
+          <span>Pair a keyboard with keycaps to get <strong>15% off keycaps.</strong></span>
         </div>
       {%- else -%}
         <div class="bundle-promo-overlay__badge bundle-promo-overlay__badge--pink">DOUBLE YOUR STYLE</div>
@@ -2654,10 +2654,10 @@
           let totalDiscounted = basePrice * mainQty;
 
           if (isKeyboardPage) {
-            // 键盘 + 键帽：所有键帽 8 折（KEYCAP20）
+            // 键盘 + 键帽：所有键帽 85 折（KEYCAP15）
             selectedItems.forEach(item => {
               totalOriginal += item.orig;
-              totalDiscounted += item.isKeycap ? Math.round(item.orig * 0.8) : item.orig;
+              totalDiscounted += item.isKeycap ? Math.round(item.orig * 0.85) : item.orig;
             });
           } else if (isKeycapPage) {
             // 键帽满 2 套及以上：所有键帽 9 折（KEYCAP10），包含当前键帽本身
