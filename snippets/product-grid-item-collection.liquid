@@ -171,7 +171,7 @@ Arguments
       {% endstyle %}
       <div class="grid-product__meta">
         <div>
-        <a href="{{ product.url | within: collection }}" class="grid-product__title grid-product__title--{{ settings.type_product_style }} notranslate">{{ product.title }}</a>
+        <a href="{{ product.url }}" class="grid-product__title grid-product__title--{{ settings.type_product_style }} notranslate">{{ product.title }}</a>
         <div class="pro_parameter">{{ product.metafields.custom.parameter }}</div>
         </div>
         {%- if settings.vendor_enable -%}
@@ -264,7 +264,7 @@ Arguments
               -%}
 
               <a
-                href="{{ variant.url | within: collection }}"
+                href="{{ variant.url }}"
                 class="color-swatch color-swatch--small color-swatch--{{ value | handle }}{% if variant.image %} color-swatch--with-image{% endif %}"
                 {% if variant.image %}
                   data-variant-id="{{ variant.id }}"

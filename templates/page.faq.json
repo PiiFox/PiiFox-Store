@@ -60,7 +60,7 @@
             "title": "Track Order",
             "text": "",
             "button_label": "",
-            "button_link": "shopify://pages/order-tracking"
+            "button_link": "shopify://pages/track-status"
           }
         },
         "1659801121f3574418-1": {
@@ -72,7 +72,7 @@
             "title": "Download free user quides forall of our products",
             "text": "",
             "button_label": "",
-            "button_link": "shopify://pages/product-registration"
+            "button_link": "shopify://pages/download-center"
           }
         },
         "1659801121f3574418-2": {

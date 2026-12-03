@@ -177,13 +177,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           {% if collection.handle == 'mice' or request.path contains '/collections/mice' %}
             <script>window.location.replace('/');</script>
           {% endif %}
-          {% if request.page_type != 'product' and request.page_type != 'collection' and request.page_type != 'article' %}
-            <h1 style="display: none;">PIIFOX | Mechanical Keyboards, Gaming Mice & PC Accessories. </h1>
-          {% elsif request.page_type == 'collection' %}
-            <h1 style="display: none;">PIIFOX | {{ collection.title }}</h1>
-          {% elsif request.page_type == 'article' %}
-            <h1 style="display: none;">PIIFOX | {{ article.title }}</h1>
-          {% endif %}
           <!-- LayoutHub-Workspace-Start -->
           {{ content_for_layout }}
           <!-- LayoutHub-Workspace-End -->

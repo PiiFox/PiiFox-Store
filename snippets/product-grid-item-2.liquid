@@ -163,7 +163,7 @@ Arguments
       </div>
   </a>
       <div class="grid-product__meta">
-        <a href="{{ product.url | within: collection }}" class="grid-product__title grid-product__title--{{ settings.type_product_style }}">{{ product.title }}</a>
+        <a href="{{ product.url }}" class="grid-product__title grid-product__title--{{ settings.type_product_style }}">{{ product.title }}</a>
         {%- if settings.vendor_enable -%}
           <div class="grid-product__vendor">{{ product.vendor }}</div>
         {%- endif -%}
@@ -219,7 +219,7 @@ Arguments
           {%- endif -%}
         </div>
         <div class="bottom_btn">
-          <a href="{{ product.url | within: collection }}" class="sn_btn">Shop Now</a>
+          <a href="{{ product.url }}" class="sn_btn">Shop Now</a>
         </div>
       </div>
   
@@ -258,7 +258,7 @@ Arguments
               -%}
 
               <a
-                href="{{ variant.url | within: collection }}"
+                href="{{ variant.url }}"
                 class="color-swatch color-swatch--small color-swatch--{{ value | handle }}{% if variant.image %} color-swatch--with-image{% endif %}"
                 {% if variant.image %}
                   data-variant-id="{{ variant.id }}"

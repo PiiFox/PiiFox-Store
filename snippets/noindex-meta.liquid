@@ -2,7 +2,7 @@
   assign is_noindex = false
   assign canonical_href = canonical_url
 
-  assign noindex_page_handles = 'privacy-policy,terms-of-service,refund-policy,warranty-return-policy,shipping-policy,access-denied' | split: ','
+  assign noindex_page_handles = 'access-denied' | split: ','
   assign noindex_policy_urls = '/policies/privacy-policy,/policies/terms-of-service,/policies/refund-policy,/policies/shipping-policy' | split: ','
 
   if request.page_type == 'page' and noindex_page_handles contains page.handle
@@ -22,8 +22,6 @@
   endif
 
   if request.page_type == 'collection'
-    assign canonical_href = collection.url | prepend: request.origin
-
     assign has_active_filter = false
 
     for filter in collection.filters
@@ -42,16 +40,16 @@
       assign is_noindex = true
     endif
 
-    if current_page > 1
-      assign is_noindex = true
-    endif
-
     if collection.current_type != blank or collection.current_vendor != blank
       assign is_noindex = true
     endif
 
     if has_active_filter
       assign is_noindex = true
+    endif
+
+    if is_noindex
+      assign canonical_href = collection.url | prepend: request.origin
     endif
   endif
 %}

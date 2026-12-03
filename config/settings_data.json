@@ -270,7 +270,7 @@
               "footer_newsletter_subscribe_title": "Not Subsribe yet?",
               "footer_newsletter_subscribe_text": "Get 7% off — Subscribe Piifox today",
               "footer_newsletter_subscribe_btn": "Read More >",
-              "footer_newsletter_subscribe_url": "shopify://pages/newsletter-subscription",
+              "footer_newsletter_subscribe_url": "",
               "show_footer_title": true,
               "show_newsletter": false,
               "foot_logo": "shopify://shop_images/logo-1.webp",
