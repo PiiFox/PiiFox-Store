@@ -2,8 +2,8 @@
 {% assign first_banner = section.blocks.first %}
 {% if first_banner.settings.image != blank %}
   {% assign first_mobile_banner = first_banner.settings.image_mobile | default: first_banner.settings.image %}
-  <link rel="preload" as="image" media="(min-width: 769px)" imagesrcset="{{ first_banner.settings.image | image_url: width: 1024, format: 'webp' }} 1024w, {{ first_banner.settings.image | image_url: width: 1920, format: 'webp' }} 1920w, {{ first_banner.settings.image | image_url: width: 2560, format: 'webp' }} 2560w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" media="(max-width: 768px)" imagesrcset="{{ first_mobile_banner | image_url: width: 370, format: 'webp' }} 370w, {{ first_mobile_banner | image_url: width: 768, format: 'webp' }} 768w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" media="(min-width: 769px)" imagesrcset="{{ first_banner.settings.image | image_url: width: 1024 }} 1024w, {{ first_banner.settings.image | image_url: width: 1920 }} 1920w, {{ first_banner.settings.image | image_url: width: 2560 }} 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" media="(max-width: 768px)" imagesrcset="{{ first_mobile_banner | image_url: width: 370 }} 370w, {{ first_mobile_banner | image_url: width: 768 }} 768w" imagesizes="100vw" fetchpriority="high">
 {% endif %}
 
 {% style %}
@@ -353,17 +353,17 @@
           <picture>
             <source
               media="(max-width: 768px)"
-              srcset="{{ mobile_banner | image_url: width: 370, format: 'webp' }} 370w, {{ mobile_banner | image_url: width: 768, format: 'webp' }} 768w"
+              srcset="{{ mobile_banner | image_url: width: 370 }} 370w, {{ mobile_banner | image_url: width: 768 }} 768w"
               sizes="100vw"
             >
             <img
-              alt="{{ image_alt }}"
+              alt="{{ image_alt | escape }}"
               width="1920"
               height="800"
               {% if forloop.first %}fetchpriority="high"{% endif %}
               decoding="{% if forloop.first %}auto{% else %}async{% endif %}"
-              src="{{ block.settings.image | image_url: width: 1920, format: 'webp' }}"
-              srcset="{{ block.settings.image | image_url: width: 1024, format: 'webp' }} 1024w, {{ block.settings.image | image_url: width: 1920, format: 'webp' }} 1920w, {{ block.settings.image | image_url: width: 2560, format: 'webp' }} 2560w"
+              src="{{ block.settings.image | image_url: width: 1920 }}"
+              srcset="{{ block.settings.image | image_url: width: 1024 }} 1024w, {{ block.settings.image | image_url: width: 1920 }} 1920w, {{ block.settings.image | image_url: width: 2560 }} 2560w"
               sizes="100vw"
               loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
             >

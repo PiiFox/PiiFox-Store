@@ -17,13 +17,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta name="theme-color" content="{{ settings.color_theme_primary }}">
     {% render 'noindex-meta' %}
 
-    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
-    <link rel="dns-prefetch" href="https://ajax.googleapis.com">
-    <link rel="dns-prefetch" href="https://maps.googleapis.com">
-    <link rel="dns-prefetch" href="https://maps.gstatic.com">
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"></noscript>
 
@@ -38,16 +32,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     
     {%- render 'social-meta-tags' -%}
 
-    {{ 'swiper.css' | asset_url | stylesheet_tag }}
-    {{ 'fonts-style.css' | asset_url | stylesheet_tag }}
+    <link rel="stylesheet" href="{{ 'swiper.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ 'fonts-style.css' | asset_url }}" media="print" onload="this.media='all'">
     {{ 'theme.css' | asset_url | stylesheet_tag }}
     {{ 'custom.css' | asset_url | stylesheet_tag }}
-    {{ 'klaviyo-teaser-custom.css' | asset_url | stylesheet_tag }}
+    <link rel="stylesheet" href="{{ 'klaviyo-teaser-custom.css' | asset_url }}" media="print" onload="this.media='all'">
     {{ 'css_tool.css' | asset_url | stylesheet_tag }}
+    <noscript>
+      {{ 'swiper.css' | asset_url | stylesheet_tag }}
+      {{ 'fonts-style.css' | asset_url | stylesheet_tag }}
+      {{ 'klaviyo-teaser-custom.css' | asset_url | stylesheet_tag }}
+    </noscript>
     {%- render 'css-variables' -%}
     <style>
       .template-index #shopify-section-activity-bar { display: none !important; }
       body:not(.template-index) #ActivityBar-header { display: none !important; }
+      .swiper { overflow: hidden; position: relative; }
+      .swiper-wrapper { display: flex; width: 100%; height: 100%; }
+      .swiper-slide { flex-shrink: 0; width: 100%; height: 100%; }
     </style>
     <script>
       window.__jqQueue = window.__jqQueue || [];

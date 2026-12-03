@@ -11,24 +11,29 @@
               <div class="blog-center-item-image">
                 {% if block.settings.blog_article.image %}
                   <img
+                    src="{{ block.settings.blog_article.image | image_url: width: 640 }}"
                     srcset="
-                      {{ block.settings.blog_article.image | image_url: width: 1000, format: 'webp' }} 1000w,
-                      {{ block.settings.blog_article.image | image_url: width: 500, format: 'webp' }} 500w,
-                      {{ block.settings.blog_article.image | image_url: width: 300, format: 'webp' }} 300w
+                      {{ block.settings.blog_article.image | image_url: width: 360 }} 360w,
+                      {{ block.settings.blog_article.image | image_url: width: 540 }} 540w,
+                      {{ block.settings.blog_article.image | image_url: width: 720 }} 720w
                     "
-                    sizes="(max-width: 768px) 700px, 1000px"
-                    width="1000"
-                    height="auto"
+                    sizes="(max-width: 768px) 92vw, 360px"
                     loading="lazy"
-                    alt="{{ block.settings.blog_article.image.alt }}"
+                    decoding="async"
+                    alt="{{ block.settings.blog_article.image.alt | default: block.settings.blog_article.title | escape }}"
                   >
                 {% else %}
                   <img
-                    src="{{ block.settings.image | image_url: width: 1000, format: 'webp' }}"
-                    width="1000"
-                    height="auto"
+                    src="{{ block.settings.image | image_url: width: 640 }}"
+                    srcset="
+                      {{ block.settings.image | image_url: width: 360 }} 360w,
+                      {{ block.settings.image | image_url: width: 540 }} 540w,
+                      {{ block.settings.image | image_url: width: 720 }} 720w
+                    "
+                    sizes="(max-width: 768px) 92vw, 360px"
                     loading="lazy"
-                    alt="{{ block.settings.image.alt }}"
+                    decoding="async"
+                    alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
                   >
                 {% endif %}
               </div>
