@@ -17,12 +17,13 @@
             <div class="parallax-image">
         {%- endif -%}
 
-          <img class="collection-hero__image image-fit lazyload"
-            src=""
-            data-src="{{ img_url }}"
-            data-aspectratio="{{ collection.image.aspect_ratio }}"
-            data-widths="[720, 900, 1080, 1800, 2400]"
-            data-sizes="auto"
+          <img class="collection-hero__image image-fit lazyloaded"
+            src="{{ collection.image | image_url: width: 1800 }}"
+            srcset="{{ collection.image | image_url: width: 720 }} 720w, {{ collection.image | image_url: width: 1080 }} 1080w, {{ collection.image | image_url: width: 1440 }} 1440w, {{ collection.image | image_url: width: 1800 }} 1800w, {{ collection.image | image_url: width: 2400 }} 2400w"
+            sizes="100vw"
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
             alt="{{ collection.image.alt | escape }}">
 
           <noscript>

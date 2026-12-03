@@ -212,12 +212,18 @@
         role="navigation"
         aria-label="Primary"
       >
+        {%- assign rendered_subnav_assets = false -%}
         {%- for link in main_menu.links -%}
           {%- liquid
             assign link_title_down = link.title | downcase | strip
             if link_title_down == 'mice' or link.url contains '/collections/mice'
               continue
             endif
+            assign is_first_subnav = false
+            unless rendered_subnav_assets
+              assign is_first_subnav = true
+              assign rendered_subnav_assets = true
+            endunless
           -%}
           {%- assign animation_row = animation_row | plus: 1 -%}
           {%- assign child_list_handle = link.url | handleize | append: forloop.index -%}
@@ -251,7 +257,8 @@
               link: link,
               child_list_handle: child_list_handle,
               subnav_id: subnav_id,
-              mega_tag: mega_tag 
+              mega_tag: mega_tag,
+              is_first_subnav: is_first_subnav
           %}
 
           <li class="mobile-nav__item appear-animation appear-delay-{{ animation_row }}">

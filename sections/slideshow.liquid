@@ -192,16 +192,33 @@
                     {%- assign img_url = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
                     {% assign block_image = block.settings.image %}
                   {% endif %}
-                  <img
-                    class="hero__image hero__image--{{ block.id }} lazyload{% if has_mobile_image %} small--hide{% endif %}"
-                    src="{{ block_image | img_url: '2560x' }}"
-                    data-src="{{ img_url }}"
-                    data-sizes="auto"
-                    data-widths="[2560]"
-                    data-aspectratio="{{ block_image.aspect_ratio }}"
-                    alt="{{ block_image.alt | escape }}"
-                    style="object-position: {{ block.settings.focal_point }}"
-                  >
+                  {%- assign is_first_slide = forloop.first -%}
+                  {%- if is_first_slide -%}
+                    <img
+                      class="hero__image hero__image--{{ block.id }} lazyloaded{% if has_mobile_image %} small--hide{% endif %}"
+                      src="{{ block_image | image_url: width: 1920 }}"
+                      srcset="{{ block_image | image_url: width: 960 }} 960w, {{ block_image | image_url: width: 1440 }} 1440w, {{ block_image | image_url: width: 1920 }} 1920w, {{ block_image | image_url: width: 2560 }} 2560w"
+                      sizes="100vw"
+                      loading="eager"
+                      fetchpriority="high"
+                      decoding="sync"
+                      alt="{{ block_image.alt | escape }}"
+                      style="object-position: {{ block.settings.focal_point }}"
+                    >
+                  {%- else -%}
+                    <img
+                      class="hero__image hero__image--{{ block.id }} lazyload{% if has_mobile_image %} small--hide{% endif %}"
+                      src="{{ block_image | image_url: width: 1440 }}"
+                      data-src="{{ img_url }}"
+                      data-sizes="auto"
+                      data-widths="[960, 1440, 1920, 2560]"
+                      data-aspectratio="{{ block_image.aspect_ratio }}"
+                      loading="lazy"
+                      decoding="async"
+                      alt="{{ block_image.alt | escape }}"
+                      style="object-position: {{ block.settings.focal_point }}"
+                    >
+                  {%- endif -%}
                   {%- if has_mobile_image -%}
                     {% if request.page_type == 'collection' and collection.metafields.custom.banner %}
                       {%- assign img_url_mobile = collection.metafields.custom.mobile_banner
@@ -216,16 +233,32 @@
                       -%}
                       {% assign block_mobile_image = block.settings.image_mobile %}
                     {% endif %}
-                    <img
-                      class="hero__image hero__image--{{ block.id }} lazyload medium-up--hide"
-                      src="{{ block_mobile_image | img_url: '800x' }}"
-                      data-src="{{ img_url_mobile }}"
-                      data-sizes="auto"
-                      data-widths="[800]"
-                      data-aspectratio="{{ block_mobile_image.aspect_ratio }}"
-                      alt="{{ block_mobile_image.alt | escape }}"
-                      style="object-position: {{ block.settings.focal_point }}"
-                    >
+                    {%- if is_first_slide -%}
+                      <img
+                        class="hero__image hero__image--{{ block.id }} lazyloaded medium-up--hide"
+                        src="{{ block_mobile_image | image_url: width: 800 }}"
+                        srcset="{{ block_mobile_image | image_url: width: 480 }} 480w, {{ block_mobile_image | image_url: width: 800 }} 800w, {{ block_mobile_image | image_url: width: 1200 }} 1200w"
+                        sizes="100vw"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="sync"
+                        alt="{{ block_mobile_image.alt | escape }}"
+                        style="object-position: {{ block.settings.focal_point }}"
+                      >
+                    {%- else -%}
+                      <img
+                        class="hero__image hero__image--{{ block.id }} lazyload medium-up--hide"
+                        src="{{ block_mobile_image | image_url: width: 800 }}"
+                        data-src="{{ img_url_mobile }}"
+                        data-sizes="auto"
+                        data-widths="[480, 800, 1200]"
+                        data-aspectratio="{{ block_mobile_image.aspect_ratio }}"
+                        loading="lazy"
+                        decoding="async"
+                        alt="{{ block_mobile_image.alt | escape }}"
+                        style="object-position: {{ block.settings.focal_point }}"
+                      >
+                    {%- endif -%}
                   {%- endif -%}
                   <noscript>
                     <img

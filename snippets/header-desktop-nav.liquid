@@ -184,9 +184,11 @@
               {%- assign collection = collections[collection_handle] -%}
               <div class="mm-info">
                 <img
-                  src="{{ collection.featured_image | image_url }}"
+                  src="{{ collection.featured_image | image_url: width: 600 }}"
                   width="{{ collection.featured_image.width }}"
                   height="{{ collection.featured_image.height }}"
+                  loading="lazy"
+                  decoding="async"
                   alt="{{ collection.title | escape  }}"
                 >
                 <div class="parent-link-content">
@@ -247,9 +249,11 @@
                 {% for service_item in service_list %}
                   <div class="service-item">
                     <img
-                      src="{{ service_item.settings.icon | image_url }}"
+                      src="{{ service_item.settings.icon | image_url: width: 200 }}"
                       width="{{ service_item.settings.icon.width }}"
                       height="{{ service_item.settings.icon.height }}"
+                      loading="lazy"
+                      decoding="async"
                       alt="{{ service_item.settings.service_title | escape  }}"
                     >
                     <div class="service-item-content">

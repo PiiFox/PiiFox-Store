@@ -8,9 +8,11 @@
   {%- assign subproduct_handle = grandchildlink.url | remove: '/products/' -%}
   {%- assign product = all_products[subproduct_handle] -%}
   <img
-    src="{{ product.featured_image | image_url }}"
+    src="{{ product.featured_image | image_url: width: 240 }}"
     width="{{ product.featured_image.width }}"
     height="{{ product.featured_image.height }}"
+    loading="lazy"
+    decoding="async"
     alt="{{ grandchildlink.title | escape  }}"
   >
   <p class="notranslate">{{ grandchildlink.title | escape }}</p>
@@ -32,16 +34,20 @@
   {% endif %}
   {% if subcollection != blank %}
     <img
-      src="{{ subcollection.featured_image | image_url }}"
+      src="{{ subcollection.featured_image | image_url: width: 240 }}"
       width="{{ subcollection.featured_image.width }}"
       height="{{ subcollection.featured_image.height }}"
+      loading="lazy"
+      decoding="async"
       alt="{{ grandchildlink.title | escape  }}"
     >
   {% else %}
     <img
-      src="{{ current_item.image | image_url }}"
+      src="{{ current_item.image | image_url: width: 240 }}"
       width="{{ current_item.image.width }}"
       height="{{ current_item.image.height }}"
+      loading="lazy"
+      decoding="async"
       alt="{{ grandchildlink.title | escape  }}"
     >
   {% endif %}

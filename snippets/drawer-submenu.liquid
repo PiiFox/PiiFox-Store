@@ -8,6 +8,7 @@
   child_list_handle
   mega_tag
 {% endcomment %}
+{% if is_first_subnav != false %}
 {% style %}
   #NavDrawer .collapsible-trigger__icon {
     height: 1em;
@@ -86,19 +87,19 @@
   });
 </script>
 {% style %}
-  #{{ subnav_id }}-NavSubDrawer.drawer--{{ drawer_position }} {
+  .drawer.nav-sub-drawer.drawer--{{ drawer_position }} {
     width: 100%;
     right: 0;
   }
-  #{{ subnav_id }}-NavSubDrawer.drawer--{{ drawer_position }}.drawer--is-open {
+  .drawer.nav-sub-drawer.drawer--{{ drawer_position }}.drawer--is-open {
     transform: translateX(0);
   }
-  #{{ subnav_id }}-NavSubDrawer .drawer__fixed-header {
+  .drawer.nav-sub-drawer .drawer__fixed-header {
     padding-left: 20px !important;
     padding-right: 20px !important;
     border-bottom: 0.6px solid rgba(0, 0, 0, 0.1);
   }
-  #{{ subnav_id }}-NavSubDrawer .drawer__fixed-header .drawer__title {
+  .drawer.nav-sub-drawer .drawer__fixed-header .drawer__title {
     text-align: center;
     position: relative;
     font-size: 1.4em;
@@ -109,7 +110,7 @@
     padding: 0 44px;
     margin: 0;
   }
-  #{{ subnav_id }}-NavSubDrawer .drawer__fixed-header .drawer__title button.{{ subnav_id }}-drawer-button {
+  .drawer.nav-sub-drawer .drawer__fixed-header .drawer__title button.nav-sub-drawer-back-btn {
     position: absolute;
     left: 0;
     top: 50%;
@@ -123,7 +124,7 @@
     cursor: pointer;
     line-height: 1;
   }
-  #{{ subnav_id }}-NavSubDrawer .drawer__fixed-header .drawer__title .drawer__close {
+  .drawer.nav-sub-drawer .drawer__fixed-header .drawer__title .drawer__close {
     position: absolute;
     right: 0;
     top: 50%;
@@ -133,7 +134,7 @@
     justify-content: center;
     width: auto;
   }
-  #{{ subnav_id }}-NavSubDrawer .drawer__fixed-header .drawer__title .drawer__close-button {
+  .drawer.nav-sub-drawer .drawer__fixed-header .drawer__title .drawer__close-button {
     position: static;
     right: auto;
     padding: 4px;
@@ -146,14 +147,14 @@
     color: #333333;
     line-height: 1;
   }
-  #{{ subnav_id }}-NavSubDrawer .drawer__fixed-header .drawer__title button.{{ subnav_id }}-drawer-button svg,
-  #{{ subnav_id }}-NavSubDrawer .drawer__fixed-header .drawer__title .drawer__close-button svg {
+  .drawer.nav-sub-drawer .drawer__fixed-header .drawer__title button.nav-sub-drawer-back-btn svg,
+  .drawer.nav-sub-drawer .drawer__fixed-header .drawer__title .drawer__close-button svg {
     width: 22px;
     height: 22px;
     display: block;
   }
-  #{{ subnav_id }}-NavSubDrawer .mobile-nav__item--shop-all,
-  #{{ subnav_id }}-NavSubDrawer .mobile-nav__item--bottom-buttons {
+  .drawer.nav-sub-drawer .mobile-nav__item--shop-all,
+  .drawer.nav-sub-drawer .mobile-nav__item--bottom-buttons {
     margin-top: 24px;
     padding: 0 20px 30px;
     list-style: none;
@@ -161,7 +162,7 @@
     flex-direction: column;
     gap: 12px;
   }
-  #{{ subnav_id }}-NavSubDrawer .drawer-submenu-shop-all-btn {
+  .drawer.nav-sub-drawer .drawer-submenu-shop-all-btn {
     display: block;
     width: 100%;
     padding: 12px 20px;
@@ -178,11 +179,11 @@
     cursor: pointer;
     transition: opacity 0.2s ease;
   }
-  #{{ subnav_id }}-NavSubDrawer .drawer-submenu-shop-all-btn:hover {
+  .drawer.nav-sub-drawer .drawer-submenu-shop-all-btn:hover {
     opacity: 0.9;
     color: #ffffff !important;
   }
-  #{{ subnav_id }}-NavSubDrawer .drawer__scrollable {
+  .drawer.nav-sub-drawer .drawer__scrollable {
     padding: 0;
     padding-top: 1em;
   }
@@ -193,13 +194,51 @@
   .mobile-nav__sublist > .mobile-nav__item .mobile-nav__child-item a {
     font-size: 1.4em;
   }
+  #NavDrawer .drawer__fixed-header {
+    padding-left: 0;
+  }
+  .drawer-search-container {
+    display: flex;
+    margin: 0.5rem;
+    border-radius: 20px;
+  }
+  .drawer-search-container #SearchClear svg {
+    background: #ccc;
+    color: #fff;
+    border-radius: 50%;
+  }
+  .drawer-search-container button.site-header__search-btn--submit {
+    color: #000;
+    border-radius: 0 20px 20px 0;
+  }
+  .collapsible-trigger.collapsible--auto-height .mobile-nav__faux-link::after {
+    content: attr(data-tag);
+    position: absolute;
+    /* right: 0; */
+    top: 0;
+    transform: translate(-10%, 20%) scale(0.6);
+    color: var(--colorLightLink);
+    font-style: italic;
+  }
+  .mobile-nav__sublist .mobile-nav__item .mobile-nav__child-item {
+    position: relative;
+  }
+  .mobile-nav__sublist .mobile-nav__item .mobile-nav__child-item .mobile-nav-product__link::before {
+    content: attr(data-tag);
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: var(--colorBtnPrimary);
+    font-style: italic;
+  }
 {% endstyle %}
-<div id="{{ subnav_id }}-NavSubDrawer" class="drawer drawer--{{ drawer_position }}">
+{% endif %}
+<div id="{{ subnav_id }}-NavSubDrawer" class="drawer drawer--{{ drawer_position }} nav-sub-drawer">
   <div class="drawer__contents">
     <div class="drawer__fixed-header">
       <div class="drawer__header appear-animation appear-delay-{{ animation_row }}">
         <div class="drawer__title">
-          <button type="button" class="{{ subnav_id }}-drawer-button" aria-label="{{ 'general.drawers.close_menu' | t }}">
+          <button type="button" class="{{ subnav_id }}-drawer-button nav-sub-drawer-back-btn" aria-label="{{ 'general.drawers.close_menu' | t }}">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -227,45 +266,6 @@
         </div>
       </div>
     </div>
-    {% style %}
-      #NavDrawer .drawer__fixed-header {
-        padding-left: 0;
-      }
-      .drawer-search-container {
-        display: flex;
-        margin: 0.5rem;
-        border-radius: 20px;
-      }
-      .drawer-search-container #SearchClear svg {
-        background: #ccc;
-        color: #fff;
-        border-radius: 50%;
-      }
-      .drawer-search-container button.site-header__search-btn--submit {
-        color: #000;
-        border-radius: 0 20px 20px 0;
-      }
-      .collapsible-trigger.collapsible--auto-height .mobile-nav__faux-link::after {
-        content: attr(data-tag);
-        position: absolute;
-        /* right: 0; */
-        top: 0;
-        transform: translate(-10%, 20%) scale(0.6);
-        color: var(--colorLightLink);
-        font-style: italic;
-      }
-      .mobile-nav__sublist .mobile-nav__item .mobile-nav__child-item {
-        position: relative;
-      }
-      .mobile-nav__sublist .mobile-nav__item .mobile-nav__child-item .mobile-nav-product__link::before {
-        content: attr(data-tag);
-        position: absolute;
-        right: 0;
-        top: 0;
-        color: var(--colorBtnPrimary);
-        font-style: italic;
-      }
-    {% endstyle %}
     {%- if search_enable -%}
       <div class="drawer-search-container appear-animation appear-delay-{{ animation_row }}">
         <form

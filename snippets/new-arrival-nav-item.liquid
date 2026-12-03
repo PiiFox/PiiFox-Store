@@ -23,9 +23,11 @@
       >
         {% if product.featured_image %}
           <img
-            src="{{ product.featured_image | image_url }}"
+            src="{{ product.featured_image | image_url: width: 240 }}"
             width="{{ product.featured_image.width }}"
             height="{{ product.featured_image.height }}"
+            loading="lazy"
+            decoding="async"
             alt="{{ product.title | escape }}, a new arrival from the {{ current_collection.title | escape }} series"
           />
         {% else %}
@@ -34,6 +36,8 @@
             src="{{ product_featured_image }}"
             width="{{ product_featured_image.width }}"
             height="{{ product_featured_image.height }}"
+            loading="lazy"
+            decoding="async"
             alt="{{ product.title | escape }}, a new arrival from the {{ current_collection.title | escape }} series"
           />
         {% endif %}
