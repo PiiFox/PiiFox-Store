@@ -270,7 +270,7 @@
       </div>
     {%- endif -%}
     <div class="grid-product__meta">
-      <a href="{{ product.url }}" class="grid-product__title grid-product__title--{{ settings.type_product_style }} custom-txt-semibold notranslate">
+      <a href="{{ product.url }}" class="grid-product__title grid-product__title--{{ settings.type_product_style }} custom-txt-semibold notranslate" title="{{ product.title | escape }}">
         {{ product.title }}
       </a>
       {%- if settings.vendor_enable -%}
@@ -571,16 +571,19 @@
   .grid-product__title.grid-product__title--body {
     font-weight: 600;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1em;
+    line-height: 1.25;
     font-size: 1.2em;
-    height: 2.4em;
-    word-wrap: break-word; 
-    word-break: keep-all;  
-    white-space: normal;   
+    height: 2.5em;
+    padding: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+    white-space: normal;
   }
   .grid-product .grid-product__content > .grid-product__link img {
     aspect-ratio: 1 / 1;
