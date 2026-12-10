@@ -61,13 +61,13 @@
   data-CUSTOM-FILTERS="{{ product.metafields.custom.filters | metafield_text }}"
 >
   <div class="grid-product__content">
-    {%- if has_new_label -%}
-      <div class="grid-product__tag grid-product__tag--sale grid-product__tag--new">
-        <span class="grid-product__tag-text">{{ 'products.product.new' | t }}</span>
-      </div>
-    {%- elsif product.available != true -%}
+    {%- if product.available != true -%}
       <div class="grid-product__tag grid-product__tag--sold-out">
         {{ 'products.product.sold_out' | t }}
+      </div>
+    {%- elsif has_new_label -%}
+      <div class="grid-product__tag grid-product__tag--sale grid-product__tag--new">
+        <span class="grid-product__tag-text">{{ 'products.product.new' | t }}</span>
       </div>
     {%- endif -%}
     {%- if has_custom_label -%}
