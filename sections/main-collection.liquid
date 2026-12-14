@@ -95,8 +95,16 @@
 {%- endif -%}
 
 {% style %}
-  .image-wrap .animate-me, .image-wrap img:not([role=presentation]), .image-wrap svg {
+  .image-wrap .animate-me,
+  .image-wrap img.lazyloaded:not([role=presentation]),
+  .image-wrap img:not(.lazyload):not(.lazyloading):not([role=presentation]),
+  .image-wrap svg {
     opacity: 1;
+    transition: opacity 0.28s ease;
+  }
+  .image-wrap img.lazyload:not([role=presentation]),
+  .image-wrap img.lazyloading:not([role=presentation]) {
+    opacity: 0;
   }
   ul.no-bullets.tag-list.tag-list--active-tags {
     display: inline-flex;

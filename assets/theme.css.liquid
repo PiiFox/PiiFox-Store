@@ -2524,7 +2524,8 @@ img[data-sizes=auto]{
   width:100%;
 }
 
-.lazyload{
+.lazyload,
+.lazyloading{
   opacity:0
 }
 
@@ -2532,9 +2533,13 @@ img[data-sizes=auto]{
     display:none
 }
 
+.no-js .lazyloading{
+  opacity:1
+}
+
 .lazyloaded{
   opacity:1;
-  transition:opacity 0.4s ease;
+  transition:opacity 0.3s ease;
 }
 
 .video-wrapper{

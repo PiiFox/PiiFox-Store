@@ -85,6 +85,34 @@
       assign first_image = product.media[0].preview_image | default: product.featured_media.preview_image | default: product.featured_image
       assign preview_image = first_image
       assign img_url = preview_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.'
+      assign transparent_pixel = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+
+      assign img_loading = 'lazy'
+      assign img_fetchpriority = ''
+      if card_index != blank
+        assign card_index_num = card_index | plus: 0
+        if card_index_num < 8
+          assign img_loading = 'eager'
+        endif
+        if card_index_num < 4
+          assign img_fetchpriority = 'high'
+        endif
+      endif
+
+      case per_row
+        when 1
+          assign img_sizes = '100vw'
+        when 2
+          assign img_sizes = '(max-width: 768px) 100vw, 50vw'
+        when 3
+          assign img_sizes = '(max-width: 768px) 50vw, 33vw'
+        when 5
+          assign img_sizes = '(max-width: 768px) 50vw, 20vw'
+        when 6
+          assign img_sizes = '(max-width: 768px) 50vw, 17vw'
+        else
+          assign img_sizes = '(max-width: 768px) 50vw, 25vw'
+      endcase
 
       assign custom_second_image = product.metafields.custom.card_hover_image.value | default: product.metafields.custom.card_hover_image | default: product.metafields.custom.secondary_image.value | default: product.metafields.custom.secondary_image
       assign second_image = custom_second_image | default: product.media[1].preview_image | default: product.images[1]
@@ -104,25 +132,43 @@
               <div class="grid-product__mobile-slide" data-slide-index="0">
                 {%- if fixed_aspect_ratio -%}
                   <div class="grid__image-ratio grid__image-ratio--{{ settings.product_grid_image_size }}">
-                    <img
-                      class="lazyload{% unless settings.product_grid_image_fill %} grid__image-contain{% endunless %}"
-                      data-src="{{ img_url }}"
-                      data-widths="[360, 540, 720]"
-                      data-aspectratio="{{ preview_image.aspect_ratio }}"
-                      data-sizes="auto"
-                      alt="{{ preview_image.alt | escape }}"
-                    >
+                    {%- if preview_image != blank -%}
+                      <img
+                        class="lazyloading{% unless settings.product_grid_image_fill %} grid__image-contain{% endunless %}"
+                        src="{{ preview_image | image_url: width: 540 }}"
+                        srcset="{{ preview_image | image_url: width: 360 }} 360w, {{ preview_image | image_url: width: 540 }} 540w, {{ preview_image | image_url: width: 720 }} 720w"
+                        sizes="(max-width: 768px) 50vw, 360px"
+                        width="{{ preview_image.width | default: 540 }}"
+                        height="{{ preview_image.height | default: 540 }}"
+                        loading="lazy"
+                        decoding="async"
+                        alt="{{ preview_image.alt | escape }}"
+                        onload="this.classList.remove('lazyloading');this.classList.add('lazyloaded');"
+                        onerror="this.classList.remove('lazyloading');this.classList.add('lazyloaded');"
+                      >
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
                   </div>
                 {%- else -%}
                   <div class="image-wrap" style="height: 0; padding-bottom: 100%;">
-                    <img
-                      class="grid-product__image lazyload{% unless settings.product_grid_image_fill %} grid__image-contain{% endunless %}"
-                      data-src="{{ img_url }}"
-                      data-widths="[360, 540, 720]"
-                      data-aspectratio="{{ preview_image.aspect_ratio }}"
-                      data-sizes="auto"
-                      alt="{{ preview_image.alt | escape }}"
-                    >
+                    {%- if preview_image != blank -%}
+                      <img
+                        class="grid-product__image lazyloading{% unless settings.product_grid_image_fill %} grid__image-contain{% endunless %}"
+                        src="{{ preview_image | image_url: width: 540 }}"
+                        srcset="{{ preview_image | image_url: width: 360 }} 360w, {{ preview_image | image_url: width: 540 }} 540w, {{ preview_image | image_url: width: 720 }} 720w"
+                        sizes="(max-width: 768px) 50vw, 360px"
+                        width="{{ preview_image.width | default: 540 }}"
+                        height="{{ preview_image.height | default: 540 }}"
+                        loading="lazy"
+                        decoding="async"
+                        alt="{{ preview_image.alt | escape }}"
+                        onload="this.classList.remove('lazyloading');this.classList.add('lazyloaded');"
+                        onerror="this.classList.remove('lazyloading');this.classList.add('lazyloaded');"
+                      >
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {%- endif -%}
                   </div>
                 {%- endif -%}
               </div>
@@ -132,6 +178,7 @@
                   <div class="grid__image-ratio grid__image-ratio--{{ settings.product_grid_image_size }}">
                     <img
                       class="lazyload{% unless settings.product_grid_image_fill %} grid__image-contain{% endunless %}"
+                      src="{{ transparent_pixel }}"
                       data-src="{{ img_url_second }}"
                       data-widths="[360, 540, 720]"
                       data-aspectratio="{{ second_image.aspect_ratio }}"
@@ -143,6 +190,7 @@
                   <div class="image-wrap" style="height: 0; padding-bottom: 100%;">
                     <img
                       class="grid-product__image lazyload{% unless settings.product_grid_image_fill %} grid__image-contain{% endunless %}"
+                      src="{{ transparent_pixel }}"
                       data-src="{{ img_url_second }}"
                       data-widths="[360, 540, 720]"
                       data-aspectratio="{{ second_image.aspect_ratio }}"
@@ -161,35 +209,48 @@
             <div
               class="grid__image-ratio grid__image-ratio--{{ settings.product_grid_image_size }}"
             >
-              <img
-                class="lazyload{% unless settings.product_grid_image_fill %} grid__image-contain{% endunless %}"
-                data-src="{{ img_url }}"
-                data-widths="[360, 540, 720, 900, 1080]"
-                data-aspectratio="{{ preview_image.aspect_ratio }}"
-                data-sizes="auto"
-                alt="{{ preview_image.alt | escape }}"
-              >
+              {%- if preview_image != blank -%}
+                <img
+                  class="lazyloading{% unless settings.product_grid_image_fill %} grid__image-contain{% endunless %}"
+                  src="{{ preview_image | image_url: width: 540 }}"
+                  srcset="{{ preview_image | image_url: width: 360 }} 360w, {{ preview_image | image_url: width: 540 }} 540w, {{ preview_image | image_url: width: 720 }} 720w, {{ preview_image | image_url: width: 900 }} 900w"
+                  sizes="{{ img_sizes }}"
+                  width="{{ preview_image.width | default: 540 }}"
+                  height="{{ preview_image.height | default: 540 }}"
+                  loading="{{ img_loading }}"
+                  {% if img_fetchpriority != blank %}fetchpriority="{{ img_fetchpriority }}"{% endif %}
+                  decoding="async"
+                  alt="{{ preview_image.alt | escape }}"
+                  onload="this.classList.remove('lazyloading');this.classList.add('lazyloaded');"
+                  onerror="this.classList.remove('lazyloading');this.classList.add('lazyloaded');"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
             </div>
           {%- else -%}
             <div
               class="image-wrap"
               style="height: 0; padding-bottom: {{ 100 | divided_by: 1 }}%;"
             >
-              <img
-                class="grid-product__image lazyload"
-                data-src="{{ img_url }}"
-                data-widths="[360, 540, 720, 900, 1080]"
-                data-aspectratio="{{ preview_image.aspect_ratio }}"
-                data-sizes="auto"
-                alt="{{ preview_image.alt | escape }}"
-              >
-              <noscript>
+              {%- if preview_image != blank -%}
                 <img
-                  class="grid-product__image lazyloaded"
-                  src="{{ preview_image | img_url: '400x' }}"
+                  class="grid-product__image lazyloading"
+                  src="{{ preview_image | image_url: width: 540 }}"
+                  srcset="{{ preview_image | image_url: width: 360 }} 360w, {{ preview_image | image_url: width: 540 }} 540w, {{ preview_image | image_url: width: 720 }} 720w, {{ preview_image | image_url: width: 900 }} 900w"
+                  sizes="{{ img_sizes }}"
+                  width="{{ preview_image.width | default: 540 }}"
+                  height="{{ preview_image.height | default: 540 }}"
+                  loading="{{ img_loading }}"
+                  {% if img_fetchpriority != blank %}fetchpriority="{{ img_fetchpriority }}"{% endif %}
+                  decoding="async"
                   alt="{{ preview_image.alt | escape }}"
+                  onload="this.classList.remove('lazyloading');this.classList.add('lazyloaded');"
+                  onerror="this.classList.remove('lazyloading');this.classList.add('lazyloaded');"
                 >
-              </noscript>
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
             </div>
           {%- endif -%}
 
@@ -198,6 +259,7 @@
               {%- assign img_url_second = second_image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
               <img
                 class="lazyload"
+                src="{{ transparent_pixel }}"
                 data-src="{{ img_url_second }}"
                 data-widths="[360, 540, 720, 1000]"
                 data-aspectratio="{{ second_image.aspect_ratio }}"

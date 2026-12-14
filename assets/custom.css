@@ -6477,6 +6477,16 @@ button.add-to-cart:disabled,
     user-select: none;
     display: block;
     width: 100%;
+    transition: opacity 0.28s ease;
+  }
+
+  .grid-product__mobile-slide img.lazyload,
+  .grid-product__mobile-slide img.lazyloading {
+    opacity: 0 !important;
+  }
+
+  .grid-product__mobile-slide img.lazyloaded,
+  .grid-product__mobile-slide img:not(.lazyload):not(.lazyloading) {
     opacity: 1 !important;
   }
 
@@ -10252,5 +10262,96 @@ body.keycap-overview-modal-open {
   .cart-custom-keycaps-notice__text {
     font-size: 11px;
     line-height: 1.4;
+  }
+}
+
+/* ==========================================================================
+   Product Grid Card Image Loading Optimization & Skeleton Shimmer
+   Prevents broken-image icon / alt text / empty frame flashes before load
+   ========================================================================== */
+.grid-product .grid-product__image-mask .image-wrap,
+.grid-product .grid-product__image-mask .grid__image-ratio {
+  position: relative;
+}
+
+.grid-product .grid-product__image-mask .image-wrap > img {
+  width: 100%;
+  height: auto;
+}
+
+.grid-product .grid-product__image-mask img.lazyload,
+.grid-product .grid-product__image-mask img.lazyloading {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+.grid-product .grid-product__image-mask img.lazyloaded,
+.grid-product .grid-product__image-mask img:not(.lazyload):not(.lazyloading) {
+  opacity: 1 !important;
+  animation: none !important;
+  transition: opacity 0.28s ease !important;
+}
+
+/* Subtle shimmer placeholder only while the card image is loading */
+.grid-product .grid-product__image-mask .image-wrap::after,
+.grid-product .grid-product__image-mask .grid__image-ratio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(
+    110deg,
+    rgba(229, 231, 235, 0.25) 20%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(229, 231, 235, 0.25) 80%
+  );
+  background-size: 200% 100%;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+  z-index: 1;
+}
+
+.grid-product .grid-product__image-mask .image-wrap:has(> img.lazyload)::after,
+.grid-product .grid-product__image-mask .image-wrap:has(> img.lazyloading)::after,
+.grid-product .grid-product__image-mask .grid__image-ratio:has(> img.lazyload)::after,
+.grid-product .grid-product__image-mask .grid__image-ratio:has(> img.lazyloading)::after {
+  opacity: 1;
+  visibility: visible;
+  animation: piifoxCardImgShimmer 1.35s ease-in-out infinite;
+}
+
+.grid-product .grid-product__image-mask .image-wrap:has(> img.lazyloaded)::after,
+.grid-product .grid-product__image-mask .grid__image-ratio:has(> img.lazyloaded)::after {
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+}
+
+/* Do not cover primary image with a blank white hover box if secondary image is not loaded yet */
+.grid-product__image-mask:hover .grid-product__secondary-image:has(> img.lazyload),
+.grid-product__image-mask:hover .grid-product__secondary-image:has(> img.lazyloading),
+.grid-product__desktop-images:hover .grid-product__secondary-image:has(> img.lazyload),
+.grid-product__desktop-images:hover .grid-product__secondary-image:has(> img.lazyloading) {
+  opacity: 0 !important;
+}
+
+@keyframes piifoxCardImgShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-product .grid-product__image-mask .image-wrap:has(> img.lazyload)::after,
+  .grid-product .grid-product__image-mask .image-wrap:has(> img.lazyloading)::after,
+  .grid-product .grid-product__image-mask .grid__image-ratio:has(> img.lazyload)::after,
+  .grid-product .grid-product__image-mask .grid__image-ratio:has(> img.lazyloading)::after {
+    animation: none;
+    background: rgba(229, 231, 235, 0.35);
   }
 }

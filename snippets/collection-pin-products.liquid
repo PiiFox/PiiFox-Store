@@ -216,12 +216,30 @@
     function unveilCards(cards, isFetched) {
       cards.forEach(function (card) {
         card.classList.add('aos-animate');
-        var imgs = card.querySelectorAll('img.lazyload');
+        var imgs = card.querySelectorAll('img.lazyload, img.lazyloading');
         imgs.forEach(function (img) {
-          if (window.lazySizes && window.lazySizes.loader) {
-            window.lazySizes.loader.unveil(img);
-          } else if (isFetched && img.dataset && img.dataset.src && !img.getAttribute('src')) {
-            img.src = img.dataset.src.replace('{width}', '540');
+          if (img.classList.contains('lazyload')) {
+            if (window.lazySizes && window.lazySizes.loader) {
+              window.lazySizes.loader.unveil(img);
+            } else if (isFetched && img.dataset && img.dataset.src) {
+              var curSrc = img.getAttribute('src') || '';
+              if (!curSrc || curSrc.indexOf('data:image') === 0) {
+                img.classList.remove('lazyload');
+                img.classList.add('lazyloading');
+                img.addEventListener('load', function () {
+                  img.classList.remove('lazyloading');
+                  img.classList.add('lazyloaded');
+                }, { once: true });
+                img.addEventListener('error', function () {
+                  img.classList.remove('lazyloading');
+                  img.classList.add('lazyloaded');
+                }, { once: true });
+                img.src = img.dataset.src.replace('{width}', '540');
+              }
+            }
+          }
+          if (img.classList.contains('lazyloading') && img.complete && img.naturalWidth > 1) {
+            img.classList.remove('lazyloading');
             img.classList.add('lazyloaded');
           }
         });

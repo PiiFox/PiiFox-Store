@@ -25,6 +25,11 @@
         var startScrollX = 0;
         var swipeResetTimer;
 
+        function markLoaded(img) {
+          img.classList.remove('lazyload', 'lazyloading');
+          img.classList.add('lazyloaded');
+        }
+
         // Preload/unveil secondary lazyload image
         function unveilImages() {
           var lazyImages = slider.querySelectorAll('img.lazyload');
@@ -32,10 +37,18 @@
             if (window.lazySizes && window.lazySizes.loader) {
               window.lazySizes.loader.unveil(img);
             }
-            if (img.dataset.src && (!img.src || img.src.includes('1x1') || img.src === '')) {
+            var currentSrc = img.getAttribute('src') || '';
+            var isPlaceholder = !currentSrc || currentSrc.indexOf('1x1') !== -1 || currentSrc.indexOf('data:image') === 0;
+            if (img.dataset.src && isPlaceholder && !img.getAttribute('srcset')) {
               var fallback = img.dataset.src.replace('{width}', '540');
+              img.classList.remove('lazyload');
+              img.classList.add('lazyloading');
+              img.addEventListener('load', function() { markLoaded(img); }, { once: true });
+              img.addEventListener('error', function() { markLoaded(img); }, { once: true });
               img.src = fallback;
-              img.classList.add('lazyloaded');
+              if (img.complete && img.naturalWidth > 1) {
+                markLoaded(img);
+              }
             }
           });
         }
@@ -243,18 +256,36 @@
       });
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initMobileCardSliders);
-    } else {
+    function syncLoadedProductImages() {
+      var loadingImgs = document.querySelectorAll('.grid-product img.lazyloading');
+      loadingImgs.forEach(function(img) {
+        if (img.complete && img.naturalWidth > 1) {
+          img.classList.remove('lazyloading');
+          img.classList.add('lazyloaded');
+        }
+      });
+    }
+
+    function initAll() {
+      syncLoadedProductImages();
       initMobileCardSliders();
     }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll);
+    } else {
+      initAll();
+    }
+
+    window.addEventListener('pageshow', syncLoadedProductImages);
+    document.addEventListener('collection:reloaded', initAll);
 
     // Auto-init on dynamic DOM changes (collection filter, infinite scroll, ajax)
     if (window.MutationObserver) {
       var debounceTimer;
       var observer = new MutationObserver(function() {
         clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(initMobileCardSliders, 120);
+        debounceTimer = setTimeout(initAll, 120);
       });
       observer.observe(document.body, { childList: true, subtree: true });
     }
