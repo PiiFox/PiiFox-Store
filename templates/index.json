@@ -294,6 +294,7 @@
     },
     "featured_split_banner_home": {
       "type": "featured-split-banner",
+      "disabled": true,
       "name": "Featured Split Banner",
       "settings": {
         "title": "Style Your Keyboard",
@@ -987,6 +988,7 @@
           "type": "blog_item",
           "settings": {
             "blog_article": "news/find-your-rhythm-how-to-match-your-piifox-keyboard-to-your-desk-setup-scenario",
+            "image": "shopify://shop_images/20261218-162137.jpg",
             "title": ""
           }
         },
