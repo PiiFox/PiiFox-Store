@@ -59,8 +59,8 @@
         "product_brxGaC": {
           "type": "product",
           "settings": {
-            "image": "shopify://shop_images/PIIFOX_LUNA_Grid98_Mechanical_Keyboard_banner.jpg",
-            "image_mobile": "shopify://shop_images/PIIFOX_LUNA_Grid98_Mechanical_Keyboard_M_banner.jpg",
+            "image": "shopify://shop_images/Grid98.jpg",
+            "image_mobile": "shopify://shop_images/MB100banner0000-_0-00-00-00.jpg",
             "product": "luna-grid98-mechanical-keyboard",
             "series_title": "LUNA",
             "title": "<div style=\"color:#FFFFFF\">Grid98 <sup style=\"color:#FFFFFF\"></sup>\n</div>",
