@@ -51,7 +51,7 @@
             "txt_align": "right",
             "mobile_v_align": "top",
             "link_text": "Shop Now",
-            "btn_text_color": "#000000",
+            "btn_text_color": "#FFFFFF",
             "btn_bg_color": "#2390FF",
             "btn_padding": "0.6em 1em"
           }
