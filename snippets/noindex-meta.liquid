@@ -3,6 +3,7 @@
   assign canonical_href = canonical_url
 
   assign noindex_page_handles = 'access-denied' | split: ','
+  assign noindex_collection_handles = 'all,mice' | split: ','
   assign noindex_policy_urls = '/policies/privacy-policy,/policies/terms-of-service,/policies/refund-policy,/policies/shipping-policy' | split: ','
 
   if request.page_type == 'page' and noindex_page_handles contains page.handle
@@ -13,12 +14,17 @@
     assign is_noindex = true
   endif
 
-  if request.page_type == 'cart' or request.page_type == 'search' or request.page_type == '404' or request.page_type == 'password'
+  if request.page_type == 'list-collections' or request.page_type == 'cart' or request.page_type == 'search' or request.page_type == '404' or request.page_type == 'password'
     assign is_noindex = true
   endif
 
   if request.page_type contains 'customers/'
     assign is_noindex = true
+  endif
+
+  if request.page_type == 'blog' and current_tags != blank
+    assign is_noindex = true
+    assign canonical_href = blog.url | prepend: request.origin
   endif
 
   if request.page_type == 'collection'
@@ -35,6 +41,14 @@
         endif
       endif
     endfor
+
+    if noindex_collection_handles contains collection.handle
+      assign is_noindex = true
+    endif
+
+    if current_tags != blank
+      assign is_noindex = true
+    endif
 
     if collection.sort_by != blank
       assign is_noindex = true
