@@ -15,8 +15,8 @@
         "product_BjE6jA": {
           "type": "product",
           "settings": {
-            "image": "shopify://shop_images/DEF68_banner.png",
-            "image_mobile": "shopify://shop_images/DEF68_banner_m.png",
+            "image": "shopify://shop_images/DEF68.jpg",
+            "image_mobile": "shopify://shop_images/MBDEF68banner0070-_0-00-00-00.jpg",
             "product": "forx-defender68-he-magnetic-keyboard",
             "series_title": "FORX",
             "title": "Defender 68 HE",
@@ -24,9 +24,9 @@
             "show_price": false,
             "text_color": "#ffffff",
             "nav_text_color": "#ffffff",
-            "h_align": "left",
+            "h_align": "right",
             "v_align": "center",
-            "txt_align": "left",
+            "txt_align": "right",
             "mobile_v_align": "top",
             "link_text": "Shop Now",
             "btn_text_color": "#ffffff",
