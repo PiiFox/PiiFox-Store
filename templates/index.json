@@ -294,7 +294,6 @@
     },
     "featured_split_banner_home": {
       "type": "featured-split-banner",
-      "disabled": true,
       "name": "Featured Split Banner",
       "settings": {
         "title": "Style Your Keyboard",
@@ -302,8 +301,8 @@
         "button_label": "Shop New Arrivals",
         "button_link": "shopify://collections/keycaps",
         "show_button_arrow": true,
-        "banner_image": "shopify://shop_images/ChatGPT_2026_11_20_16_42_04.jpg",
-        "mobile_banner_image": "shopify://shop_images/3d00ae9f48a5b96116d0ea4aa6905400.jpg",
+        "banner_image": "shopify://shop_images/banner-pc.webp",
+        "mobile_banner_image": "shopify://shop_images/banner-mb.webp",
         "desktop_height": 460,
         "text_col_width": 38,
         "border_radius": 20,
