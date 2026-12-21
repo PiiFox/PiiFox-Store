@@ -299,7 +299,7 @@
         "title": "Style Your Keyboard",
         "description": "Discover original keycap designs that transform your keyboard and bring your personal style to your setup.",
         "button_label": "Shop New Keycaps",
-        "button_link": "shopify://collections/keycaps",
+        "button_link": "shopify://collections/keycaps-new",
         "show_button_arrow": true,
         "banner_image": "shopify://shop_images/banner-pc.webp",
         "mobile_banner_image": "shopify://shop_images/banner-mb.webp",
