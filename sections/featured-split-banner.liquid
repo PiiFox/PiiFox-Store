@@ -5,10 +5,8 @@
   assign desc_color = section.settings.description_color | default: '#9a9aa2'
   assign btn_bg = section.settings.btn_bg_color | default: '#ffffff'
   assign btn_text = section.settings.btn_text_color | default: '#111111'
-  assign btn_hover_bg = section.settings.btn_hover_bg_color | default: '#0a6830'
+  assign btn_hover_bg = section.settings.btn_hover_bg_color | default: '#1a1a1f'
   assign btn_hover_text = section.settings.btn_hover_text_color | default: '#ffffff'
-  assign btn_hover_glow = btn_hover_bg | color_modify: 'alpha', 0.48
-  assign btn_active_ring = btn_hover_bg | color_modify: 'alpha', 0.36
 
   assign desktop_height = section.settings.desktop_height | default: 520
   assign text_col_width = section.settings.text_col_width | default: 38
@@ -162,11 +160,11 @@
 
   .fsb-section-{{ section.id }} .fsb-btn:hover {
     color: {{ btn_hover_text }};
-    border-color: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.85);
     transform: translateY(-2px);
     box-shadow:
-      0 10px 28px {{ btn_hover_glow }},
-      0 0 0 1px rgba(255, 255, 255, 0.16);
+      0 10px 28px rgba(255, 255, 255, 0.18),
+      0 0 0 1px rgba(255, 255, 255, 0.22);
   }
 
   .fsb-section-{{ section.id }} .fsb-btn:hover::before,
@@ -183,21 +181,22 @@
 
   .fsb-section-{{ section.id }} .fsb-btn:active {
     color: {{ btn_hover_text }};
-    border-color: rgba(255, 255, 255, 0.36);
+    border-color: #ffffff;
     transform: translateY(0) scale(0.96);
-    filter: brightness(1.12);
+    filter: brightness(1.18);
     box-shadow:
-      0 0 0 4px {{ btn_active_ring }},
-      0 4px 16px {{ btn_hover_glow }};
+      0 0 0 4px rgba(255, 255, 255, 0.26),
+      0 4px 18px rgba(255, 255, 255, 0.22);
     transition-duration: 0.1s;
   }
 
   .fsb-section-{{ section.id }} .fsb-btn:focus-visible {
     outline: none;
     color: {{ btn_hover_text }};
+    border-color: #ffffff;
     box-shadow:
       0 0 0 3px {{ card_bg }},
-      0 0 0 5px {{ btn_hover_bg }};
+      0 0 0 5px rgba(255, 255, 255, 0.85);
   }
 
   .fsb-section-{{ section.id }} .fsb-btn-arrow {
@@ -621,7 +620,7 @@
       "type": "color",
       "id": "btn_hover_bg_color",
       "label": "Button Hover Background (按钮悬停高亮背景色)",
-      "default": "#0a6830"
+      "default": "#1a1a1f"
     },
     {
       "type": "color",
