@@ -97,46 +97,83 @@
 </div>
 <script>
 (function() {
-  function initServiceSwiper() {
-    const swiperSelector = '.shop-confidence-section-{{ section.id }} .swiper-container';
+  const sectionSelector = '.shop-confidence-section-{{ section.id }}';
+  const swiperSelector = sectionSelector + ' .swiper-container';
+  const desktopMQ = window.matchMedia('(min-width: 1600px)');
+  let currentIsScroll = null;
+  let resizeTimer = null;
+
+  function initServiceSwiper(forceReinit) {
     const container = document.querySelector(swiperSelector);
     if (!container || typeof Swiper === 'undefined') return;
+
+    const isScroll = !desktopMQ.matches;
+
+    if (!forceReinit && container.swiper && !container.swiper.destroyed && currentIsScroll === isScroll) {
+      container.swiper.update();
+      return;
+    }
 
     if (container.swiper) {
       try { container.swiper.destroy(true, true); } catch(e) {}
     }
 
-    let isScroll = window.innerWidth < 1600;
-    new Swiper(swiperSelector, {
-      loop: isScroll,
-      autoplay: isScroll ? { delay: 3500, disableOnInteraction: false } : false,
-      allowTouchMove: isScroll,
-      centeredSlides: isScroll,
-      spaceBetween: isScroll ? 40 : 0,
-      breakpoints: {
-        0: { slidesPerView: 1.2 },
-        768: { slidesPerView: 2 },
-        1200: { slidesPerView: 3 },
-        1600: { slidesPerView: 4 }
-      }
-    });
+    currentIsScroll = isScroll;
+    container.classList.toggle('is-scroll-mode', isScroll);
+
+    const slideCount = container.querySelectorAll('.swiper-wrapper > .swiper-slide').length || 4;
+
+    if (isScroll) {
+      new Swiper(swiperSelector, {
+        loop: true,
+        autoplay: { delay: 3500, disableOnInteraction: false },
+        allowTouchMove: true,
+        centeredSlides: true,
+        spaceBetween: 40,
+        breakpoints: {
+          0: { slidesPerView: 1.2 },
+          768: { slidesPerView: 2 },
+          1200: { slidesPerView: 3 }
+        }
+      });
+    } else {
+      new Swiper(swiperSelector, {
+        loop: false,
+        autoplay: false,
+        allowTouchMove: false,
+        centeredSlides: false,
+        spaceBetween: 0,
+        slidesPerView: Math.min(slideCount, 4)
+      });
+    }
   }
 
-  let resizeTimer;
+  function handleMediaChange() {
+    initServiceSwiper(true);
+  }
+
+  if (typeof desktopMQ.addEventListener === 'function') {
+    desktopMQ.addEventListener('change', handleMediaChange);
+  } else if (typeof desktopMQ.addListener === 'function') {
+    desktopMQ.addListener(handleMediaChange);
+  }
+
   window.addEventListener('resize', function() {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(initServiceSwiper, 400);
+    resizeTimer = setTimeout(function() {
+      initServiceSwiper(false);
+    }, 200);
   });
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initServiceSwiper);
+    document.addEventListener('DOMContentLoaded', function() { initServiceSwiper(true); });
   } else {
-    initServiceSwiper();
+    initServiceSwiper(true);
   }
 
   document.addEventListener('shopify:section:load', function(e) {
-    if (e.target && e.target.querySelector && e.target.querySelector('.shop-confidence-section-{{ section.id }}')) {
-      initServiceSwiper();
+    if (e.target && e.target.querySelector && e.target.querySelector(sectionSelector)) {
+      initServiceSwiper(true);
     }
   });
 })();
@@ -144,12 +181,12 @@
 {% style %}
   .shop-confidence-section-{{ section.id }} {
       background-color: #fff;
-      padding: 4em 0;
+      padding: 4em 2em;
   }
   .shop-confidence-section-{{ section.id }} .shop-confidence-section--wrapper {
       padding: 2em;
       display: grid;
-      grid-template-columns: 1fr 4fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
       grid-gap: 2em;
       border-radius: 1em;
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -193,6 +230,7 @@
   }
   .shop-confidence-section-{{ section.id }} .shop-confidence-section--wrapper .shop-confidence-section-content {
       width: 100%;
+      min-width: 0;
       margin: 0 auto;
       overflow: hidden;
       position: relative;
@@ -207,11 +245,13 @@
       align-items: stretch;
   }
   .shop-confidence-section-{{ section.id }} .shop-confidence-section--wrapper .swiper-slide {
-      height: 100%;
+      height: auto;
       display: flex;
       padding: 1em 0;
+      box-sizing: border-box;
   }
   .shop-confidence-section-{{ section.id }} .swiper-slide .service-item {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -219,6 +259,7 @@
       text-align: center;
       padding: 0 1em;
       border-right: 1px solid #f5f5f5;
+      box-sizing: border-box;
   }
   .shop-confidence-section-{{ section.id }} .swiper-slide .service-item.last-item {
       border-right: 0;
@@ -254,7 +295,10 @@
     opacity: 1;
   }
 
-  @media screen and (max-width: 1700px) {
+  @media screen and (max-width: 1599.98px) {
+    .shop-confidence-section-{{ section.id }} {
+        padding: 4em 0;
+    }
     .shop-confidence-section-{{ section.id }} .shop-confidence-section--wrapper {
         display: flex;
         flex-direction: column;
@@ -270,6 +314,7 @@
     }
     .shop-confidence-section-{{ section.id }} .shop-confidence-section--wrapper .shop-confidence-section-title {
         width: max-content;
+        max-width: 100%;
     }
     .shop-confidence-section-{{ section.id }} .shop-confidence-section--wrapper .shop-confidence-section-title::before {
         left: calc(50% - 0.8em);
@@ -283,21 +328,23 @@
     .shop-confidence-section-{{ section.id }} .shop-confidence-section--wrapper .swiper-slide {
         position: relative;
         width: 100%;
-        height: 20em;
+        height: 22em;
+        padding: 2em 0;
     }
     .shop-confidence-section-{{ section.id }} .swiper-slide .service-item {
         width: 100%;
         height: 100%;
-        padding: 4em 2em ;
+        padding: 2.5em 2em;
+        border-right: 0;
         border-radius: 1em;
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
-    .shop-confidence-section-{{ section.id }} .swiper-slide-active .service-item {
+    .shop-confidence-section-{{ section.id }} .swiper-container.is-scroll-mode .swiper-slide-active .service-item,
+    .shop-confidence-section-{{ section.id }} .swiper-container.is-scroll-mode .swiper-slide-duplicate-active .service-item {
         transform: scale(1.08);
     }
-    
   }
 
   @media screen and (max-width: 768px) {
