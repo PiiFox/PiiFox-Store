@@ -5,14 +5,19 @@
   assign desc_color = section.settings.description_color | default: '#9a9aa2'
   assign btn_bg = section.settings.btn_bg_color | default: '#ffffff'
   assign btn_text = section.settings.btn_text_color | default: '#111111'
+  assign btn_hover_bg = section.settings.btn_hover_bg_color | default: '#0a6830'
+  assign btn_hover_text = section.settings.btn_hover_text_color | default: '#ffffff'
+  assign btn_hover_glow = btn_hover_bg | color_modify: 'alpha', 0.48
+  assign btn_active_ring = btn_hover_bg | color_modify: 'alpha', 0.36
 
-  assign desktop_height = section.settings.desktop_height | default: 460
+  assign desktop_height = section.settings.desktop_height | default: 520
   assign text_col_width = section.settings.text_col_width | default: 38
   assign media_col_width = 100 | minus: text_col_width
   assign border_radius = section.settings.border_radius | default: 20
   assign pad_top = section.settings.padding_top | default: 16
   assign pad_bottom = section.settings.padding_bottom | default: 24
-  assign title_size = section.settings.title_font_size | default: 46
+  assign title_size = section.settings.title_font_size | default: 48
+  assign desc_size = section.settings.description_font_size | default: 17
   assign m_title_size = section.settings.mobile_title_font_size | default: 22
 
   assign desktop_img = section.settings.banner_image
@@ -53,14 +58,14 @@
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    padding: 52px 36px 52px 58px;
+    padding: 44px 32px 44px 52px;
     background-color: {{ card_bg }};
   }
 
   .fsb-section-{{ section.id }} .fsb-title {
     margin: 0;
     font-family: "PF_Bold", "PF_Semibold", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: clamp(32px, 3.1vw, {{ title_size }}px);
+    font-size: clamp({{ title_size | times: 0.65 | round | at_least: 28 }}px, 3.0vw, {{ title_size }}px);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.025em;
@@ -71,10 +76,10 @@
   }
 
   .fsb-section-{{ section.id }} .fsb-desc {
-    margin: 18px 0 0;
-    max-width: 380px;
+    margin: 20px 0 0;
+    max-width: 440px;
     font-family: "PF_Normal", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 15px;
+    font-size: {{ desc_size }}px;
     font-weight: 400;
     line-height: 1.6;
     letter-spacing: 0;
@@ -84,45 +89,129 @@
   }
 
   .fsb-section-{{ section.id }} .fsb-actions {
-    margin-top: 32px;
+    margin-top: 30px;
   }
 
   .fsb-section-{{ section.id }} .fsb-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 14px;
-    min-height: 48px;
-    padding: 13px 28px;
+    min-height: 52px;
+    padding: 14px 32px;
     border-radius: 999px;
     background-color: {{ btn_bg }};
     color: {{ btn_text }};
     font-family: "PF_Semibold", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     text-decoration: none;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.25s ease, box-shadow 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.28s ease,
+      border-color 0.28s ease,
+      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.2s ease;
+  }
+
+  .fsb-section-{{ section.id }} .fsb-btn > span {
+    position: relative;
+    z-index: 2;
+  }
+
+  .fsb-section-{{ section.id }} .fsb-btn::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 0;
+    border-radius: inherit;
+    background-color: {{ btn_hover_bg }};
+    transform: translateX(-102%);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fsb-section-{{ section.id }} .fsb-btn::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: -60%;
+    width: 48%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.34) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: translateX(-40%) skewX(-22deg);
+    opacity: 0;
+    transition: opacity 0.15s ease;
   }
 
   .fsb-section-{{ section.id }} .fsb-btn:hover {
+    color: {{ btn_hover_text }};
+    border-color: rgba(255, 255, 255, 0.24);
     transform: translateY(-2px);
-    opacity: 0.92;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    box-shadow:
+      0 10px 28px {{ btn_hover_glow }},
+      0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+
+  .fsb-section-{{ section.id }} .fsb-btn:hover::before,
+  .fsb-section-{{ section.id }} .fsb-btn:active::before,
+  .fsb-section-{{ section.id }} .fsb-btn:focus-visible::before {
+    transform: translateX(0);
+  }
+
+  .fsb-section-{{ section.id }} .fsb-btn:hover::after {
+    opacity: 1;
+    transform: translateX(460%) skewX(-22deg);
+    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  .fsb-section-{{ section.id }} .fsb-btn:active {
+    color: {{ btn_hover_text }};
+    border-color: rgba(255, 255, 255, 0.36);
+    transform: translateY(0) scale(0.96);
+    filter: brightness(1.12);
+    box-shadow:
+      0 0 0 4px {{ btn_active_ring }},
+      0 4px 16px {{ btn_hover_glow }};
+    transition-duration: 0.1s;
+  }
+
+  .fsb-section-{{ section.id }} .fsb-btn:focus-visible {
+    outline: none;
+    color: {{ btn_hover_text }};
+    box-shadow:
+      0 0 0 3px {{ card_bg }},
+      0 0 0 5px {{ btn_hover_bg }};
   }
 
   .fsb-section-{{ section.id }} .fsb-btn-arrow {
     display: inline-flex;
     align-items: center;
-    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .fsb-section-{{ section.id }} .fsb-btn:hover .fsb-btn-arrow {
-    transform: translateX(4px);
+    transform: translateX(5px);
+  }
+
+  .fsb-section-{{ section.id }} .fsb-btn:active .fsb-btn-arrow {
+    transform: translateX(7px);
   }
 
   /* Right Banner Column */
@@ -137,6 +226,8 @@
   }
 
   .fsb-section-{{ section.id }} .fsb-media-picture {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -157,10 +248,10 @@
 
   /* Empty State Placeholder (visible until banner image is uploaded) */
   .fsb-section-{{ section.id }} .fsb-placeholder {
-    position: relative;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    min-height: {{ desktop_height }}px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -199,16 +290,19 @@
   @media screen and (max-width: 1024px) {
     .fsb-section-{{ section.id }} .fsb-card {
       grid-template-columns: 44% 56%;
-      min-height: {{ desktop_height | times: 0.82 | round | at_least: 340 }}px;
+      min-height: {{ desktop_height | times: 0.84 | round | at_least: 340 }}px;
     }
 
-    .fsb-section-{{ section.id }} .fsb-media-col,
-    .fsb-section-{{ section.id }} .fsb-placeholder {
-      min-height: {{ desktop_height | times: 0.82 | round | at_least: 340 }}px;
+    .fsb-section-{{ section.id }} .fsb-media-col {
+      min-height: {{ desktop_height | times: 0.84 | round | at_least: 340 }}px;
     }
 
     .fsb-section-{{ section.id }} .fsb-text-col {
-      padding: 40px 28px 40px 36px;
+      padding: 36px 28px 36px 36px;
+    }
+
+    .fsb-section-{{ section.id }} .fsb-desc {
+      font-size: {{ desc_size | minus: 1 | at_least: 14 }}px;
     }
   }
 
@@ -282,10 +376,14 @@
   @media (prefers-reduced-motion: reduce) {
     .fsb-section-{{ section.id }} .fsb-media-img,
     .fsb-section-{{ section.id }} .fsb-btn,
+    .fsb-section-{{ section.id }} .fsb-btn::before,
+    .fsb-section-{{ section.id }} .fsb-btn::after,
     .fsb-section-{{ section.id }} .fsb-btn-arrow {
       transition: none;
     }
-    .fsb-section-{{ section.id }} .fsb-card:hover .fsb-media-img {
+    .fsb-section-{{ section.id }} .fsb-card:hover .fsb-media-img,
+    .fsb-section-{{ section.id }} .fsb-btn:hover,
+    .fsb-section-{{ section.id }} .fsb-btn:active {
       transform: none;
     }
   }
@@ -433,11 +531,11 @@
       "type": "range",
       "id": "desktop_height",
       "label": "Desktop Card Height (桌面端卡片高度)",
-      "min": 340,
-      "max": 620,
+      "min": 300,
+      "max": 680,
       "step": 10,
       "unit": "px",
-      "default": 460
+      "default": 520
     },
     {
       "type": "range",
@@ -520,14 +618,36 @@
       "default": "#111111"
     },
     {
+      "type": "color",
+      "id": "btn_hover_bg_color",
+      "label": "Button Hover Background (按钮悬停高亮背景色)",
+      "default": "#0a6830"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_text_color",
+      "label": "Button Hover Text Color (按钮悬停文字颜色)",
+      "default": "#ffffff"
+    },
+    {
       "type": "range",
       "id": "title_font_size",
       "label": "Desktop Heading Size (桌面端标题字号)",
       "min": 28,
-      "max": 64,
+      "max": 72,
       "step": 2,
       "unit": "px",
-      "default": 46
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "label": "Desktop Description Size (桌面端描述字号)",
+      "min": 13,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 17
     },
     {
       "type": "range",
