@@ -1,9 +1,54 @@
 
 {% assign first_banner = section.blocks.first %}
 {% if first_banner.settings.image != blank %}
-  {% assign first_mobile_banner = first_banner.settings.image_mobile | default: first_banner.settings.image %}
-  <link rel="preload" as="image" media="(min-width: 769px)" imagesrcset="{{ first_banner.settings.image | image_url: width: 1024 }} 1024w, {{ first_banner.settings.image | image_url: width: 1920 }} 1920w, {{ first_banner.settings.image | image_url: width: 2560 }} 2560w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" media="(max-width: 768px)" imagesrcset="{{ first_mobile_banner | image_url: width: 370 }} 370w, {{ first_mobile_banner | image_url: width: 768 }} 768w" imagesizes="100vw" fetchpriority="high">
+  {% liquid
+    assign first_desktop_banner = first_banner.settings.image
+    assign first_mobile_banner = first_banner.settings.image_mobile | default: first_desktop_banner
+    assign first_desktop_aspect = first_desktop_banner.aspect_ratio | default: 2.4
+    assign first_min_desktop_width = 800 | times: first_desktop_aspect | round | at_least: 1024
+    assign first_desktop_sizes = '(max-width: 768px) 100vw, (max-width: ' | append: first_min_desktop_width | append: 'px) ' | append: first_min_desktop_width | append: 'px, 100vw'
+    assign first_mobile_aspect = first_mobile_banner.aspect_ratio | default: 1.536
+    assign first_min_mobile_width = 500 | times: first_mobile_aspect | round | at_least: 375
+    assign first_mobile_sizes = '(max-width: ' | append: first_min_mobile_width | append: 'px) ' | append: first_min_mobile_width | append: 'px, 100vw'
+    assign desktop_widths = '1024,1440,1920,2560,3840' | split: ','
+    assign mobile_widths = '540,768,1080,1536' | split: ','
+  %}
+  {%- capture first_desktop_srcset -%}
+    {%- assign has_original_width = false -%}
+    {%- assign emitted_count = 0 -%}
+    {%- for w_str in desktop_widths -%}
+      {%- assign w = w_str | plus: 0 -%}
+      {%- if first_desktop_banner.width == blank or w <= first_desktop_banner.width -%}
+        {%- if emitted_count > 0 -%}, {% endif -%}
+        {{ first_desktop_banner | image_url: width: w }} {{ w }}w
+        {%- assign emitted_count = emitted_count | plus: 1 -%}
+        {%- if w == first_desktop_banner.width -%}{%- assign has_original_width = true -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if first_desktop_banner.width != blank and has_original_width == false -%}
+      {%- if emitted_count > 0 -%}, {% endif -%}
+      {{ first_desktop_banner | image_url: width: first_desktop_banner.width }} {{ first_desktop_banner.width }}w
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- capture first_mobile_srcset -%}
+    {%- assign has_original_width = false -%}
+    {%- assign emitted_count = 0 -%}
+    {%- for w_str in mobile_widths -%}
+      {%- assign w = w_str | plus: 0 -%}
+      {%- if first_mobile_banner.width == blank or w <= first_mobile_banner.width -%}
+        {%- if emitted_count > 0 -%}, {% endif -%}
+        {{ first_mobile_banner | image_url: width: w }} {{ w }}w
+        {%- assign emitted_count = emitted_count | plus: 1 -%}
+        {%- if w == first_mobile_banner.width -%}{%- assign has_original_width = true -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if first_mobile_banner.width != blank and has_original_width == false -%}
+      {%- if emitted_count > 0 -%}, {% endif -%}
+      {{ first_mobile_banner | image_url: width: first_mobile_banner.width }} {{ first_mobile_banner.width }}w
+    {%- endif -%}
+  {%- endcapture -%}
+  <link rel="preload" as="image" media="(min-width: 769px)" imagesrcset="{{ first_desktop_srcset | strip }}" imagesizes="{{ first_desktop_sizes }}" fetchpriority="high">
+  <link rel="preload" as="image" media="(max-width: 768px)" imagesrcset="{{ first_mobile_srcset | strip }}" imagesizes="{{ first_mobile_sizes }}" fetchpriority="high">
 {% endif %}
 
 {% style %}
@@ -332,8 +377,17 @@
         class="custom-swiper-item slide-{{ block.id }} swiper-slide{% if forloop.first %} swiper-slide-active{% endif %} place-items-middle"
       >
         {% liquid
-          assign image_alt = block.settings.alt 
-          assign mobile_banner = block.settings.image_mobile | default: block.settings.image
+          assign image_alt = block.settings.alt
+          assign desktop_banner = block.settings.image
+          assign mobile_banner = block.settings.image_mobile | default: desktop_banner
+          assign desktop_aspect = desktop_banner.aspect_ratio | default: 2.4
+          assign min_desktop_width = 800 | times: desktop_aspect | round | at_least: 1024
+          assign desktop_sizes = '(max-width: 768px) 100vw, (max-width: ' | append: min_desktop_width | append: 'px) ' | append: min_desktop_width | append: 'px, 100vw'
+          assign mobile_aspect = mobile_banner.aspect_ratio | default: 1.536
+          assign min_mobile_width = 500 | times: mobile_aspect | round | at_least: 375
+          assign mobile_sizes = '(max-width: ' | append: min_mobile_width | append: 'px) ' | append: min_mobile_width | append: 'px, 100vw'
+          assign desktop_widths = '1024,1440,1920,2560,3840' | split: ','
+          assign mobile_widths = '540,768,1080,1536' | split: ','
           if image_alt == blank
             if block.type == 'product' and block.settings.product != blank
               assign block_product = block.settings.product
@@ -348,23 +402,57 @@
               assign image_alt = block.settings.title
             endif
           endif
-         %}
+        %}
+        {%- capture desktop_srcset -%}
+          {%- assign has_original_width = false -%}
+          {%- assign emitted_count = 0 -%}
+          {%- for w_str in desktop_widths -%}
+            {%- assign w = w_str | plus: 0 -%}
+            {%- if desktop_banner.width == blank or w <= desktop_banner.width -%}
+              {%- if emitted_count > 0 -%}, {% endif -%}
+              {{ desktop_banner | image_url: width: w }} {{ w }}w
+              {%- assign emitted_count = emitted_count | plus: 1 -%}
+              {%- if w == desktop_banner.width -%}{%- assign has_original_width = true -%}{%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if desktop_banner.width != blank and has_original_width == false -%}
+            {%- if emitted_count > 0 -%}, {% endif -%}
+            {{ desktop_banner | image_url: width: desktop_banner.width }} {{ desktop_banner.width }}w
+          {%- endif -%}
+        {%- endcapture -%}
+        {%- capture mobile_srcset -%}
+          {%- assign has_original_width = false -%}
+          {%- assign emitted_count = 0 -%}
+          {%- for w_str in mobile_widths -%}
+            {%- assign w = w_str | plus: 0 -%}
+            {%- if mobile_banner.width == blank or w <= mobile_banner.width -%}
+              {%- if emitted_count > 0 -%}, {% endif -%}
+              {{ mobile_banner | image_url: width: w }} {{ w }}w
+              {%- assign emitted_count = emitted_count | plus: 1 -%}
+              {%- if w == mobile_banner.width -%}{%- assign has_original_width = true -%}{%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if mobile_banner.width != blank and has_original_width == false -%}
+            {%- if emitted_count > 0 -%}, {% endif -%}
+            {{ mobile_banner | image_url: width: mobile_banner.width }} {{ mobile_banner.width }}w
+          {%- endif -%}
+        {%- endcapture -%}
         <div class="custom-swiper-slide-bg">
           <picture>
             <source
               media="(max-width: 768px)"
-              srcset="{{ mobile_banner | image_url: width: 370 }} 370w, {{ mobile_banner | image_url: width: 768 }} 768w"
-              sizes="100vw"
+              srcset="{{ mobile_srcset | strip }}"
+              sizes="{{ mobile_sizes }}"
             >
             <img
               alt="{{ image_alt | escape }}"
-              width="1920"
-              height="800"
+              width="{{ desktop_banner.width | default: 1920 }}"
+              height="{{ desktop_banner.height | default: 800 }}"
               {% if forloop.first %}fetchpriority="high"{% endif %}
               decoding="{% if forloop.first %}auto{% else %}async{% endif %}"
-              src="{{ block.settings.image | image_url: width: 1920 }}"
-              srcset="{{ block.settings.image | image_url: width: 1024 }} 1024w, {{ block.settings.image | image_url: width: 1920 }} 1920w, {{ block.settings.image | image_url: width: 2560 }} 2560w"
-              sizes="100vw"
+              src="{{ desktop_banner | image_url: width: 2560 }}"
+              srcset="{{ desktop_srcset | strip }}"
+              sizes="{{ desktop_sizes }}"
               loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
             >
           </picture>
