@@ -93,6 +93,7 @@
   .fsb-section-{{ section.id }} .fsb-btn {
     position: relative;
     overflow: hidden;
+    overflow: clip;
     isolation: isolate;
     display: inline-flex;
     align-items: center;
@@ -118,8 +119,7 @@
       transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
       color 0.28s ease,
       border-color 0.28s ease,
-      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-      filter 0.2s ease;
+      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .fsb-section-{{ section.id }} .fsb-btn > span {
@@ -130,32 +130,48 @@
   .fsb-section-{{ section.id }} .fsb-btn::before {
     content: "";
     position: absolute;
-    inset: -1px;
+    inset: 0;
     z-index: 0;
     border-radius: inherit;
     background-color: {{ btn_hover_bg }};
-    transform: translateX(-102%);
+    transform: translateX(-101%);
     transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes fsb-btn-sheen-{{ section.id }} {
+    0% {
+      background-position: 100% 0;
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      background-position: 0% 0;
+      opacity: 0;
+    }
   }
 
   .fsb-section-{{ section.id }} .fsb-btn::after {
     content: "";
     position: absolute;
-    top: -20%;
-    bottom: -20%;
-    left: -60%;
-    width: 48%;
+    inset: 0;
     z-index: 1;
+    border-radius: inherit;
     pointer-events: none;
-    background: linear-gradient(
-      105deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.34) 50%,
-      rgba(255, 255, 255, 0) 100%
+    background-image: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0.32) 50%,
+      rgba(255, 255, 255, 0) 60%
     );
-    transform: translateX(-40%) skewX(-22deg);
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
+    background-position: 100% 0;
     opacity: 0;
-    transition: opacity 0.15s ease;
   }
 
   .fsb-section-{{ section.id }} .fsb-btn:hover {
@@ -174,16 +190,13 @@
   }
 
   .fsb-section-{{ section.id }} .fsb-btn:hover::after {
-    opacity: 1;
-    transform: translateX(460%) skewX(-22deg);
-    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    animation: fsb-btn-sheen-{{ section.id }} 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .fsb-section-{{ section.id }} .fsb-btn:active {
     color: {{ btn_hover_text }};
     border-color: #ffffff;
     transform: translateY(0) scale(0.96);
-    filter: brightness(1.18);
     box-shadow:
       0 0 0 4px rgba(255, 255, 255, 0.26),
       0 4px 18px rgba(255, 255, 255, 0.22);
@@ -379,6 +392,7 @@
     .fsb-section-{{ section.id }} .fsb-btn::after,
     .fsb-section-{{ section.id }} .fsb-btn-arrow {
       transition: none;
+      animation: none;
     }
     .fsb-section-{{ section.id }} .fsb-card:hover .fsb-media-img,
     .fsb-section-{{ section.id }} .fsb-btn:hover,
