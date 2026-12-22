@@ -80,7 +80,7 @@
       </div>
     </div>
   </div>
-  {%- render 'collection-pin-products' -%}
+  {%- render 'collection-pin-products', collection: collection -%}
 </div>
 
 {%- if section.settings.enable_sidebar == false or section.settings.filter_style == 'drawer' or collection.filters.size == 0 -%}

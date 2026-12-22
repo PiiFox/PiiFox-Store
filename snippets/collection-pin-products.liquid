@@ -1,8 +1,18 @@
 {% comment %}
   Pin specific products to the top of any collection grid via URL query parameter.
-  Usage: /collections/keycaps?sort_top=product-handle
-         /collections/keycaps?sort_top=handle-1,handle-2
+  Supports full product handle or short keycap name (without profile/keycap-set suffix).
+  Usage: /collections/keycaps-new?sort_top=nuclear-power
+         /collections/keycaps-new?sort_top=nuclear-power,wukong
+         /collections/keycaps-new?sort_top=nuclear-power-cherry-profile-keycap-set
 {% endcomment %}
+{%- assign pin_collection = collection -%}
+{%- if pin_collection != blank -%}
+  {%- paginate pin_collection.products by 250 -%}
+    <script type="application/json" data-pin-collection-handles>
+      [{%- for p in pin_collection.products -%}{{ p.handle | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+    </script>
+  {%- endpaginate -%}
+{%- endif -%}
 <style>
   [data-pin-collection-grid].is-pin-loading {
     opacity: 0;
@@ -260,9 +270,82 @@
       grid.insertBefore(frag, grid.firstChild);
     }
 
+    function getCollectionHandles(childrenProducts) {
+      var handles = [];
+      var seen = {};
+
+      function addHandle(raw) {
+        var h = String(raw || '').trim().toLowerCase();
+        if (h && !seen[h]) {
+          seen[h] = true;
+          handles.push(h);
+        }
+      }
+
+      var scripts = document.querySelectorAll('script[data-pin-collection-handles]');
+      Array.prototype.forEach.call(scripts, function (scriptEl) {
+        try {
+          var parsed = JSON.parse(scriptEl.textContent || '[]');
+          if (Array.isArray(parsed)) {
+            parsed.forEach(addHandle);
+          }
+        } catch (e) {}
+      });
+
+      if (childrenProducts && childrenProducts.length) {
+        childrenProducts.forEach(function (card) {
+          addHandle(card.getAttribute('data-product-handle'));
+        });
+      }
+
+      return handles;
+    }
+
+    function resolveTokenToHandle(token, allHandles) {
+      var i, h;
+      // 1. Exact full handle match
+      for (i = 0; i < allHandles.length; i++) {
+        if (allHandles[i] === token) {
+          return allHandles[i];
+        }
+      }
+      // 2. Match after stripping -profile-keycap-set or -keycap-set (e.g. potion-moa / potion-cherry)
+      for (i = 0; i < allHandles.length; i++) {
+        h = allHandles[i];
+        if (
+          h.replace(/-profile-keycap-set$/, '') === token ||
+          h.replace(/-keycap-set$/, '') === token
+        ) {
+          return h;
+        }
+      }
+      // 3. Match after stripping -<profile>-profile-keycap-set (e.g. nuclear-power / wukong)
+      for (i = 0; i < allHandles.length; i++) {
+        h = allHandles[i];
+        if (h.replace(/-[a-z0-9]+-profile-keycap-set$/, '') === token) {
+          return h;
+        }
+      }
+      // 4. Fallback: use token directly as a handle
+      return token;
+    }
+
+    function resolvePinHandles(rawTokens, allHandles) {
+      var resolved = [];
+      var seen = {};
+      rawTokens.forEach(function (token) {
+        var h = resolveTokenToHandle(token, allHandles);
+        if (h && !seen[h]) {
+          seen[h] = true;
+          resolved.push(h);
+        }
+      });
+      return resolved;
+    }
+
     function runPinProducts() {
-      var handles = parsePinHandles();
-      if (!handles.length) {
+      var rawTokens = parsePinHandles();
+      if (!rawTokens.length) {
         return;
       }
 
@@ -273,6 +356,11 @@
 
       var currentPage = parseInt(grid.getAttribute('data-current-page') || '1', 10);
       var children = getDirectGridChildren(grid);
+      var allHandles = getCollectionHandles(children.products);
+      var handles = resolvePinHandles(rawTokens, allHandles);
+      if (!handles.length) {
+        return;
+      }
 
       // Build handle -> card map from current page
       var handleMap = {};
