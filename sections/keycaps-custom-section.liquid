@@ -10,14 +10,7 @@
 
     {%- comment -%} 2. 核心商品网格（PC 4列，Mobile 2列，穿插自定义营销卡片） {%- endcomment -%}
     {%- liquid
-      assign show_all_products = section.settings.show_all_products | default: false
-      assign products_limit = section.settings.products_limit | default: 24
       assign per_row = section.settings.per_row | default: 4
-      if show_all_products
-        assign paginate_by = 250
-      else
-        assign paginate_by = products_limit
-      endif
       assign enable_pin_sort_top = false
       if collection.handle == 'keycaps-new' or template.suffix == 'keycaps-new'
         assign enable_pin_sort_top = true
@@ -31,7 +24,7 @@
       endfor
     -%}
 
-    {%- paginate collection.products by paginate_by -%}
+    {%- paginate collection.products by 250 -%}
       {%- assign slot = 1 -%}
       <div
         class="grid grid--uniform keycaps-collection-grid"
@@ -110,7 +103,7 @@
         {%- endif -%}
       </div>
 
-      {%- if show_all_products and paginate.pages > 1 -%}
+      {%- if paginate.pages > 1 -%}
         {%- render 'pagination', paginate: paginate -%}
       {%- endif -%}
     {%- endpaginate -%}
@@ -427,22 +420,6 @@
       "min": 2,
       "max": 5,
       "step": 1
-    },
-    {
-      "type": "checkbox",
-      "id": "show_all_products",
-      "label": "Show all products in collection",
-      "info": "When enabled, ignores 'Products to Show in Grid' and displays all products in the collection (up to 250 per page, with pagination if more).",
-      "default": false
-    },
-    {
-      "type": "range",
-      "id": "products_limit",
-      "label": "Products to Show in Grid",
-      "min": 8,
-      "max": 48,
-      "step": 4,
-      "default": 24
     }
   ],
   "blocks": [
