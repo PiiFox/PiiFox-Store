@@ -59,6 +59,7 @@
         "title": "Keycaps New Arrivals",
         "subtitle": "Discover our newest keycap drops, fresh profile designs, and artisan-inspired sets.",
         "per_row": 4,
+        "show_all_products": true,
         "products_limit": 48
       }
     },
