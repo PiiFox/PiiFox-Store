@@ -1,3 +1,7 @@
+{%- assign ny27_keycaps_hero_override = false -%}
+{%- if settings.ny27_enable and request.page_type == 'collection' and collection.handle == 'keycaps' -%}
+  {%- assign ny27_keycaps_hero_override = true -%}
+{%- endif -%}
 {% style %}
   .custom-swiper--title {
     margin-bottom: 0rem;
@@ -167,6 +171,7 @@
     }
 
     {% if request.page_type == 'collection'
+      and ny27_keycaps_hero_override == false
       and collection.metafields.custom.banner == blank
       and collection.metafields.custom.mobile_banner == blank
     %}
@@ -209,7 +214,11 @@
             assign collection_category = 'keyboards'
           elsif handle_lower == 'keycaps' or types_lower contains 'keycaps' or tags_lower contains 'keycaps'
             assign collection_category = 'keycaps'
-            assign tcolor = '#000'
+            if ny27_keycaps_hero_override
+              assign tcolor = '#fff'
+            else
+              assign tcolor = '#000'
+            endif
           elsif handle_lower == 'switches' or types_lower contains 'switches' or tags_lower contains 'switches'
             assign collection_category = 'switches'
           else
@@ -220,7 +229,9 @@
       {% style %}
           .swiper-{{ section.id }} .slide-{{ block.id }}{position: relative;}
           .swiper-{{ section.id }} .slide-{{ block.id }} {
-            {% if request.page_type == 'collection' %}
+            {% if ny27_keycaps_hero_override %}
+              background-image: url('https://cdn.shopify.com/s/files/1/1001/2383/6697/files/20261224160916_300_2287.jpg?v=1798100259');
+            {% elsif request.page_type == 'collection' %}
               {% if collection.metafields.custom.banner %}
                 background-image: url({{ collection.metafields.custom.banner | image_url: width: 2560, format: 'webp'}});
               {% else %}
@@ -241,9 +252,90 @@
           .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content * {
             color: {{ tcolor }};
           }
+          {% if ny27_keycaps_hero_override %}
+            @media screen and (min-width: 769px) {
+              .swiper-{{ section.id }} .slide-{{ block.id }}.h-align-left .slide-content {
+                position: absolute !important;
+                left: auto !important;
+                right: 2.5% !important;
+                top: 44%;
+                transform: translateY(-50%);
+                width: 20.5% !important;
+                max-width: 320px;
+                min-width: 190px;
+                padding: 0 !important;
+                text-align: left;
+              }
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title {
+                line-height: 1.25;
+                margin-bottom: 0.5rem;
+              }
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe,
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe h3 {
+                font-size: 0.9rem !important;
+                line-height: 1.5 !important;
+              }
+            }
+            @media screen and (min-width: 769px) and (max-width: 1200px) {
+              .swiper-{{ section.id }} .slide-{{ block.id }}.h-align-left .slide-content {
+                right: 2% !important;
+                width: 22% !important;
+              }
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe,
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe h3 {
+                font-size: 0.82rem !important;
+              }
+            }
+            @media screen and (min-width: 769px) and (max-width: 995px) {
+              .swiper-{{ section.id }} .slide-{{ block.id }}.h-align-left .slide-content {
+                right: 2% !important;
+                top: 46%;
+                width: 22.5% !important;
+                min-width: 0 !important;
+              }
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title,
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title h2 {
+                font-size: clamp(1rem, 2vw, 1.25rem) !important;
+                line-height: 1.2 !important;
+                margin-bottom: 0.28rem !important;
+              }
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe,
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe h3 {
+                font-size: clamp(0.68rem, 1.15vw, 0.78rem) !important;
+                line-height: 1.38 !important;
+              }
+            }
+            @media screen and (max-width: 768px) {
+              .swiper-{{ section.id }} .slide-{{ block.id }}.place-items-top {
+                padding-top: 0.65rem !important;
+                align-content: start !important;
+                align-items: start !important;
+              }
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content {
+                padding: 0 14px !important;
+                margin: 0 !important;
+              }
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title,
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title h2 {
+                font-size: 1.4rem !important;
+                line-height: 1.2 !important;
+                margin: 0 0 6px 0 !important;
+                padding: 0 !important;
+              }
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe,
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe h3 {
+                font-size: 0.78rem !important;
+                line-height: 1.38 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+              }
+            }
+          {% endif %}
           @media screen and (max-width: 768px) {
             .swiper-{{ section.id }} .slide-{{ block.id }} {
-              {% if request.page_type == 'collection' %}
+              {% if ny27_keycaps_hero_override %}
+                background-image: url('https://cdn.shopify.com/s/files/1/1001/2383/6697/files/20261224160917_301_2287.jpg?v=1798100253');
+              {% elsif request.page_type == 'collection' %}
                 {% if collection.metafields.custom.mobile_banner %}
                   background-image: url({{ collection.metafields.custom.mobile_banner | image_url: width: 768, format: 'webp'}});
                 {% endif %}
@@ -306,6 +398,7 @@
       </div>
     {% endfor %}
   </div>
+  {% if section.blocks.size > 1 %}
   <div class="swiper-pagination"></div>
   <!-- If we need navigation buttons -->
   <div class="swiper-button-prev">
@@ -336,6 +429,7 @@
       <g><g><path d="M8.5830078125,6.166748046875C8.5830078125,6.564568046875,8.7410428125,6.9461080468750005,9.0223478125,7.227408046875L13.7950178125,12.000078046875L9.0223478125,16.772748046875C8.7410428125,17.054048046875,8.5830078125,17.435548046875,8.5830078125,17.833448046875C8.5830078125,18.661848046875,9.2545808125,19.333448046875,10.0830078125,19.333448046875C10.4808278125,19.333448046875,10.8623678125,19.175348046875,11.1436678125,18.894048046875L16.976997812500002,13.060738046875C17.2583078125,12.779438046875,17.4163378125,12.397908046875,17.4163378125,12.000078046875C17.4163378125,11.602258046875,17.2583078125,11.220728046875,16.976997812500002,10.939418046875L11.1436678125,5.106088046875C10.8623678125,4.824783046875,10.4808278125,4.666748046875,10.0830078125,4.666748046875C9.2545808125,4.666748046875,8.5830078125,5.338321046875,8.5830078125,6.166748046875Z" fill-rule="evenodd" fill="#FFFFFF" fill-opacity="1"></path></g></g>
     </svg>
   </div>
+  {% endif %}
 </div>
 {%- if section.settings.divider -%}
   </div>
