@@ -385,6 +385,11 @@
                       if bs_compare > bs_price and bs_price > 0
                         assign bs_on_sale = true
                         assign bs_pct = bs_compare | minus: bs_price | times: 100.0 | divided_by: bs_compare | round: 1 | ceil
+                      elsif product.compare_at_price > product.price and product.price > 0
+                        assign bs_price = product.price
+                        assign bs_compare = product.compare_at_price
+                        assign bs_on_sale = true
+                        assign bs_pct = bs_compare | minus: bs_price | times: 100.0 | divided_by: bs_compare | round: 1 | ceil
                       endif
                     -%}
                     <div class="swiper-slide best-sellers-slide">
@@ -479,6 +484,11 @@
                     assign bs_on_sale = false
                     assign bs_pct = 0
                     if bs_compare > bs_price and bs_price > 0
+                      assign bs_on_sale = true
+                      assign bs_pct = bs_compare | minus: bs_price | times: 100.0 | divided_by: bs_compare | round: 1 | ceil
+                    elsif product.compare_at_price > product.price and product.price > 0
+                      assign bs_price = product.price
+                      assign bs_compare = product.compare_at_price
                       assign bs_on_sale = true
                       assign bs_pct = bs_compare | minus: bs_price | times: 100.0 | divided_by: bs_compare | round: 1 | ceil
                     endif

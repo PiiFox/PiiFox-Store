@@ -59,6 +59,11 @@ Arguments
   if ny27_card_compare > ny27_card_price and ny27_card_price > 0
     assign ny27_card_on_sale = true
     assign ny27_card_pct = ny27_card_compare | minus: ny27_card_price | times: 100.0 | divided_by: ny27_card_compare | round: 1 | ceil
+  elsif product.compare_at_price > product.price and product.price > 0
+    assign ny27_card_price = product.price
+    assign ny27_card_compare = product.compare_at_price
+    assign ny27_card_on_sale = true
+    assign ny27_card_pct = ny27_card_compare | minus: ny27_card_price | times: 100.0 | divided_by: ny27_card_compare | round: 1 | ceil
   endif
 -%}
 
