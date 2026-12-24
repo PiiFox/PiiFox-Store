@@ -1,0 +1,1839 @@
+/* ==========================================================================
+   PiiFox Store — New Year 2026 -> 2027 Atmosphere Styles
+   Palette: Midnight Black (#0B0E0D) x Brand Emerald (#0A6830) x Champagne Gold (#D4AF37)
+   Loaded ONLY when settings.ny27_enable == true
+   ========================================================================== */
+
+:root {
+  --ny27-gold: #D4AF37;
+  --ny27-gold-light: #F3DFAB;
+  --ny27-gold-deep: #A67C1E;
+  --ny27-emerald: #0A6830;
+  --ny27-emerald-dark: #0D2618;
+  --ny27-obsidian: #090C0B;
+}
+
+/* --------------------------------------------------------------------------
+   1. Vibrant Top New Year Announcement Bar (No Countdown)
+   -------------------------------------------------------------------------- */
+.ny27-top-bar {
+  position: relative;
+  z-index: 890;
+  width: 100%;
+  color: #FFFFFF;
+  overflow: hidden;
+  border-bottom: none;
+}
+
+/* Vibrant Theme 1 (Default): Starry New Year Sapphire Blue & Gold */
+.ny27-top-bar--starry_blue_gold {
+  background: linear-gradient(
+    90deg,
+    #0C2D6E 0%,
+    #164CB0 24%,
+    #1F6CE0 50%,
+    #164CB0 76%,
+    #0C2D6E 100%
+  );
+  box-shadow: inset 0 -1px 0 rgba(255, 226, 138, 0.35);
+}
+
+/* Vibrant Theme 2: Brand Emerald & Champagne Gold */
+.ny27-top-bar--emerald_gold {
+  background: linear-gradient(
+    90deg,
+    #064E24 0%,
+    #0A7A37 26%,
+    #139B4B 50%,
+    #0A7A37 74%,
+    #064E24 100%
+  );
+  box-shadow: inset 0 -1px 0 rgba(255, 226, 138, 0.35);
+}
+
+/* Vibrant Theme 3: Bright Metallic Champagne Gold */
+.ny27-top-bar--champagne_gold {
+  background: linear-gradient(
+    90deg,
+    #C5941E 0%,
+    #E6BC4C 28%,
+    #F7DC88 50%,
+    #E6BC4C 72%,
+    #C5941E 100%
+  );
+  color: #16243D;
+  box-shadow: inset 0 -1px 0 rgba(12, 45, 110, 0.16);
+}
+
+/* Subtle festive bokeh sparkle dots in top bar background */
+.ny27-top-bar__bg-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.48;
+  background-image:
+    radial-gradient(circle at 12% 35%, rgba(255, 240, 185, 0.85) 0, rgba(255, 240, 185, 0) 2px),
+    radial-gradient(circle at 26% 72%, rgba(186, 230, 253, 0.78) 0, rgba(186, 230, 253, 0) 1.7px),
+    radial-gradient(circle at 74% 28%, rgba(255, 240, 185, 0.8) 0, rgba(255, 240, 185, 0) 2px),
+    radial-gradient(circle at 88% 68%, rgba(186, 230, 253, 0.78) 0, rgba(186, 230, 253, 0) 1.8px),
+    radial-gradient(circle at 46% 18%, rgba(255, 240, 185, 0.65) 0, rgba(255, 240, 185, 0) 1.5px),
+    radial-gradient(circle at 60% 80%, rgba(255, 240, 185, 0.65) 0, rgba(255, 240, 185, 0) 1.5px);
+}
+
+.ny27-top-bar__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 11px;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.ny27-top-bar__firework {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ny27-top-bar--champagne_gold .ny27-top-bar__firework {
+  color: #164CB0;
+}
+
+.ny27-top-bar__firework--right {
+  animation-delay: 1.4s;
+}
+
+@keyframes ny27FireworkBloom {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ny27GiftBob {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(5deg);
+  }
+}
+
+.ny27-top-bar__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFF3C4 0%, #F5CE62 100%);
+  color: #0D3275;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.ny27-top-bar--emerald_gold .ny27-top-bar__badge {
+  color: #064E24;
+}
+
+.ny27-top-bar--champagne_gold .ny27-top-bar__badge {
+  background: linear-gradient(135deg, #1B5AC7 0%, #0E347A 100%);
+  color: #FFF7D6;
+}
+
+.ny27-top-bar__text {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.ny27-top-bar__excl {
+  display: inline-block;
+  margin-left: 0.22em;
+}
+
+.ny27-top-bar--champagne_gold .ny27-top-bar__text {
+  color: #241604;
+  text-shadow: none;
+}
+
+.ny27-top-bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 236, 173, 0.7);
+  color: #FFF7D6 !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.ny27-top-bar__link:hover {
+  background: #FFF3C4;
+  color: #0D3275 !important;
+  transform: translateY(-1px);
+}
+
+.ny27-top-bar--champagne_gold .ny27-top-bar__link {
+  background: rgba(36, 22, 4, 0.12);
+  border-color: rgba(36, 22, 4, 0.45);
+  color: #241604 !important;
+}
+
+.ny27-top-bar--champagne_gold .ny27-top-bar__link:hover {
+  background: #241604;
+  color: #FFF3C4 !important;
+}
+
+.ny27-top-bar__arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.ny27-top-bar__link:hover .ny27-top-bar__arrow {
+  transform: translateX(3px);
+}
+
+@media screen and (max-width: 768px) {
+  .ny27-top-bar__inner {
+    padding: 7px 12px;
+    gap: 5px 8px;
+  }
+  .ny27-top-bar__firework {
+    display: none !important;
+  }
+  .ny27-top-bar__badge {
+    font-size: 10px;
+    padding: 1.5px 7px;
+  }
+  .ny27-top-bar__text {
+    font-size: 12px;
+  }
+  .ny27-top-bar__link {
+    font-size: 11px;
+    padding: 1.5px 8px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Navbar New Year Elements (No Colored Bottom Border + Fireworks & Gifts)
+   -------------------------------------------------------------------------- */
+
+.ny27-active #SiteHeader {
+  position: relative;
+}
+
+.ny27-active #SiteHeader.site-header--stuck {
+  position: fixed;
+}
+
+.ny27-active #SiteHeader > .page-width {
+  position: relative;
+  z-index: 2;
+}
+
+/* Prevent inner pages (collections/products/pages) from clipping top headings due to hardcoded 35px StickyHeaderWrap */
+.ny27-active:not(.template-index) #StickyHeaderWrap {
+  height: auto !important;
+  min-height: 66px;
+}
+
+@media screen and (max-width: 768px) {
+  .ny27-active:not(.template-index) #StickyHeaderWrap {
+    height: auto !important;
+    min-height: 62px;
+  }
+}
+
+/* 2A. Navbar Decorative Layer: Enhanced Glowing Hanging String Lights */
+.ny27-header-decor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* Prevent hovered nav category links from painting an opaque white box over hanging lights */
+.ny27-active.ny27-nav-line .site-nav--has-dropdown.is-focused > a,
+.ny27-active.ny27-nav-line .site-nav--has-dropdown:hover > a {
+  background-color: transparent !important;
+}
+
+.ny27-header-decor__garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 34px;
+  opacity: 0.96;
+  filter: drop-shadow(0 1px 4px rgba(246, 206, 92, 0.35));
+}
+
+.ny27-header-decor__garland--mobile {
+  display: none;
+}
+
+.ny27-garland-bulb {
+  animation: ny27BulbGlow 2.4s ease-in-out infinite;
+}
+
+.ny27-garland-bulb--2 {
+  animation-delay: 0.8s;
+}
+
+.ny27-garland-bulb--3 {
+  animation-delay: 1.6s;
+}
+
+@keyframes ny27BulbGlow {
+  0%, 100% {
+    opacity: 0.58;
+    filter: brightness(0.92);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.25);
+  }
+}
+
+.ny27-garland-pendant {
+  animation: ny27PendantShimmer 3s ease-in-out infinite;
+}
+
+.ny27-garland-pendant--2,
+.ny27-garland-pendant--m2 {
+  animation-delay: 1.5s;
+}
+
+@keyframes ny27PendantShimmer {
+  0%, 100% {
+    opacity: 0.52;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .ny27-header-decor {
+    display: block !important;
+  }
+  .ny27-header-decor__garland--desktop {
+    display: none;
+  }
+  .ny27-header-decor__garland--mobile {
+    display: block;
+    height: 26px;
+  }
+  /* Shift mobile navbar content slightly downward so hanging lights shine clearly above */
+  .ny27-active.ny27-nav-line #SiteHeader > .page-width {
+    padding-top: 14px;
+    padding-bottom: 4px;
+  }
+  /* Remove mobile navbar shadow overlay & eliminate gap between navbar and homepage hero banner */
+  .ny27-active .header-wrapper--sticky {
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .ny27-active.template-index .header-wrapper--sticky {
+    position: relative !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  .ny27-active.template-index #SiteHeader {
+    background: #ffffff !important;
+  }
+  /* Keep mobile navbar icons crisp black on white navbar (override homepage_banner inline white color & .is-light hover) */
+  .ny27-active.template-index #SiteHeader .site-nav__link,
+  .ny27-active.template-index #SiteHeader .site-nav__link:hover,
+  .ny27-active.template-index #SiteHeader .site-nav__link:focus,
+  .ny27-active.template-index #SiteHeader .site-nav__link--icon,
+  .ny27-active.template-index #SiteHeader .site-nav__link--icon:hover,
+  .ny27-active.template-index #SiteHeader .site-nav__icons > a,
+  .ny27-active.template-index #SiteHeader .site-nav__icons > a:hover,
+  .ny27-active.template-index #SiteHeader .site-nav__icons > button,
+  .ny27-active.template-index #SiteHeader .site-nav__icons > button:hover {
+    color: #111111 !important;
+  }
+  .ny27-active.template-index .main-content {
+    top: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .ny27-active #SiteHeader,
+  .ny27-active #SiteHeader.site-header--stuck,
+  .ny27-active #SiteHeader.site-header--opening {
+    box-shadow: none !important;
+  }
+}
+
+/* 2B. Logo Festive Gift Box + '2027' Badge */
+.ny27-active.ny27-has-logo-badge .header-item--logo {
+  flex: 0 0 auto !important;
+  max-width: none;
+}
+
+.ny27-active.ny27-has-logo-badge .site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.ny27-active.ny27-has-logo-badge .site-header__logo-link {
+  flex-shrink: 0;
+  margin: 0 !important;
+  padding-top: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+}
+
+.ny27-active.ny27-has-logo-badge .site-header__logo-link img {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: 100%;
+  height: auto;
+  max-height: 38px;
+  object-fit: contain;
+}
+
+/* Keep PC navbar balanced: clear space on top for hanging lights, tight on bottom */
+@media screen and (min-width: 769px) {
+  .ny27-active.ny27-nav-line #SiteHeader,
+  .ny27-active.ny27-nav-line #SiteHeader.site-header--stuck {
+    padding-top: 18px !important;
+    padding-bottom: 4px !important;
+  }
+  .ny27-active #SiteHeader .header-layout {
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.ny27-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2.5px 8.5px 2.5px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #1E64DC 0%, #0E3782 100%);
+  color: #FFF5CC;
+  border: 1px solid rgba(243, 212, 122, 0.88);
+  box-shadow: 0 2px 8px rgba(24, 84, 184, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ny27-logo-badge__gift {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+  animation: ny27GiftBob 3.2s ease-in-out infinite;
+}
+
+@media screen and (max-width: 768px) {
+  .ny27-active.ny27-has-logo-badge .site-header__logo {
+    gap: 5px;
+  }
+  .ny27-logo-badge {
+    font-size: 9px;
+    padding: 1.5px 6px 1.5px 5px;
+  }
+  .ny27-logo-badge__gift {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+/* Subtle festive hover underline on desktop nav links */
+.ny27-active.ny27-nav-line .site-nav__link--underline::after {
+  background: linear-gradient(90deg, #2390FF, #F3D47A, #0A6830) !important;
+  border-bottom-color: #2390FF !important;
+}
+
+/* Subtle gold halo on the green cart count bubble */
+.ny27-active.ny27-nav-line .cart-link__bubble--visible {
+  box-shadow: 0 0 0 1.5px rgba(243, 212, 122, 0.85), 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero Banner Champagne Gold Stardust / Sparkles Canvas
+   -------------------------------------------------------------------------- */
+.ny27-hero-sparkles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  display: block;
+}
+
+/* Keep hero interactive controls & pagination cleanly above stardust */
+.ny27-active .custom-swiper-list-container .swiper-pagination,
+.ny27-active .custom-swiper-list-container .swiper-button-prev,
+.ny27-active .custom-swiper-list-container .swiper-button-next {
+  z-index: 10;
+}
+
+/* Subtle champagne gold pagination active glow on hero */
+.ny27-active .custom-swiper-list-container span.my-custom-bullet.my-bullet-active::before {
+  background: linear-gradient(90deg, var(--ny27-gold), var(--ny27-gold-light)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Custom New Year SVG Cursor (Arrow + Festive Pointing Hand) & Click Fireworks
+   Desktop fine-pointer only
+   -------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  /* Style 0: Starry New Year Blue & Champagne Gold (Enlarged Champagne Star) */
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='gb' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232390FF'/%3E%3Cstop offset='100%25' stop-color='%230F3A8E'/%3E%3C/linearGradient%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF7D1'/%3E%3Cstop offset='55%25' stop-color='%23F3CF65'/%3E%3Cstop offset='100%25' stop-color='%23C4921A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 3 L4 23.8 L9.6 18.8 L13.2 26.8 C13.7 27.9 14.9 28.3 15.9 27.8 C16.9 27.3 17.3 26.1 16.8 25.1 L13.2 17.2 L20.2 17.2 Z' fill='url(%23gb)' stroke='%23F3DFAB' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M24.6 2.0 Q25.8 7.0 30.8 8.2 Q25.8 9.4 24.6 14.4 Q23.4 9.4 18.4 8.2 Q23.4 7.0 24.6 2.0 Z' fill='url(%23sg)' stroke='%230F3A8E' stroke-width='0.85' stroke-linejoin='round'/%3E%3Ccircle cx='24.6' cy='8.2' r='1.1' fill='%23FFFFFF' fill-opacity='0.88'/%3E%3C/svg%3E") 4 3, auto;
+  }
+
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold a,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold a *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold button,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold button *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold [role="button"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold [role="button"] *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold input[type="submit"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold input[type="button"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold input[type="checkbox"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold input[type="radio"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold select,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold label,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .btn,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .btn *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .site-nav__link,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .grid-product__link,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .best-seller-card,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .swiper-button-prev,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .swiper-button-next,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .swiper-pagination-bullet,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .my-custom-bullet,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .ny27-nav-pill,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .custom-language-currency-container,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--blue_gold .tab-item {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='hb' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232390FF'/%3E%3Cstop offset='100%25' stop-color='%230E3B91'/%3E%3C/linearGradient%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF7D1'/%3E%3Cstop offset='55%25' stop-color='%23F3CF65'/%3E%3Cstop offset='100%25' stop-color='%23C4921A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='rotate(-12 14 16)'%3E%3Cpath d='M11.6 3.2 C10.3 3.2 9.4 4.1 9.4 5.4 L9.4 15.8 L7.5 14.2 C6.5 13.4 5.1 13.6 4.4 14.6 C3.7 15.6 3.9 16.9 4.8 17.7 L10.3 23.2 C11.7 24.6 13.5 25.4 15.6 25.4 L18.4 25.4 C21.9 25.4 24.4 22.8 24.4 19.3 L24.4 13.8 C24.4 12.6 23.5 11.7 22.4 11.7 C21.8 11.7 21.3 11.9 20.9 12.3 L20.9 11.8 C20.9 10.6 20.0 9.7 18.8 9.7 C18.2 9.7 17.6 10.0 17.3 10.4 L17.3 10.2 C17.3 9.0 16.4 8.1 15.2 8.1 C14.6 8.1 14.1 8.3 13.8 8.7 L13.8 5.4 C13.8 4.1 12.9 3.2 11.6 3.2 Z' fill='url(%23hb)' stroke='%23F3DFAB' stroke-width='1.55' stroke-linejoin='round'/%3E%3Cpath d='M13.8 11.2 L13.8 15.2 M17.3 11.8 L17.3 15.6 M20.9 13.0 L20.9 16.2' stroke='%23F3DFAB' stroke-opacity='0.6' stroke-width='1.1' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M25.6 1.4 Q26.7 5.7 31.0 6.8 Q26.7 7.9 25.6 12.2 Q24.5 7.9 20.2 6.8 Q24.5 5.7 25.6 1.4 Z' fill='url(%23sg)' stroke='%230E3B91' stroke-width='0.8' stroke-linejoin='round'/%3E%3Ccircle cx='25.6' cy='6.8' r='0.95' fill='%23FFFFFF' fill-opacity='0.88'/%3E%3C/svg%3E") 9 3, pointer !important;
+  }
+
+  /* Style A (Default): Festive Red & Champagne Gold (Enlarged Champagne Star) */
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E53935'/%3E%3Cstop offset='100%25' stop-color='%23991B1B'/%3E%3C/linearGradient%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF7D1'/%3E%3Cstop offset='55%25' stop-color='%23F3CF65'/%3E%3Cstop offset='100%25' stop-color='%23C4921A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 3 L4 23.8 L9.6 18.8 L13.2 26.8 C13.7 27.9 14.9 28.3 15.9 27.8 C16.9 27.3 17.3 26.1 16.8 25.1 L13.2 17.2 L20.2 17.2 Z' fill='url(%23g)' stroke='%23F3DFAB' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M24.6 2.0 Q25.8 7.0 30.8 8.2 Q25.8 9.4 24.6 14.4 Q23.4 9.4 18.4 8.2 Q23.4 7.0 24.6 2.0 Z' fill='url(%23sg)' stroke='%238F1419' stroke-width='0.85' stroke-linejoin='round'/%3E%3Ccircle cx='24.6' cy='8.2' r='1.1' fill='%23FFFFFF' fill-opacity='0.88'/%3E%3C/svg%3E") 4 3, auto;
+  }
+
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold a,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold a *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold button,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold button *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold [role="button"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold [role="button"] *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold input[type="submit"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold input[type="button"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold input[type="checkbox"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold input[type="radio"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold select,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold label,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .btn,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .btn *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .site-nav__link,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .grid-product__link,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .best-seller-card,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .swiper-button-prev,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .swiper-button-next,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .swiper-pagination-bullet,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .my-custom-bullet,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .ny27-nav-pill,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .custom-language-currency-container,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--crimson_gold .tab-item {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D62828'/%3E%3Cstop offset='100%25' stop-color='%238F1419'/%3E%3C/linearGradient%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF7D1'/%3E%3Cstop offset='55%25' stop-color='%23F3CF65'/%3E%3Cstop offset='100%25' stop-color='%23C4921A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='rotate(-12 14 16)'%3E%3Cpath d='M11.6 3.2 C10.3 3.2 9.4 4.1 9.4 5.4 L9.4 15.8 L7.5 14.2 C6.5 13.4 5.1 13.6 4.4 14.6 C3.7 15.6 3.9 16.9 4.8 17.7 L10.3 23.2 C11.7 24.6 13.5 25.4 15.6 25.4 L18.4 25.4 C21.9 25.4 24.4 22.8 24.4 19.3 L24.4 13.8 C24.4 12.6 23.5 11.7 22.4 11.7 C21.8 11.7 21.3 11.9 20.9 12.3 L20.9 11.8 C20.9 10.6 20.0 9.7 18.8 9.7 C18.2 9.7 17.6 10.0 17.3 10.4 L17.3 10.2 C17.3 9.0 16.4 8.1 15.2 8.1 C14.6 8.1 14.1 8.3 13.8 8.7 L13.8 5.4 C13.8 4.1 12.9 3.2 11.6 3.2 Z' fill='url(%23h)' stroke='%23F3DFAB' stroke-width='1.55' stroke-linejoin='round'/%3E%3Cpath d='M13.8 11.2 L13.8 15.2 M17.3 11.8 L17.3 15.6 M20.9 13.0 L20.9 16.2' stroke='%23F3DFAB' stroke-opacity='0.55' stroke-width='1.1' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M25.6 1.4 Q26.7 5.7 31.0 6.8 Q26.7 7.9 25.6 12.2 Q24.5 7.9 20.2 6.8 Q24.5 5.7 25.6 1.4 Z' fill='url(%23sg)' stroke='%238F1419' stroke-width='0.8' stroke-linejoin='round'/%3E%3Ccircle cx='25.6' cy='6.8' r='0.95' fill='%23FFFFFF' fill-opacity='0.88'/%3E%3C/svg%3E") 9 3, pointer !important;
+  }
+
+  /* Style B: Champagne Gold & Emerald (Enlarged Champagne Star) */
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='ge' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3DFAB'/%3E%3Cstop offset='55%25' stop-color='%23D4AF37'/%3E%3Cstop offset='100%25' stop-color='%23A67C1E'/%3E%3C/linearGradient%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF7D1'/%3E%3Cstop offset='55%25' stop-color='%23F3CF65'/%3E%3Cstop offset='100%25' stop-color='%23C4921A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 3 L4 23.8 L9.6 18.8 L13.2 26.8 C13.7 27.9 14.9 28.3 15.9 27.8 C16.9 27.3 17.3 26.1 16.8 25.1 L13.2 17.2 L20.2 17.2 Z' fill='url(%23ge)' stroke='%230B1F14' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M24.6 2.0 Q25.8 7.0 30.8 8.2 Q25.8 9.4 24.6 14.4 Q23.4 9.4 18.4 8.2 Q23.4 7.0 24.6 2.0 Z' fill='url(%23sg)' stroke='%2307431F' stroke-width='0.85' stroke-linejoin='round'/%3E%3Ccircle cx='24.6' cy='8.2' r='1.1' fill='%23FFFFFF' fill-opacity='0.88'/%3E%3C/svg%3E") 4 3, auto;
+  }
+
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald a,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald a *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald button,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald button *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald [role="button"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald [role="button"] *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald input[type="submit"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald input[type="button"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald input[type="checkbox"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald input[type="radio"],
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald select,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald label,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .btn,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .btn *,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .site-nav__link,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .grid-product__link,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .best-seller-card,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .swiper-button-prev,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .swiper-button-next,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .swiper-pagination-bullet,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .my-custom-bullet,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .ny27-nav-pill,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .custom-language-currency-container,
+  body.ny27-active.ny27-custom-cursor.ny27-cursor--gold_emerald .tab-item {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='he' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23108941'/%3E%3Cstop offset='100%25' stop-color='%2307431F'/%3E%3C/linearGradient%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF7D1'/%3E%3Cstop offset='55%25' stop-color='%23F3CF65'/%3E%3Cstop offset='100%25' stop-color='%23C4921A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='rotate(-12 14 16)'%3E%3Cpath d='M11.6 3.2 C10.3 3.2 9.4 4.1 9.4 5.4 L9.4 15.8 L7.5 14.2 C6.5 13.4 5.1 13.6 4.4 14.6 C3.7 15.6 3.9 16.9 4.8 17.7 L10.3 23.2 C11.7 24.6 13.5 25.4 15.6 25.4 L18.4 25.4 C21.9 25.4 24.4 22.8 24.4 19.3 L24.4 13.8 C24.4 12.6 23.5 11.7 22.4 11.7 C21.8 11.7 21.3 11.9 20.9 12.3 L20.9 11.8 C20.9 10.6 20.0 9.7 18.8 9.7 C18.2 9.7 17.6 10.0 17.3 10.4 L17.3 10.2 C17.3 9.0 16.4 8.1 15.2 8.1 C14.6 8.1 14.1 8.3 13.8 8.7 L13.8 5.4 C13.8 4.1 12.9 3.2 11.6 3.2 Z' fill='url(%23he)' stroke='%23F3DFAB' stroke-width='1.55' stroke-linejoin='round'/%3E%3Cpath d='M13.8 11.2 L13.8 15.2 M17.3 11.8 L17.3 15.6 M20.9 13.0 L20.9 16.2' stroke='%23F3DFAB' stroke-opacity='0.6' stroke-width='1.1' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M25.6 1.4 Q26.7 5.7 31.0 6.8 Q26.7 7.9 25.6 12.2 Q24.5 7.9 20.2 6.8 Q24.5 5.7 25.6 1.4 Z' fill='url(%23sg)' stroke='%2307431F' stroke-width='0.8' stroke-linejoin='round'/%3E%3Ccircle cx='25.6' cy='6.8' r='0.95' fill='%23FFFFFF' fill-opacity='0.88'/%3E%3C/svg%3E") 9 3, pointer !important;
+  }
+
+  /* Keep natural text I-beam cursor inside inputs */
+  body.ny27-active.ny27-custom-cursor input[type="text"],
+  body.ny27-active.ny27-custom-cursor input[type="email"],
+  body.ny27-active.ny27-custom-cursor input[type="search"],
+  body.ny27-active.ny27-custom-cursor input[type="password"],
+  body.ny27-active.ny27-custom-cursor input[type="number"],
+  body.ny27-active.ny27-custom-cursor input[type="tel"],
+  body.ny27-active.ny27-custom-cursor textarea {
+    cursor: text !important;
+  }
+}
+
+.ny27-cursor-fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2147483639;
+  display: block;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ny27-cursor-fireworks-canvas {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. New Year 2027 Discount Styling — Best Sellers & Product Detail Page
+   Triggered automatically when Compare-at Price > Price
+   -------------------------------------------------------------------------- */
+
+/* 5A. Homepage Best Sellers Discount Card — Plan 1: Champagne Gold Engraved Corner Frame */
+.ny27-active .best-seller-card-image-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.ny27-active .best-seller-card.ny27-bs-framed {
+  position: relative !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.52) !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF6 68%, #F7FAFF 100%) !important;
+  box-shadow:
+    0 5px 18px rgba(14, 52, 122, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9) !important;
+}
+
+.ny27-active .best-seller-card.ny27-bs-framed::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(29, 95, 214, 0.13);
+  pointer-events: none;
+  z-index: 2;
+  transition: border-color 0.28s ease;
+}
+
+.ny27-active .best-seller-card.ny27-bs-framed:hover {
+  border-color: #D4AF37 !important;
+  box-shadow:
+    0 14px 30px rgba(18, 64, 150, 0.13),
+    0 0 0 1px rgba(212, 175, 55, 0.36) !important;
+}
+
+.ny27-active .best-seller-card.ny27-bs-framed:hover::before {
+  border-color: rgba(212, 175, 55, 0.42);
+}
+
+.ny27-bs-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ny27-bs-corner {
+  position: absolute;
+  color: #CFA532;
+  opacity: 0.78;
+  transition: opacity 0.28s ease, color 0.28s ease, transform 0.28s ease;
+}
+
+.ny27-bs-corner--tl {
+  top: 5px;
+  left: 5px;
+  width: 22px;
+  height: 22px;
+  opacity: 0.5;
+}
+
+.ny27-bs-corner--tr {
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  opacity: 0.96;
+}
+
+.ny27-bs-corner--bl {
+  bottom: 4px;
+  left: 4px;
+  width: 28px;
+  height: 28px;
+}
+
+.ny27-bs-corner--br {
+  bottom: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
+  opacity: 0.55;
+}
+
+.ny27-bs-corner__star,
+.ny27-bs-corner__firework {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
+}
+
+.ny27-active .best-seller-card.ny27-bs-framed:hover .ny27-bs-corner {
+  color: #B88718;
+  opacity: 1;
+}
+
+.ny27-active .best-seller-card.ny27-bs-framed:hover .ny27-bs-corner__star,
+.ny27-active .best-seller-card.ny27-bs-framed:hover .ny27-bs-corner__firework {
+  transform: scale(1.14) rotate(14deg);
+  filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.72));
+}
+
+.ny27-active .best-seller-card.ny27-bs-framed .best-seller-card-title,
+.ny27-active .best-seller-card.ny27-bs-framed .ny27-bs-price-row,
+.ny27-active .best-seller-card.ny27-bs-framed .best-seller-card-btn-wrap {
+  position: relative;
+  z-index: 3;
+}
+
+/* Best Sellers CTA Button: Starry New Year Blue + Champagne Gold trim */
+body.ny27-active .best-seller-card.ny27-bs-framed .best-seller-card-btn {
+  background-color: #0D3275 !important;
+  background-image: linear-gradient(135deg, #0D3275 0%, #1B5AC7 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(243, 212, 122, 0.72) !important;
+  box-shadow:
+    0 4px 12px rgba(13, 50, 117, 0.22),
+    inset 0 1px 0 rgba(255, 246, 214, 0.24) !important;
+  font-weight: 600 !important;
+}
+
+body.ny27-active .best-seller-card.ny27-bs-framed:hover .best-seller-card-btn,
+body.ny27-active .best-seller-card.ny27-bs-framed .best-seller-card-btn:hover,
+body.ny27-active .best-seller-card.ny27-bs-framed:active .best-seller-card-btn,
+body.ny27-active .best-seller-card.ny27-bs-framed .best-seller-card-btn:active {
+  background-color: #124096 !important;
+  background-image: linear-gradient(135deg, #124096 0%, #246EE8 100%) !important;
+  color: #FFFDF5 !important;
+  border-color: #F5D67B !important;
+  box-shadow:
+    0 6px 18px rgba(27, 90, 199, 0.34),
+    0 0 0 1px rgba(245, 214, 123, 0.45) !important;
+  transform: translateY(-1px) !important;
+}
+
+@media screen and (max-width: 768px) {
+  .ny27-bs-corner--tr {
+    top: 6px;
+    right: 6px;
+    width: 26px;
+    height: 26px;
+  }
+  .ny27-bs-corner--bl {
+    width: 22px;
+    height: 22px;
+  }
+  .ny27-bs-corner--tl,
+  .ny27-bs-corner--br {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Two-tone Starry Blue + Champagne Gold Corner Badge */
+.ny27-bs-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 212, 122, 0.85);
+  box-shadow: 0 3px 10px rgba(14, 52, 122, 0.26);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ny27-bs-badge__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 7px 4px 7px;
+  background: linear-gradient(135deg, #0D3275 0%, #1D5FD6 100%);
+  color: #FFF5CC;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.ny27-bs-badge__star {
+  width: 9px;
+  height: 9px;
+  color: #FFE28A;
+  flex-shrink: 0;
+}
+
+.ny27-bs-badge__pct {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 7px 4px 6px;
+  background: linear-gradient(135deg, #FFF3C4 0%, #F5CE62 100%);
+  color: #0D3275;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Best Sellers Price Row */
+.ny27-bs-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  margin: -6px 0 14px;
+  min-height: 26px;
+  text-align: left;
+}
+
+.ny27-bs-price-sale {
+  font-size: 18px;
+  font-weight: 800;
+  color: #124096;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.ny27-bs-price-compare {
+  font-size: 13px;
+  font-weight: 500;
+  color: #94A3B8;
+  text-decoration: line-through;
+  line-height: 1.2;
+}
+
+.ny27-bs-price-regular {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.2;
+}
+
+@media screen and (max-width: 768px) {
+  .ny27-bs-badge {
+    top: 6px;
+    left: 6px;
+  }
+  .ny27-bs-badge__label {
+    padding: 3px 5.5px;
+    font-size: 8.5px;
+  }
+  .ny27-bs-badge__star {
+    width: 8px;
+    height: 8px;
+  }
+  .ny27-bs-badge__pct {
+    padding: 3px 5.5px;
+    font-size: 9.5px;
+  }
+  .ny27-bs-price-row {
+    margin: -4px 0 10px;
+    gap: 4px 5px;
+    min-height: 22px;
+  }
+  .ny27-bs-price-sale {
+    font-size: 15.5px;
+  }
+  .ny27-bs-price-compare {
+    font-size: 11.5px;
+  }
+  .ny27-bs-price-regular {
+    font-size: 14px;
+  }
+}
+
+/* 5B. Product Detail Page (PDP) New Year 2027 Deal Showcase Card */
+.ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(29, 95, 214, 0.24);
+  background: linear-gradient(180deg, #F6F9FF 0%, #FFFFFF 100%);
+  box-shadow:
+    0 6px 22px rgba(14, 52, 122, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  margin-bottom: 18px;
+}
+
+.ny27-pdp-sale-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: linear-gradient(90deg, #0D3275 0%, #1B5AC7 55%, #124096 100%);
+  color: #FFF5CC;
+  border-bottom: 1px solid rgba(243, 212, 122, 0.45);
+}
+
+.ny27-pdp-sale-ribbon__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.ny27-pdp-sale-ribbon__star {
+  width: 12px;
+  height: 12px;
+  color: #FFE28A;
+  flex-shrink: 0;
+}
+
+.ny27-pdp-sale-ribbon__pct {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFF3C4 0%, #F5CE62 100%);
+  color: #0D3275;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) .ny27-pdp-sale-body {
+  padding: 14px 16px 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) [data-product-price].on-sale,
+.ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) [data-product-price].on-sale .money {
+  color: #124096 !important;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) [data-compare-price],
+.ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) [data-compare-price] .money {
+  color: #94A3B8 !important;
+  font-size: 16px !important;
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+.ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) .product__policies,
+.ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) .product__unit-price {
+  padding: 0 16px 10px;
+}
+
+/* Mobile sticky bottom bar mini discount pill */
+.ny27-bottom-pct {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 6px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0D3275 0%, #1D5FD6 100%);
+  color: #FFF3C4;
+  border: 1px solid rgba(243, 212, 122, 0.75);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+@media screen and (max-width: 768px) {
+  .ny27-pdp-sale-ribbon {
+    padding: 7px 12px;
+  }
+  .ny27-pdp-sale-ribbon__left {
+    font-size: 10.5px;
+  }
+  .ny27-pdp-sale-ribbon__pct {
+    font-size: 10.5px;
+    padding: 2px 8px;
+  }
+  .ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) .ny27-pdp-sale-body {
+    padding: 12px 12px 10px;
+    gap: 6px 8px;
+  }
+  .ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) [data-product-price].on-sale,
+  .ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) [data-product-price].on-sale .money {
+    font-size: 24px !important;
+  }
+  .ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) [data-compare-price],
+  .ny27-active .ny27-pdp-price-card:not(.ny27-pdp-price-card--regular) [data-compare-price] .money {
+    font-size: 14px !important;
+  }
+}
+
+/* 5C. Collection Product Cards — Matching Best Sellers Champagne Gold Double Frame
+   + Top-Left Firework Icon + Top-Right Year-End Sale Badge (buttons untouched) */
+.ny27-active .grid-product__content.ny27-grid-framed {
+  position: relative !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.52) !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF6 68%, #F7FAFF 100%) !important;
+  box-shadow:
+    0 5px 18px rgba(14, 52, 122, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9) !important;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+
+.ny27-active .grid-product__content.ny27-grid-framed::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(29, 95, 214, 0.13);
+  pointer-events: none;
+  z-index: 2;
+  transition: border-color 0.28s ease;
+}
+
+.ny27-active .grid-product__content.ny27-grid-framed:hover {
+  border-color: #D4AF37 !important;
+  box-shadow:
+    0 14px 30px rgba(18, 64, 150, 0.13),
+    0 0 0 1px rgba(212, 175, 55, 0.36) !important;
+}
+
+.ny27-active .grid-product__content.ny27-grid-framed:hover::before {
+  border-color: rgba(212, 175, 55, 0.42);
+}
+
+.ny27-active .grid-product__content.ny27-grid-framed:hover .ny27-bs-corner {
+  color: #B88718;
+  opacity: 1;
+}
+
+.ny27-active .grid-product__content.ny27-grid-framed:hover .ny27-bs-corner__star,
+.ny27-active .grid-product__content.ny27-grid-framed:hover .ny27-bs-corner__firework {
+  transform: scale(1.14) rotate(14deg);
+  filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.72));
+}
+
+/* Top-right group: Year-End Sale badge on left, firework icon on far top-right */
+.ny27-card-tr-group {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 6;
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.ny27-card-tr-firework {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: block;
+  opacity: 0.96;
+}
+
+.ny27-bs-badge.ny27-bs-badge--in-group {
+  position: static;
+  top: auto;
+  right: auto;
+  left: auto;
+}
+
+.ny27-bs-corner--tr-hairline {
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
+  opacity: 0.5;
+}
+
+@media screen and (max-width: 768px) {
+  .ny27-card-tr-group {
+    top: 6px;
+    right: 7px;
+    gap: 4px;
+  }
+  .ny27-card-tr-firework {
+    width: 20px;
+    height: 20px;
+  }
+  .ny27-bs-corner--tr-hairline {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.ny27-bs-badge.ny27-bs-badge--card-right {
+  top: 10px;
+  right: 10px;
+  left: auto;
+  z-index: 6;
+}
+
+.ny27-active .grid-product__price.ny27-grid-price-sale {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+}
+
+.ny27-active .grid-product__price.ny27-grid-price-sale .ny27-card-price-sale,
+.ny27-active .grid-product__price.ny27-grid-price-sale .ny27-card-price-sale .money {
+  color: #124096 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.ny27-active .grid-product__price.ny27-grid-price-sale .ny27-card-price-compare,
+.ny27-active .grid-product__price.ny27-grid-price-sale .ny27-card-price-compare .money {
+  color: #94A3B8 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-decoration: line-through !important;
+  margin-left: 0 !important;
+  line-height: 1.2;
+}
+
+@media screen and (max-width: 768px) {
+  .ny27-bs-badge.ny27-bs-badge--card-right {
+    top: 7px;
+    right: 7px;
+    left: auto;
+  }
+  .ny27-active .grid-product__price.ny27-grid-price-sale .ny27-card-price-sale,
+  .ny27-active .grid-product__price.ny27-grid-price-sale .ny27-card-price-sale .money {
+    font-size: 15.5px !important;
+  }
+  .ny27-active .grid-product__price.ny27-grid-price-sale .ny27-card-price-compare,
+  .ny27-active .grid-product__price.ny27-grid-price-sale .ny27-card-price-compare .money {
+    font-size: 11.5px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Homepage "Style Your Keyboard" Split Banner — Plan A (Starry Black-Gold Glow)
+   -------------------------------------------------------------------------- */
+.ny27-active .fsb-card.ny27-fsb-card {
+  border: none;
+  box-shadow: 0 16px 38px rgba(10, 26, 62, 0.16);
+}
+
+.ny27-active .fsb-card.ny27-fsb-card .fsb-text-col {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(35, 144, 255, 0.22) 0%, transparent 54%),
+    radial-gradient(circle at 92% 88%, rgba(212, 175, 55, 0.16) 0%, transparent 50%),
+    linear-gradient(155deg, #091022 0%, #0D121B 52%, #0B0D11 100%) !important;
+  overflow: hidden;
+}
+
+.ny27-active .fsb-card.ny27-fsb-card .fsb-title,
+.ny27-active .fsb-card.ny27-fsb-card .fsb-desc,
+.ny27-active .fsb-card.ny27-fsb-card .fsb-actions,
+.ny27-active .fsb-card.ny27-fsb-card .ny27-fsb-eyebrow {
+  position: relative;
+  z-index: 2;
+}
+
+/* Subtle ambient background firework & 2027 outline watermark */
+.ny27-fsb-bg-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ny27-fsb-firework {
+  position: absolute;
+  top: -18px;
+  right: -14px;
+  width: 132px;
+  height: 132px;
+  opacity: 0.28;
+  animation: ny27FsbFwFloat 7s ease-in-out infinite;
+}
+
+@keyframes ny27FsbFwFloat {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.95) rotate(0deg);
+  }
+  50% {
+    opacity: 0.36;
+    transform: scale(1.04) rotate(12deg);
+  }
+}
+
+.ny27-fsb-watermark {
+  position: absolute;
+  right: 16px;
+  bottom: -14px;
+  font-family: "PF_Bold", "Montserrat", sans-serif;
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 212, 122, 0.13);
+  user-select: none;
+}
+
+/* Starry Blue & Champagne Gold Eyebrow Badge */
+.ny27-fsb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(13, 50, 117, 0.88) 0%, rgba(29, 95, 214, 0.78) 100%);
+  border: 1px solid rgba(243, 212, 122, 0.68);
+  color: #FFF4C2;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  box-shadow: 0 4px 14px rgba(13, 50, 117, 0.32);
+}
+
+.ny27-fsb-eyebrow__star {
+  width: 11px;
+  height: 11px;
+  color: #FFE28A;
+  flex-shrink: 0;
+}
+
+/* Refined CTA button accent on hover */
+.ny27-active .fsb-card.ny27-fsb-card .fsb-btn {
+  border-color: rgba(243, 212, 122, 0.55);
+}
+
+.ny27-active .fsb-card.ny27-fsb-card .fsb-btn::before {
+  background: linear-gradient(90deg, #124096 0%, #1D63D8 100%);
+}
+
+.ny27-active .fsb-card.ny27-fsb-card .fsb-btn:hover {
+  border-color: #F3D47A;
+  box-shadow:
+    0 10px 26px rgba(29, 99, 216, 0.36),
+    0 0 0 1px rgba(243, 212, 122, 0.45);
+}
+
+/* Right media column upper-right twinkling champagne stars */
+.ny27-fsb-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: inherit;
+}
+
+.ny27-fsb-media-stars {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 68px;
+  height: 52px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ny27-fsb-mstar {
+  position: absolute;
+  color: #FFF3BF;
+  filter: drop-shadow(0 0 6px rgba(243, 212, 122, 0.85));
+  animation: ny27FsbStarTwinkle 3.2s ease-in-out infinite;
+}
+
+.ny27-fsb-mstar--1 {
+  top: 2px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+}
+
+.ny27-fsb-mstar--2 {
+  top: 24px;
+  right: 28px;
+  width: 11px;
+  height: 11px;
+  color: #FFE28A;
+  animation-delay: 1.1s;
+}
+
+.ny27-fsb-mstar--3 {
+  top: 6px;
+  right: 42px;
+  width: 9px;
+  height: 9px;
+  color: #BAE6FD;
+  animation-delay: 2.1s;
+}
+
+@keyframes ny27FsbStarTwinkle {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.84) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14) rotate(12deg);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .ny27-fsb-eyebrow {
+    margin-bottom: 8px;
+    padding: 3px 9px;
+    font-size: 9.5px;
+    gap: 4px;
+  }
+  .ny27-fsb-eyebrow__star {
+    width: 9px;
+    height: 9px;
+  }
+  .ny27-fsb-firework {
+    width: 88px;
+    height: 88px;
+    top: -12px;
+    right: -10px;
+    opacity: 0.22;
+  }
+  .ny27-fsb-watermark {
+    font-size: 58px;
+    right: 12px;
+    bottom: -8px;
+  }
+  .ny27-fsb-media-stars {
+    top: 10px;
+    right: 10px;
+    transform: scale(0.8);
+    transform-origin: top right;
+  }
+}
+
+/* ==========================================================================
+   9. Product Detail Page — ADD TO CART Button (Theme Green + Satin Red-Gold
+      Gift Ribbon, Sculpted Bow & Delicate Gold Sparkles)
+   ========================================================================== */
+
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn,
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn,
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background-color: #0a6830 !important;
+  background-image: linear-gradient(180deg, #0b7235 0%, #0a6830 55%, #085a29 100%) !important;
+  border: 1.5px solid #0a6830 !important;
+  color: #fffdf5 !important;
+  box-shadow:
+    0 6px 18px rgba(10, 104, 48, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease !important;
+}
+
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky {
+  padding-left: 88px !important;
+  padding-right: 88px !important;
+}
+
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn::before,
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn::after,
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn::before,
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn::after {
+  display: none !important;
+}
+
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn:not(:disabled):not(.disabled):hover,
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn:not(:disabled):not(.disabled):hover,
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky:not(.disabled):not([disabled]):hover {
+  background-color: #0c7838 !important;
+  background-image: linear-gradient(180deg, #0d823d 0%, #0b7034 55%, #09612d 100%) !important;
+  border-color: #0c7838 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow:
+    0 10px 24px rgba(10, 104, 48, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn:not(:disabled):not(.disabled):hover span,
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn:not(:disabled):not(.disabled):hover span,
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky:not(.disabled):not([disabled]):hover .m_product_addToCart_text {
+  color: #ffffff !important;
+}
+
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn:not(:disabled):not(.disabled):active,
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn:not(:disabled):not(.disabled):active,
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky:not(.disabled):not([disabled]):active {
+  transform: translateY(0) scale(0.99) !important;
+}
+
+/* Clipped inner layer holding left bow ribbon & right corner ribbon
+   (high specificity to beat custom.css `.product-single__form .add-to-cart span { position: relative }`) */
+body.ny27-active .payment-buttons .add-to-cart .ny27-atc-ribbon-layer,
+body.ny27-active .product-single__form .add-to-cart .ny27-atc-ribbon-layer,
+body.ny27-active .m_product_addToCart .ny27-atc-ribbon-layer,
+body.ny27-active .ny27-atc-ribbon-layer {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  border-radius: inherit !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+.ny27-atc-ribbon-layer::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -42%;
+  width: 32%;
+  height: 160%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 250, 224, 0) 0%,
+    rgba(255, 248, 214, 0.22) 50%,
+    rgba(255, 250, 224, 0) 100%
+  );
+  transform: skewX(-24deg);
+  opacity: 0;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.ny27-atc-btn:not(:disabled):not(.disabled):hover .ny27-atc-ribbon-layer::after,
+.ny27-atc-sticky:not(.disabled):not([disabled]):hover .ny27-atc-ribbon-layer::after {
+  left: 118%;
+  opacity: 1;
+}
+
+body.ny27-active .ny27-atc-ribbon-svg {
+  position: absolute !important;
+  top: 0 !important;
+  height: 100% !important;
+  width: auto !important;
+  max-width: none !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+
+body.ny27-active .ny27-atc-ribbon-svg--left {
+  left: 0 !important;
+}
+
+body.ny27-active .ny27-atc-ribbon-svg--right {
+  right: 0 !important;
+}
+
+body.ny27-active .ny27-atc-sticky .ny27-atc-ribbon-svg--left {
+  left: -6px !important;
+}
+
+body.ny27-active .ny27-atc-sticky .ny27-atc-ribbon-svg--right {
+  right: -2px !important;
+}
+
+/* Delicate gentle twinkle on the 3 mini gold stars */
+.ny27-atc-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ny27AtcStarTwinkle 3.2s ease-in-out infinite;
+}
+
+.ny27-atc-sparkle--d2 {
+  animation-delay: 1.1s;
+}
+
+.ny27-atc-sparkle--d3 {
+  animation-delay: 2.1s;
+}
+
+@keyframes ny27AtcStarTwinkle {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn [data-add-to-cart-text],
+body.ny27-active .product-single__form .add-to-cart.ny27-atc-btn [data-add-to-cart-text],
+body.ny27-active .ny27-atc-sticky .m_product_addToCart_text {
+  position: relative !important;
+  z-index: 2 !important;
+  color: #fffdf5 !important;
+  text-shadow: 0 1px 2px rgba(4, 38, 16, 0.35);
+}
+
+/* Loading state (clicked Add to Cart): keep theme green, keep ribbon, never grey out or hide text */
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn.btn--loading,
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn.btn--loading[disabled],
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn.btn--loading,
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn.btn--loading[disabled],
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn.btn--loading:hover,
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky.btn--loading,
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky.btn--loading:hover {
+  background-color: #0a6830 !important;
+  background-image: linear-gradient(180deg, #0b7235 0%, #0a6830 55%, #085a29 100%) !important;
+  border-color: #0a6830 !important;
+  color: #fffdf5 !important;
+  text-indent: 0 !important;
+  opacity: 0.92 !important;
+  box-shadow:
+    0 6px 18px rgba(10, 104, 48, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  transform: none !important;
+}
+
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn.btn--loading::before,
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn.btn--loading::before,
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky.btn--loading::before {
+  display: none !important;
+}
+
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn.btn--loading [data-add-to-cart-text],
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn.btn--loading [data-add-to-cart-text],
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky.btn--loading .m_product_addToCart_text {
+  color: #fffdf5 !important;
+  text-indent: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn.btn--loading .ny27-atc-ribbon-layer,
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn.btn--loading .ny27-atc-ribbon-layer,
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky.btn--loading .ny27-atc-ribbon-layer {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Sold Out / truly Disabled state (exclude .btn--loading): grey out & hide ribbon cleanly */
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn:disabled:not(.btn--loading),
+body.ny27-active .payment-buttons .add-to-cart.ny27-atc-btn.disabled:not(.btn--loading),
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn:disabled:not(.btn--loading),
+body.ny27-active .product-single__form button.add-to-cart.ny27-atc-btn.disabled:not(.btn--loading),
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky.disabled:not(.btn--loading),
+body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky[disabled]:not(.btn--loading) {
+  background-color: #e0e0e0 !important;
+  background-image: none !important;
+  border-color: #e0e0e0 !important;
+  color: #888888 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+body.ny27-active .ny27-atc-btn:disabled:not(.btn--loading) [data-add-to-cart-text],
+body.ny27-active .ny27-atc-btn.disabled:not(.btn--loading) [data-add-to-cart-text] {
+  color: #888888 !important;
+  text-shadow: none !important;
+}
+
+body.ny27-active .ny27-atc-btn:disabled:not(.btn--loading) .ny27-atc-ribbon-layer,
+body.ny27-active .ny27-atc-btn.disabled:not(.btn--loading) .ny27-atc-ribbon-layer,
+body.ny27-active .ny27-atc-sticky.disabled:not(.btn--loading) .ny27-atc-ribbon-layer,
+body.ny27-active .ny27-atc-sticky[disabled]:not(.btn--loading) .ny27-atc-ribbon-layer {
+  display: none !important;
+}
+
+/* Mobile responsiveness: pull ribbons slightly outward so center text stays crystal clear */
+@media screen and (max-width: 768px) {
+  body.ny27-active .ny27-atc-btn .ny27-atc-ribbon-svg--left {
+    left: -14px !important;
+    height: 96% !important;
+    top: 2% !important;
+  }
+  body.ny27-active .ny27-atc-btn .ny27-atc-ribbon-svg--right {
+    right: -6px !important;
+  }
+  body.ny27-active .device_bottominfo--wrapper .m_product_option .m_product_addToCart.ny27-atc-sticky {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+  body.ny27-active .ny27-atc-sticky .ny27-atc-ribbon-svg--left {
+    left: -18px !important;
+    height: 94% !important;
+    top: 3% !important;
+  }
+  body.ny27-active .ny27-atc-sticky .ny27-atc-ribbon-svg--right {
+    right: -8px !important;
+  }
+}
+
+/* ==========================================================================
+   10. Homepage "SHOP BY CATEGORY" — Static Delicate Crystalline Snowflakes
+   ========================================================================== */
+
+.ny27-cat-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.ny27-cat-flake {
+  position: absolute;
+  display: block;
+  color: #FFFFFF;
+  filter:
+    drop-shadow(0 0 4px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 11px rgba(255, 255, 255, 0.48));
+  pointer-events: none;
+}
+
+/* Soft feathered pure-white frosted center halo (no hard circle edge) */
+.ny27-cat-flake::before {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.16) 42%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  pointer-events: none;
+}
+
+.ny27-cat-flake svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Card 1: Keyboards */
+.ny27-cat-flake--kb-bl {
+  left: 3.2%;
+  bottom: 11%;
+  width: 56px;
+  height: 56px;
+}
+
+.ny27-cat-flake--kb-tr {
+  right: 14.5%;
+  top: 9%;
+  width: 44px;
+  height: 44px;
+  transform: rotate(16deg);
+}
+
+/* Card 2: Switches (middle-left open pink space) */
+.ny27-cat-flake--sw-ml {
+  left: 11.5%;
+  top: 44%;
+  width: 60px;
+  height: 60px;
+  transform: rotate(-8deg);
+}
+
+/* Card 3: Accessories */
+.ny27-cat-flake--acc-mid {
+  left: 32%;
+  top: 21%;
+  width: 34px;
+  height: 34px;
+}
+
+.ny27-cat-flake--acc-tr {
+  right: 4.8%;
+  top: 10%;
+  width: 32px;
+  height: 32px;
+  transform: rotate(15deg);
+}
+
+/* Card 4: Keycaps (middle-left large + lower-left small snowflake on open lilac space) */
+.ny27-cat-flake--kc-ml {
+  left: 6.8%;
+  top: 39%;
+  width: 62px;
+  height: 62px;
+  transform: rotate(10deg);
+}
+
+.ny27-cat-flake--kc-bl {
+  left: 3.6%;
+  bottom: 14%;
+  width: 30px;
+  height: 30px;
+  transform: rotate(-16deg);
+  opacity: 0.9;
+}
+
+.ny27-cat-flake--default {
+  right: 8%;
+  top: 16%;
+  width: 46px;
+  height: 46px;
+}
+
+/* Static soft snow-dust & bokeh light dots (all pure snow white) */
+.ny27-cat-dot {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 45%, rgba(255, 255, 255, 0) 100%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.ny27-cat-dot--glow {
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.95),
+    0 0 20px rgba(255, 255, 255, 0.65);
+}
+
+.ny27-cat-dot--warm {
+  background: radial-gradient(circle, #FFFFFF 0%, rgba(255, 255, 255, 0.82) 48%, rgba(255, 255, 255, 0) 100%);
+  box-shadow:
+    0 0 9px rgba(255, 255, 255, 0.9),
+    0 0 16px rgba(255, 255, 255, 0.55);
+}
+
+@media screen and (max-width: 768px) {
+  .ny27-cat-flake--kb-bl {
+    width: 34px;
+    height: 34px;
+    left: 3%;
+    bottom: 10%;
+  }
+  .ny27-cat-flake--kb-tr {
+    width: 28px;
+    height: 28px;
+    right: 12%;
+    top: 8%;
+  }
+  .ny27-cat-flake--sw-ml {
+    width: 36px;
+    height: 36px;
+    left: 10%;
+    top: 46%;
+  }
+  .ny27-cat-flake--acc-mid {
+    width: 22px;
+    height: 22px;
+    left: 28%;
+    top: 22%;
+  }
+  .ny27-cat-flake--acc-tr {
+    width: 22px;
+    height: 22px;
+    right: 5%;
+    top: 10%;
+  }
+  .ny27-cat-flake--kc-ml {
+    width: 36px;
+    height: 36px;
+    left: 6%;
+    top: 40%;
+  }
+  .ny27-cat-flake--kc-bl {
+    width: 19px;
+    height: 19px;
+    left: 3.2%;
+    bottom: 12%;
+  }
+}

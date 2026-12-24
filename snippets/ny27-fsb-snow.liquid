@@ -1,0 +1,274 @@
+{%- if settings.ny27_enable and settings.ny27_enable_hero_sparkles -%}
+  <canvas
+    id="ny27-fsb-snow-{{ section_id }}"
+    class="ny27-fsb-snow-canvas"
+    data-intensity="{{ settings.ny27_sparkle_intensity | default: 'balanced' }}"
+    aria-hidden="true"
+  ></canvas>
+
+  <script>
+    (function () {
+      var canvasId = 'ny27-fsb-snow-{{ section_id }}';
+
+      function initNy27FsbSnow() {
+        var canvas = document.getElementById(canvasId);
+        if (!canvas || canvas.dataset.ny27Init === 'true') return;
+        canvas.dataset.ny27Init = 'true';
+
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        var parent = canvas.parentElement;
+        if (!parent) return;
+
+        var intensity = canvas.dataset.intensity || 'balanced';
+        var width = 0;
+        var height = 0;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var flakes = [];
+        var rafId = null;
+        var isVisible = true;
+        var lastTime = 0;
+
+        function getTargetCount(w) {
+          var isMobile = w <= 768;
+          if (intensity === 'subtle') return isMobile ? 24 : 44;
+          if (intensity === 'festive') return isMobile ? 54 : 96;
+          return isMobile ? 38 : 68;
+        }
+
+        function createFlake(randomY) {
+          var roll = Math.random();
+          // 68% soft round snow, 24% delicate 6-arm snow crystal, 8% subtle champagne-gold glint
+          var kind = roll < 0.68 ? 'soft' : (roll < 0.92 ? 'crystal' : 'gold');
+          var depth = 0.5 + Math.random() * 0.9;
+          var radius;
+          var baseAlpha;
+          var speedY;
+
+          if (kind === 'soft') {
+            radius = (1.4 + Math.random() * 2.5) * depth;
+            baseAlpha = 0.42 + Math.random() * 0.46;
+            speedY = (18 + Math.random() * 26) * depth;
+          } else if (kind === 'crystal') {
+            radius = (3.4 + Math.random() * 3.4) * depth;
+            baseAlpha = 0.48 + Math.random() * 0.38;
+            speedY = (15 + Math.random() * 19) * depth;
+          } else {
+            radius = (1.5 + Math.random() * 1.8) * depth;
+            baseAlpha = 0.45 + Math.random() * 0.35;
+            speedY = (16 + Math.random() * 20) * depth;
+          }
+
+          var isIceBlue = Math.random() < 0.28;
+
+          return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : -14 - Math.random() * 48,
+            kind: kind,
+            isIceBlue: isIceBlue,
+            radius: radius,
+            baseAlpha: baseAlpha,
+            speedY: speedY,
+            driftX: (Math.random() - 0.38) * 14,
+            swayAmp: 10 + Math.random() * 22,
+            swayFreq: 0.45 + Math.random() * 0.95,
+            twinkleFreq: 1.2 + Math.random() * 2.2,
+            rotSpeed: (Math.random() - 0.5) * 0.85,
+            angle: Math.random() * Math.PI * 2,
+            phase: Math.random() * Math.PI * 2
+          };
+        }
+
+        function resize() {
+          var rect = parent.getBoundingClientRect();
+          width = Math.max(rect.width || parent.offsetWidth || window.innerWidth, 1);
+          height = Math.max(rect.height || parent.offsetHeight || 420, 1);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          var target = getTargetCount(width);
+          if (flakes.length === 0) {
+            for (var i = 0; i < target; i++) {
+              flakes.push(createFlake(true));
+            }
+          } else if (flakes.length < target) {
+            for (var j = flakes.length; j < target; j++) {
+              flakes.push(createFlake(true));
+            }
+          } else if (flakes.length > target) {
+            flakes.length = target;
+          }
+        }
+
+        function drawCrystal(x, y, r, angle, rgb, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.strokeStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = Math.max(0.75, r * 0.16);
+          ctx.lineCap = 'round';
+
+          for (var a = 0; a < 3; a++) {
+            var rad = (a * Math.PI) / 3;
+            var dx = Math.cos(rad) * r;
+            var dy = Math.sin(rad) * r;
+            ctx.beginPath();
+            ctx.moveTo(-dx, -dy);
+            ctx.lineTo(dx, dy);
+            ctx.stroke();
+
+            // Tiny crystalline side branches on larger flakes
+            if (r >= 4.2) {
+              var bx = Math.cos(rad) * (r * 0.58);
+              var by = Math.sin(rad) * (r * 0.58);
+              var bl = r * 0.28;
+              for (var s = -1; s <= 1; s += 2) {
+                var sx = bx * s;
+                var sy = by * s;
+                var b1 = rad + 0.65;
+                var b2 = rad - 0.65;
+                ctx.beginPath();
+                ctx.moveTo(sx, sy);
+                ctx.lineTo(sx + Math.cos(b1) * bl * s, sy + Math.sin(b1) * bl * s);
+                ctx.moveTo(sx, sy);
+                ctx.lineTo(sx + Math.cos(b2) * bl * s, sy + Math.sin(b2) * bl * s);
+                ctx.stroke();
+              }
+            }
+          }
+
+          // Subtle luminous snow core
+          ctx.fillStyle = 'rgba(255,255,255,' + (alpha * 0.9).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(0, 0, Math.max(0.8, r * 0.18), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function renderFrame(now) {
+          if (!lastTime) lastTime = now;
+          var dt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
+          var t = now / 1000;
+
+          ctx.clearRect(0, 0, width, height);
+
+          for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.y += f.speedY * dt;
+            f.x += (f.driftX + Math.sin(t * f.swayFreq + f.phase) * f.swayAmp) * dt;
+            f.angle += f.rotSpeed * dt;
+
+            if (f.y > height + 16) {
+              f.y = -14 - Math.random() * 20;
+              f.x = Math.random() * width;
+            }
+            if (f.x < -18) f.x = width + 18;
+            if (f.x > width + 18) f.x = -18;
+
+            var edgeFade = 1;
+            if (f.y < 36) edgeFade = Math.max(0, f.y / 36);
+            else if (f.y > height - 48) edgeFade = Math.max(0, (height - f.y) / 48);
+
+            var shimmer = 0.62 + 0.38 * (0.5 + 0.5 * Math.sin(t * f.twinkleFreq + f.phase));
+            var alpha = f.baseAlpha * shimmer * edgeFade;
+            if (alpha <= 0.015) continue;
+
+            if (f.kind === 'gold') {
+              var gGrad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius * 2.1);
+              gGrad.addColorStop(0, 'rgba(255,248,218,' + alpha.toFixed(3) + ')');
+              gGrad.addColorStop(0.5, 'rgba(243,212,122,' + (alpha * 0.65).toFixed(3) + ')');
+              gGrad.addColorStop(1, 'rgba(243,212,122,0)');
+              ctx.fillStyle = gGrad;
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.radius * 2.1, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (f.kind === 'crystal') {
+              var cRgb = f.isIceBlue ? '212,238,255' : '255,255,255';
+              drawCrystal(f.x, f.y, f.radius, f.angle, cRgb, alpha);
+            } else {
+              var sRgb = f.isIceBlue ? '218,240,255' : '255,255,255';
+              var sGrad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius * 1.9);
+              sGrad.addColorStop(0, 'rgba(255,255,255,' + alpha.toFixed(3) + ')');
+              sGrad.addColorStop(0.45, 'rgba(' + sRgb + ',' + (alpha * 0.68).toFixed(3) + ')');
+              sGrad.addColorStop(1, 'rgba(' + sRgb + ',0)');
+              ctx.fillStyle = sGrad;
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.radius * 1.9, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          if (isVisible) {
+            rafId = requestAnimationFrame(renderFrame);
+          } else {
+            rafId = null;
+          }
+        }
+
+        function start() {
+          if (!rafId && isVisible) {
+            lastTime = 0;
+            rafId = requestAnimationFrame(renderFrame);
+          }
+        }
+
+        function stop() {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+
+        resize();
+        start();
+
+        var resizeTimer;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(resize, 150);
+        });
+
+        if (typeof ResizeObserver !== 'undefined') {
+          try {
+            var ro = new ResizeObserver(function () {
+              resize();
+            });
+            ro.observe(parent);
+          } catch (e) {}
+        }
+
+        if (typeof IntersectionObserver !== 'undefined') {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                isVisible = entry.isIntersecting;
+                if (isVisible) start();
+                else stop();
+              });
+            },
+            { threshold: 0.05 }
+          );
+          io.observe(parent);
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            stop();
+          } else if (isVisible) {
+            start();
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initNy27FsbSnow);
+      } else {
+        initNy27FsbSnow();
+      }
+    })();
+  </script>
+{%- endif -%}

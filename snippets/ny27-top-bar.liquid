@@ -1,0 +1,43 @@
+{%- if settings.ny27_enable and settings.ny27_show_top_bar -%}
+  {%- liquid
+    assign badge_text = settings.ny27_topbar_badge | strip
+    assign bar_text = settings.ny27_topbar_text | strip
+    assign link_text = settings.ny27_topbar_link_text | strip
+    assign link_url = settings.ny27_topbar_link_url
+    assign bar_theme = settings.ny27_topbar_theme | default: 'starry_blue_gold'
+  -%}
+  {%- if badge_text != blank or bar_text != blank -%}
+    <div class="ny27-top-bar ny27-top-bar--{{ bar_theme }}" role="region" aria-label="New Year 2027 announcement">
+      <div class="ny27-top-bar__bg-dots" aria-hidden="true"></div>
+      <div class="ny27-top-bar__inner">
+        {%- comment -%} Left festive firework emoji {%- endcomment -%}
+        <span class="ny27-top-bar__firework ny27-top-bar__firework--left" aria-hidden="true">🎆</span>
+
+        {%- if badge_text != blank -%}
+          <span class="ny27-top-bar__badge">{{ badge_text }}</span>
+        {%- endif -%}
+
+        {%- if bar_text != blank -%}
+          {%- assign bar_text_html = bar_text | escape | replace: '!', '<span class="ny27-top-bar__excl">!</span>' | replace: '！', '<span class="ny27-top-bar__excl">！</span>' -%}
+          {%- if link_url != blank and link_text == blank -%}
+            <a href="{{ link_url }}" class="ny27-top-bar__text" style="text-decoration: none;">
+              {{- bar_text_html -}}
+            </a>
+          {%- else -%}
+            <span class="ny27-top-bar__text">{{ bar_text_html }}</span>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if link_text != blank and link_url != blank -%}
+          <a href="{{ link_url }}" class="ny27-top-bar__link">
+            <span>{{ link_text }}</span>
+            <span class="ny27-top-bar__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        {%- endif -%}
+
+        {%- comment -%} Right festive firework emoji {%- endcomment -%}
+        <span class="ny27-top-bar__firework ny27-top-bar__firework--right" aria-hidden="true">🎆</span>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

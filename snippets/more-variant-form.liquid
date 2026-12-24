@@ -591,6 +591,10 @@
         endunless
       -%}
 
+      {%- liquid
+        assign ny27_atc_disp_price = current_variant.price
+      -%}
+
       <button
         {% if product.empty? %}
           type="button"
@@ -599,14 +603,17 @@
         {% endif %}
         name="add"
         data-add-to-cart
-        class="btn btn--full add-to-cart"
+        class="btn btn--full add-to-cart{% if settings.ny27_enable %} ny27-atc-btn{% endif %}"
         {% unless current_variant.available %}
           disabled="disabled"
         {% endunless %}
       >
+        {%- if settings.ny27_enable -%}
+          {%- render 'ny27-atc-ribbon', id_prefix: 'main' -%}
+        {%- endif -%}
         <span data-add-to-cart-text data-default-text="{{ default_text }}">
           {%- if current_variant.available -%}
-            {{ button_text | upcase }} | {{ current_variant.price | money | strip_html }}
+            {{ button_text | upcase }} | {{ ny27_atc_disp_price | money | strip_html }}
           {%- else -%}
             {{ button_text }}
           {%- endif -%}
@@ -2636,6 +2643,12 @@
             ? activeVar.price
             : {{ current_variant.price | default: 0 }};
 
+          const hasRealCompare = !!(activeVar && activeVar.compare_at_price && activeVar.compare_at_price > basePrice && basePrice > 0);
+          const displayCompareUnit = hasRealCompare ? activeVar.compare_at_price : 0;
+          const displayPctBadge = hasRealCompare
+            ? Math.ceil(Math.round((((displayCompareUnit - basePrice) * 100) / displayCompareUnit) * 10) / 10)
+            : 0;
+
           const isKeyboardPage = {{ is_keyboard | json }};
           const isKeycapPage = !isKeyboardPage && {{ is_keycap | json }};
           const mainQtyInput = document.querySelector('.product__quantity input[name="quantity"]') || document.querySelector('.product-single__form input[name="quantity"]');
@@ -2688,13 +2701,17 @@
               `;
             } else {
               const formattedCurrent = formatMoneyValue(totalDiscounted);
-              if (activeVar && activeVar.compare_at_price && activeVar.compare_at_price > activeVar.price && (!selectedItems || !selectedItems.length)) {
-                const origVarPrice = formatMoneyValue(activeVar.compare_at_price * mainQty);
+              if (displayCompareUnit > basePrice && (!selectedItems || !selectedItems.length)) {
+                const origVarPrice = formatMoneyValue(displayCompareUnit * mainQty);
+                const pctHtml = (displayPctBadge > 0 && {% if settings.ny27_enable and settings.ny27_enable_discount_ui %}true{% else %}false{% endif %})
+                  ? `<span class="ny27-bottom-pct" data-ny27-bottom-pct>-${displayPctBadge}%</span>`
+                  : '';
                 bottomPriceWrap.innerHTML = `
                   <span data-product-price class="product__price on-sale">${formattedCurrent}</span>
                   <span data-product-price-wrap>
                     <span data-compare-price class="product__price product__price--compare"><del class="add-to-cart__compare-price">${origVarPrice}</del></span>
                   </span>
+                  ${pctHtml}
                 `;
               } else {
                 bottomPriceWrap.innerHTML = `

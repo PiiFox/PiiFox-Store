@@ -1,0 +1,216 @@
+{%- if settings.ny27_enable and settings.ny27_enable_cursor_effect and settings.ny27_cursor_fireworks_enable -%}
+  <canvas
+    id="ny27-cursor-fireworks-canvas"
+    class="ny27-cursor-fireworks-canvas"
+    aria-hidden="true"
+  ></canvas>
+
+  <script>
+    (function () {
+      if (window.__ny27CursorFireworksInit) return;
+
+      var isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!isFinePointer) return;
+
+      var canvas = document.getElementById('ny27-cursor-fireworks-canvas');
+      var ctx = canvas ? canvas.getContext('2d') : null;
+      if (!canvas || !ctx) return;
+
+      window.__ny27CursorFireworksInit = true;
+
+      var goldHex = {{ settings.ny27_gold_color | default: '#D4AF37' | json }};
+      var cursorTheme = {{ settings.ny27_cursor_theme | default: 'blue_gold' | json }};
+
+      function hexToRgb(hex) {
+        if (!hex || typeof hex !== 'string') return { r: 212, g: 175, b: 55 };
+        var clean = hex.replace('#', '').trim();
+        if (clean.length === 3) {
+          clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+        }
+        if (clean.length !== 6) return { r: 212, g: 175, b: 55 };
+        var num = parseInt(clean, 16);
+        if (isNaN(num)) return { r: 212, g: 175, b: 55 };
+        return {
+          r: (num >> 16) & 255,
+          g: (num >> 8) & 255,
+          b: num & 255
+        };
+      }
+
+      var baseGold = hexToRgb(goldHex);
+      var accentColor = cursorTheme === 'crimson_gold'
+        ? { r: 224, g: 56, b: 56 }
+        : (cursorTheme === 'gold_emerald'
+          ? { r: 46, g: 184, b: 102 }
+          : { r: 56, g: 189, b: 248 });
+
+      var sparkPalette = [
+        { r: baseGold.r, g: baseGold.g, b: baseGold.b },
+        { r: 247, g: 230, b: 178 },
+        { r: 255, g: 248, b: 224 },
+        { r: 228, g: 192, b: 92 },
+        accentColor
+      ];
+
+      var width = window.innerWidth;
+      var height = window.innerHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var sparks = [];
+      var ripples = [];
+      var rafId = null;
+      var lastTime = 0;
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnFirework(x, y) {
+        ripples.push({
+          x: x,
+          y: y,
+          radius: 5,
+          maxRadius: 32,
+          alpha: 0.7,
+          life: 0,
+          duration: 0.4
+        });
+
+        var count = 12;
+        for (var i = 0; i < count; i++) {
+          var baseAngle = (Math.PI * 2 * i) / count;
+          var angle = baseAngle + (Math.random() - 0.5) * 0.35;
+          var speed = 68 + Math.random() * 110;
+          var isStar = i % 4 === 0;
+          var color = Math.random() < 0.8
+            ? sparkPalette[Math.floor(Math.random() * 4)]
+            : sparkPalette[4];
+
+          sparks.push({
+            x: x,
+            y: y,
+            prevX: x,
+            prevY: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 16,
+            radius: isStar ? (3.0 + Math.random() * 1.8) : (1.3 + Math.random() * 1.3),
+            isStar: isStar,
+            color: color,
+            life: 0,
+            duration: 0.46 + Math.random() * 0.24,
+            rotation: Math.random() * Math.PI
+          });
+        }
+
+        if (!rafId) {
+          lastTime = 0;
+          rafId = window.requestAnimationFrame(tick);
+        }
+      }
+
+      function drawMiniStar(x, y, r, angle, rgb, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
+        ctx.beginPath();
+        var inner = r * 0.24;
+        ctx.moveTo(0, -r);
+        ctx.quadraticCurveTo(inner, -inner, r, 0);
+        ctx.quadraticCurveTo(inner, inner, 0, r);
+        ctx.quadraticCurveTo(-inner, inner, -r, 0);
+        ctx.quadraticCurveTo(-inner, -inner, 0, -r);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function tick(now) {
+        if (!lastTime) lastTime = now;
+        var dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (var rIdx = ripples.length - 1; rIdx >= 0; rIdx--) {
+          var rp = ripples[rIdx];
+          rp.life += dt;
+          var progress = rp.life / rp.duration;
+          if (progress >= 1) {
+            ripples.splice(rIdx, 1);
+            continue;
+          }
+          var easeOut = 1 - Math.pow(1 - progress, 3);
+          var currR = rp.radius + (rp.maxRadius - rp.radius) * easeOut;
+          var currAlpha = rp.alpha * (1 - progress);
+
+          ctx.strokeStyle = 'rgba(' + baseGold.r + ',' + baseGold.g + ',' + baseGold.b + ',' + currAlpha.toFixed(3) + ')';
+          ctx.lineWidth = 1.3 * (1 - progress * 0.5);
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, currR, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        for (var sIdx = sparks.length - 1; sIdx >= 0; sIdx--) {
+          var sp = sparks[sIdx];
+          sp.life += dt;
+          var p = sp.life / sp.duration;
+          if (p >= 1) {
+            sparks.splice(sIdx, 1);
+            continue;
+          }
+
+          sp.prevX = sp.x;
+          sp.prevY = sp.y;
+
+          var drag = Math.pow(0.08, dt);
+          sp.vx *= drag;
+          sp.vy = sp.vy * drag + 85 * dt;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.rotation += 2.2 * dt;
+
+          var alpha = Math.pow(1 - p, 1.45);
+          var rgb = sp.color.r + ',' + sp.color.g + ',' + sp.color.b;
+
+          if (sp.isStar) {
+            drawMiniStar(sp.x, sp.y, sp.radius * (1 - p * 0.35), sp.rotation, rgb, alpha);
+          } else {
+            ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.65).toFixed(3) + ')';
+            ctx.lineWidth = Math.max(0.8, sp.radius * (1 - p * 0.4));
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(sp.prevX, sp.prevY);
+            ctx.lineTo(sp.x, sp.y);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(255,250,235,' + alpha.toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.radius * (1 - p * 0.35), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        if (sparks.length > 0 || ripples.length > 0) {
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, width, height);
+          rafId = null;
+          lastTime = 0;
+        }
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      window.addEventListener('mousedown', function (e) {
+        if (e.button !== 0) return;
+        spawnFirework(e.clientX, e.clientY);
+      }, { passive: true });
+    })();
+  </script>
+{%- endif -%}

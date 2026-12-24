@@ -1,0 +1,184 @@
+{%- assign pfx = id_prefix | default: 'atc' -%}
+<span class="ny27-atc-ribbon-layer" aria-hidden="true">
+  <!-- Left diagonal satin red-gold ribbon (exact 10.5u perpendicular width) + angular sculpted bow + subtle gold stars -->
+  <svg
+    class="ny27-atc-ribbon-svg ny27-atc-ribbon-svg--left"
+    viewBox="0 0 185 52"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id="{{ pfx }}RibBand" x1="13" y1="56" x2="92" y2="-6" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#9A0B13"/>
+        <stop offset="30%" stop-color="#DF1F26"/>
+        <stop offset="56%" stop-color="#F23A40"/>
+        <stop offset="82%" stop-color="#C8161E"/>
+        <stop offset="100%" stop-color="#8F0911"/>
+      </linearGradient>
+      <linearGradient id="{{ pfx }}GoldLine" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFF2B2"/>
+        <stop offset="50%" stop-color="#F2C85B"/>
+        <stop offset="100%" stop-color="#D49A2A"/>
+      </linearGradient>
+      <linearGradient id="{{ pfx }}BowLoopL" x1="39" y1="14" x2="66" y2="33" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF5256"/>
+        <stop offset="26%" stop-color="#E61E25"/>
+        <stop offset="68%" stop-color="#B81018"/>
+        <stop offset="100%" stop-color="#7A070E"/>
+      </linearGradient>
+      <linearGradient id="{{ pfx }}BowLoopR" x1="95" y1="9" x2="70" y2="30" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF585C"/>
+        <stop offset="28%" stop-color="#E62027"/>
+        <stop offset="70%" stop-color="#B50F17"/>
+        <stop offset="100%" stop-color="#78070D"/>
+      </linearGradient>
+      <linearGradient id="{{ pfx }}BowTail" x1="56" y1="26" x2="86" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#960B13"/>
+        <stop offset="46%" stop-color="#DF1E25"/>
+        <stop offset="100%" stop-color="#A60E16"/>
+      </linearGradient>
+      <linearGradient id="{{ pfx }}BowKnot" x1="63" y1="18" x2="73" y2="31" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF5B5F"/>
+        <stop offset="44%" stop-color="#DF1C23"/>
+        <stop offset="100%" stop-color="#8C0A12"/>
+      </linearGradient>
+      <filter id="{{ pfx }}BowShadow" x="24" y="0" width="90" height="68" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy="2.2" stdDeviation="2.1" flood-color="#02240E" flood-opacity="0.54"/>
+      </filter>
+    </defs>
+
+    <!-- Soft shadow beneath diagonal ribbon -->
+    <path d="M11.3 54.4 L90.1 -7.2 L96.6 1.1 L17.8 62.7 Z" fill="#032610" opacity="0.34"/>
+
+    <!-- Diagonal satin red ribbon (steeper 38deg, exact 10.5u perpendicular width) with double gold trim -->
+    <path d="M9.79 51.88 L88.59 -9.69 L95.05 -1.41 L16.25 60.16 Z" fill="url(#{{ pfx }}RibBand)"/>
+    <path d="M10.83 53.22 L89.63 -8.35" stroke="url(#{{ pfx }}GoldLine)" stroke-width="1.35" stroke-linecap="round"/>
+    <path d="M15.21 58.82 L94.01 -2.75" stroke="url(#{{ pfx }}GoldLine)" stroke-width="1.35" stroke-linecap="round"/>
+
+    <!-- Delicate gold sparkle left of bow -->
+    <path class="ny27-atc-sparkle" d="M14 16.5 L15.05 20.75 L19.3 21.8 L15.05 22.85 L14 27.1 L12.95 22.85 L8.7 21.8 L12.95 20.75 Z" fill="#F8DC82"/>
+
+    <!-- Sculpted 3D angular folded satin bow shifted left, scaled down & aligned with steeper ribbon -->
+    <g transform="translate(54 24) scale(0.78) translate(-68 -25)">
+      <g filter="url(#{{ pfx }}BowShadow)" transform="rotate(-15 68 25)">
+      <!-- Left crisp straight-edged ribbon tail (identical size to right tail, swung more downward) -->
+      <g transform="rotate(-22 67.5 28)">
+        <path d="M65.6 26.2 L41.8 37.8 L48.2 41.2 L50.2 47.4 L69.4 29.8 Z" fill="url(#{{ pfx }}BowTail)"/>
+        <path d="M65.2 27.6 L43.9 38" stroke="url(#{{ pfx }}GoldLine)" stroke-width="1.15"/>
+        <path d="M68.1 29.9 L50.9 45.6" stroke="url(#{{ pfx }}GoldLine)" stroke-width="1.15"/>
+      </g>
+
+      <!-- Right crisp straight-edged ribbon tail with angled notch -->
+      <path d="M70.4 26.2 L94.2 37.8 L87.8 41.2 L85.8 47.4 L66.6 29.8 Z" fill="url(#{{ pfx }}BowTail)"/>
+      <path d="M70.8 27.6 L92.1 38" stroke="url(#{{ pfx }}GoldLine)" stroke-width="1.15"/>
+      <path d="M67.9 29.9 L85.1 45.6" stroke="url(#{{ pfx }}GoldLine)" stroke-width="1.15"/>
+
+      <!-- Back inner folded flaps for angular 3D depth -->
+      <path d="M65.2 21.8 L44.2 12.2 L41.2 16.4 L45.2 29.6 L65 26.4 Z" fill="#68040A"/>
+      <path d="M70.8 21.6 L89.6 8.6 L93.6 12.8 L91.8 26.8 L71 26.2 Z" fill="#68040A"/>
+
+      <!-- Left angular folded bow wing (crisp trapezoidal/diamond facets) -->
+      <path
+        d="M65.2 22.4 L43.4 14.4 Q40.0 13.4 39.8 17.0 L43.2 30.8 Q43.8 33.8 47.2 33.0 L65.6 26.8 Z"
+        fill="url(#{{ pfx }}BowLoopL)"
+      />
+      <!-- Left wing angular fold crease highlight & inner shadow -->
+      <path
+        d="M63.4 23.6 L44.8 19.2 L42.4 22.8 L63.2 25.4 Z"
+        fill="#7E070E"
+        opacity="0.34"
+      />
+      <path
+        d="M63.6 22.6 L43.8 16.4"
+        stroke="#FF8A8E"
+        stroke-width="1.15"
+        stroke-linecap="round"
+        opacity="0.52"
+      />
+      <!-- Left wing crisp angular gold trim piping -->
+      <path
+        d="M64.6 22.6 L43.6 15.1 Q40.8 14.3 40.7 17.3 L43.9 30.1 Q44.4 32.7 47.3 32.0 L64.8 26.3"
+        stroke="url(#{{ pfx }}GoldLine)"
+        stroke-width="1.25"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
+
+      <!-- Right angular folded bow wing (crisp trapezoidal/diamond facets) -->
+      <path
+        d="M70.8 22.2 L90.2 9.8 Q93.4 8.0 94.6 11.4 L96.2 25.2 Q96.4 28.4 92.8 29.0 L70.6 26.6 Z"
+        fill="url(#{{ pfx }}BowLoopR)"
+      />
+      <!-- Right wing angular fold crease highlight & inner shadow -->
+      <path
+        d="M72.6 23.4 L91.4 16.4 L93.2 20.2 L72.6 25.2 Z"
+        fill="#7E070E"
+        opacity="0.34"
+      />
+      <path
+        d="M72.4 22.2 L90.4 11.8"
+        stroke="#FF9094"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        opacity="0.54"
+      />
+      <!-- Right wing crisp angular gold trim piping -->
+      <path
+        d="M71.4 22.4 L90.1 10.6 Q92.7 9.1 93.7 11.9 L95.2 24.6 Q95.4 27.3 92.4 27.9 L71.4 25.9"
+        stroke="url(#{{ pfx }}GoldLine)"
+        stroke-width="1.25"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
+
+      <!-- Center faceted satin knot -->
+      <path
+        d="M64.4 18.6 L71.8 18.4 L73.2 24.4 L72.0 30.2 L64.4 30.4 L63.0 24.4 Z"
+        fill="url(#{{ pfx }}BowKnot)"
+        stroke="url(#{{ pfx }}GoldLine)"
+        stroke-width="1.05"
+        stroke-linejoin="round"
+      />
+      <path d="M66.5 20.0 L65.8 24.4 L66.5 28.8" stroke="#FFA0A4" stroke-width="1.15" stroke-linecap="round" opacity="0.52"/>
+      </g>
+    </g>
+
+    <!-- Delicate gold sparkle right-below bow -->
+    <path class="ny27-atc-sparkle ny27-atc-sparkle--d2" d="M97 29.8 L98 34 L102.2 35 L98 36 L97 40.2 L96 36 L91.8 35 L96 34 Z" fill="#F8DC82"/>
+  </svg>
+
+  <!-- Right diagonal satin red-gold corner ribbon (exact 10.5u perpendicular width) + subtle gold star -->
+  <svg
+    class="ny27-atc-ribbon-svg ny27-atc-ribbon-svg--right"
+    viewBox="0 0 112 52"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id="{{ pfx }}RibBandR" x1="62" y1="56" x2="118" y2="5" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#9A0B13"/>
+        <stop offset="40%" stop-color="#E52229"/>
+        <stop offset="68%" stop-color="#F23A40"/>
+        <stop offset="100%" stop-color="#9C0B13"/>
+      </linearGradient>
+      <linearGradient id="{{ pfx }}GoldLineR" x1="60" y1="54" x2="116" y2="4" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#E8B944"/>
+        <stop offset="50%" stop-color="#FFF0AD"/>
+        <stop offset="100%" stop-color="#D9A12E"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Delicate gold sparkle near right ribbon -->
+    <path class="ny27-atc-sparkle ny27-atc-sparkle--d3" d="M22 22.4 L22.95 26.25 L26.8 27.2 L22.95 28.15 L22 32 L21.05 28.15 L17.2 27.2 L21.05 26.25 Z" fill="#F8DC82"/>
+
+    <!-- Soft shadow beneath right diagonal ribbon -->
+    <path d="M60 54.6 L116 3.6 L123 11.4 L67 62.4 Z" fill="#032610" opacity="0.34"/>
+
+    <!-- Diagonal satin red corner ribbon (exact 10.5u perpendicular width) with double gold trim -->
+    <path d="M58.47 52.12 L114.47 1.12 L121.53 8.88 L65.53 59.88 Z" fill="url(#{{ pfx }}RibBandR)"/>
+    <path d="M59.61 53.38 L115.61 2.38" stroke="url(#{{ pfx }}GoldLineR)" stroke-width="1.35" stroke-linecap="round"/>
+    <path d="M64.39 58.62 L120.39 7.62" stroke="url(#{{ pfx }}GoldLineR)" stroke-width="1.35" stroke-linecap="round"/>
+  </svg>
+</span>

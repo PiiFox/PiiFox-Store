@@ -288,24 +288,56 @@
                       {%- render 'product-description', id: id, product: product, is_tab: block.settings.is_tab -%}
                     </div>
                   {%- when 'price' -%}
-                    <div class="product-block product-block--price" {{ block.shopify_attributes }}>
-                      <div class="product-block__price-row">
+                    {%- liquid
+                      assign ny27_pdp_ui = false
+                      if settings.ny27_enable and settings.ny27_enable_discount_ui
+                        assign ny27_pdp_ui = true
+                      endif
+                      assign pdp_on_sale = false
+                      assign pdp_display_price = current_variant.price
+                      assign pdp_display_compare = current_variant.compare_at_price
+                      assign pdp_save_pct = 0
+                      if current_variant.compare_at_price > current_variant.price and current_variant.price > 0
+                        assign pdp_on_sale = true
+                        assign pdp_save_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round: 1 | ceil
+                      endif
+                    -%}
+                    <div
+                      class="product-block product-block--price{% if ny27_pdp_ui %} ny27-pdp-price-card{% unless pdp_on_sale %} ny27-pdp-price-card--regular{% endunless %}{% endif %}"
+                      data-ny27-pdp-price-card
+                      {{ block.shopify_attributes }}
+                    >
+                      {%- if ny27_pdp_ui -%}
+                        <div class="ny27-pdp-sale-ribbon{% unless pdp_on_sale %} hide{% endunless %}" data-ny27-pdp-ribbon>
+                          <span class="ny27-pdp-sale-ribbon__left">
+                            <svg class="ny27-pdp-sale-ribbon__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                              <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6L12 1.5Z"/>
+                            </svg>
+                            <span>{{ settings.ny27_pdp_deal_title | default: 'Year-End Sale · Dec 25 – Jan 10' | strip }}</span>
+                          </span>
+                          <span class="ny27-pdp-sale-ribbon__pct" data-ny27-pdp-pct>
+                            {%- if pdp_on_sale -%}{{ pdp_save_pct }}% OFF{%- endif -%}
+                          </span>
+                        </div>
+                      {%- endif -%}
+
+                      <div class="product-block__price-row{% if ny27_pdp_ui %} ny27-pdp-sale-body{% endif %}">
                         <span data-compare-price-a11y class="visually-hidden">
                           {{- 'products.general.sale_price' | t -}}
                         </span>
                         <span
                           data-product-price
-                          class="product__price{% if current_variant.compare_at_price > current_variant.price %} on-sale{% endif %}"
+                          class="product__price{% if pdp_on_sale %} on-sale{% endif %}"
                         >
                           {%- unless product.empty? -%}
-                            {{ current_variant.price | money }}
+                            {{ pdp_display_price | money }}
                           {%- else -%}
                             {{ 1999 | money }}
                           {%- endunless -%}
                         </span>
                         {%- assign hide_sale_price = true -%}
-                        {%- if product.compare_at_price_max > product.price -%}
-                          {%- if current_variant.compare_at_price > current_variant.price -%}
+                        {%- if product.compare_at_price_max > product.price or pdp_on_sale -%}
+                          {%- if pdp_on_sale -%}
                             {%- assign hide_sale_price = false -%}
                           {%- endif -%}
                           <span data-a11y-price class="visually-hidden" aria-hidden="{{ hide_sale_price }}">
@@ -313,8 +345,8 @@
                           </span>
                           <span data-product-price-wrap class="{% if hide_sale_price %} hide{% endif %}">
                             <span data-compare-price class="product__price product__price--compare">
-                              {%- if current_variant.compare_at_price > current_variant.price -%}
-                                {{ current_variant.compare_at_price | money }}
+                              {%- if pdp_on_sale -%}
+                                {{ pdp_display_compare | money }}
                               {%- endif -%}
                             </span>
                           </span>
@@ -324,7 +356,7 @@
                           {%- if settings.product_save_type == 'dollar' -%}
                             {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | money }}{%- endcapture -%}
                           {%- else -%}
-                            {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round }}%{%- endcapture -%}
+                            {%- capture saved_amount -%}{{ current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round: 1 | ceil }}%{%- endcapture -%}
                           {%- endif -%}
                           <span data-save-price class="product__price-savings{% if hide_sale_price %} hide{% endif %}">
                             {%- unless hide_sale_price -%}
@@ -367,6 +399,59 @@
                         </div>
                       {%- endif -%}
                     </div>
+                    {%- if ny27_pdp_ui -%}
+                      <script>
+                        (function () {
+                          var sectionRoot = document.getElementById('ProductSection-{{ section_id }}-{{ product.id }}');
+                          if (!sectionRoot || sectionRoot.dataset.ny27PdpSync === 'true') return;
+                          sectionRoot.dataset.ny27PdpSync = 'true';
+
+                          function formatMoneySafe(cents) {
+                            if (window.theme && theme.Currency && typeof theme.Currency.formatMoney === 'function') {
+                              var fmt = (theme.settings && theme.settings.moneyFormat) ? theme.settings.moneyFormat : ('$' + '{' + '{amount}}');
+                              return theme.Currency.formatMoney(cents, fmt);
+                            }
+                            return '$' + (cents / 100).toFixed(2);
+                          }
+
+                          function syncNy27PriceCard(variant) {
+                            if (!variant) return;
+                            var card = sectionRoot.querySelector('[data-ny27-pdp-price-card]');
+                            if (!card) return;
+
+                            var ribbon = card.querySelector('[data-ny27-pdp-ribbon]');
+                            var pctEl = card.querySelector('[data-ny27-pdp-pct]');
+                            var bottomBadge = document.querySelector('[data-ny27-bottom-pct]');
+
+                            var onSale = !!(variant.compare_at_price && variant.compare_at_price > variant.price && variant.price > 0);
+                            card.classList.toggle('ny27-pdp-price-card--regular', !onSale);
+
+                            if (onSale) {
+                              var rawPct = ((variant.compare_at_price - variant.price) * 100) / variant.compare_at_price;
+                              var pct = Math.ceil(Math.round(rawPct * 10) / 10);
+
+                              if (pctEl) pctEl.textContent = pct + '% OFF';
+                              if (ribbon) ribbon.classList.remove('hide');
+                              if (bottomBadge) {
+                                bottomBadge.textContent = '-' + pct + '%';
+                                bottomBadge.classList.remove('hide');
+                              }
+                            } else {
+                              if (ribbon) ribbon.classList.add('hide');
+                              if (bottomBadge) bottomBadge.classList.add('hide');
+                            }
+                          }
+
+                          sectionRoot.addEventListener('variantPriceChange', function (evt) {
+                            if (evt && evt.detail && evt.detail.variant) {
+                              setTimeout(function () {
+                                syncNy27PriceCard(evt.detail.variant);
+                              }, 0);
+                            }
+                          });
+                        })();
+                      </script>
+                    {%- endif -%}
                   {%- when 'quantity_selector' -%}
                     {%- comment -%}
                       Quantity selector has been moved to be inline with the ADD TO CART button in buy_buttons
@@ -1192,41 +1277,59 @@
     </div>
     <div class="m_product_option">
       <div class="m_product_price">
-        {%- assign hide_sale_price = true -%}
+        {%- liquid
+          assign m_on_sale = false
+          assign m_disp_price = current_variant.price
+          assign m_disp_compare = current_variant.compare_at_price
+          assign b_pct = 0
+          if current_variant.compare_at_price > current_variant.price and current_variant.price > 0
+            assign m_on_sale = true
+            assign b_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round: 1 | ceil
+          endif
+          assign hide_sale_price = true
+          if m_on_sale
+            assign hide_sale_price = false
+          endif
+        -%}
 
         <span
           data-product-price
-          class="product__price{% if current_variant.compare_at_price > current_variant.price %} on-sale{% endif %}"
+          class="product__price{% if m_on_sale %} on-sale{% endif %}"
         >
           {%- unless product.empty? -%}
-            {{ current_variant.price | money }}
+            {{ m_disp_price | money }}
           {%- else -%}
             {{ 1999 | money }}
           {%- endunless -%}
         </span>
-        {%- if product.compare_at_price_max > product.price -%}
-          {%- if current_variant.compare_at_price > current_variant.price -%}
-            {%- assign hide_sale_price = false -%}
-          {%- endif -%}
+        {%- if product.compare_at_price_max > product.price or m_on_sale -%}
           <span data-a11y-price class="visually-hidden" aria-hidden="{{ hide_sale_price }}">
             {{ 'products.general.regular_price' | t }}
           </span>
           <span data-product-price-wrap class="{% if hide_sale_price %} hide{% endif %}">
             <span data-compare-price class="product__price product__price--compare">
-              {%- if current_variant.compare_at_price > current_variant.price -%}
-                {{ current_variant.compare_at_price | money }}
+              {%- if m_on_sale -%}
+                {{ m_disp_compare | money }}
               {%- endif -%}
             </span>
           </span>
+          {%- if settings.ny27_enable and settings.ny27_enable_discount_ui -%}
+            <span class="ny27-bottom-pct{% if hide_sale_price %} hide{% endif %}" data-ny27-bottom-pct>
+              {%- unless hide_sale_price -%}-{{ b_pct }}%{%- endunless -%}
+            </span>
+          {%- endif -%}
           <span data-compare-price-a11y class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
         {%- else -%}
           <span data-a11y-price class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
         {%- endif -%}
       </div>
-      <a href="javascript:;" class="m_product_addToCart btn add-to-cart">
+      <a href="javascript:;" class="m_product_addToCart btn add-to-cart{% if settings.ny27_enable %} ny27-atc-sticky{% endif %}">
+        {%- if settings.ny27_enable -%}
+          {%- render 'ny27-atc-ribbon', id_prefix: 'sticky' -%}
+        {%- endif -%}
         <span class="m_product_addToCart_text">
           {%- if current_variant.available -%}
-            ADD TO CART<span class="m_bottom_price_part"> | {{ current_variant.price | money | strip_html }}</span>
+            ADD TO CART<span class="m_bottom_price_part"> | {{ m_disp_price | money | strip_html }}</span>
           {%- else -%}
             SOLD OUT
           {%- endif -%}

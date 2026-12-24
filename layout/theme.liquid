@@ -38,6 +38,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {{ 'custom.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="{{ 'klaviyo-teaser-custom.css' | asset_url }}" media="print" onload="this.media='all'">
     {{ 'css_tool.css' | asset_url | stylesheet_tag }}
+    {%- if settings.ny27_enable -%}
+      {{ 'ny27-campaign.css' | asset_url | stylesheet_tag }}
+      {%- if settings.ny27_gold_color != blank -%}
+        <style>:root { --ny27-gold: {{ settings.ny27_gold_color }}; }</style>
+      {%- endif -%}
+    {%- endif -%}
     <noscript>
       {{ 'swiper.css' | asset_url | stylesheet_tag }}
       {{ 'fonts-style.css' | asset_url | stylesheet_tag }}
@@ -135,7 +141,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </head>
 
   <body
-    class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% if request.path == '/challenge' %} template-challange{% endif %}"
+    class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% if request.path == '/challenge' %} template-challange{% endif %}{% if settings.ny27_enable %} ny27-active{% if settings.ny27_logo_badge %} ny27-has-logo-badge{% endif %}{% if settings.ny27_nav_accent_line %} ny27-nav-line{% endif %}{% if settings.ny27_enable_cursor_effect %} ny27-custom-cursor ny27-cursor--{{ settings.ny27_cursor_theme | default: 'blue_gold' }}{% endif %}{% endif %}"
     data-center-text="{{ settings.type_body_align_text }}"
     data-button_style="{{ settings.button_style }}"
     data-type_header_capitalize="{{ settings.type_header_capitalize }}"
@@ -174,6 +180,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </script>
     <div id="PageContainer" class="page-container">
       <div class="transition-body">
+        {%- render 'ny27-svg-symbols' -%}
+        {%- render 'ny27-top-bar' -%}
         {%- section 'activity-bar' -%}
         {%- section 'header' -%}
         <main class="main-content" id="MainContent">
@@ -225,5 +233,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     {% render 'seo-jsonld' %}
     {% render 'mobile-card-slider' %}
+    {%- render 'ny27-cursor-effect' -%}
   </body>
 </html>

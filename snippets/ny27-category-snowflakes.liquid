@@ -1,0 +1,95 @@
+{%- assign cat_key = item_title | downcase -%}
+{%- assign card_slot = 'other' -%}
+{%- if cat_key contains 'keyboard' -%}
+  {%- assign card_slot = 'keyboards' -%}
+{%- elsif cat_key contains 'switch' -%}
+  {%- assign card_slot = 'switches' -%}
+{%- elsif cat_key contains 'accessori' -%}
+  {%- assign card_slot = 'accessories' -%}
+{%- elsif cat_key contains 'keycap' -%}
+  {%- assign card_slot = 'keycaps' -%}
+{%- elsif card_index == 1 -%}
+  {%- assign card_slot = 'keyboards' -%}
+{%- elsif card_index == 2 -%}
+  {%- assign card_slot = 'switches' -%}
+{%- elsif card_index == 3 -%}
+  {%- assign card_slot = 'accessories' -%}
+{%- elsif card_index == 4 -%}
+  {%- assign card_slot = 'keycaps' -%}
+{%- endif -%}
+
+{%- capture ornate_flake_svg -%}
+  <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <!-- Crisp pure-white 6-arm classic winter snowflake -->
+    <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      {%- for deg in (0..5) -%}
+        {%- assign rot = deg | times: 60 -%}
+        <g transform="rotate({{ rot }} 40 40)">
+          <!-- Main stem -->
+          <line x1="40" y1="40" x2="40" y2="7.5" stroke-width="2.4"/>
+          <!-- Inner short outward-V branches -->
+          <path d="M35.2 24.4 L40 29.2 L44.8 24.4" stroke-width="1.95"/>
+          <!-- Middle longest outward-V branches (classic snow fern shape) -->
+          <path d="M30.8 14.2 L40 22.4 L49.2 14.2" stroke-width="2.1"/>
+          <!-- Outer delicate outward-V branches near tip -->
+          <path d="M35.4 10.6 L40 15.0 L44.6 10.6" stroke-width="1.8"/>
+        </g>
+      {%- endfor -%}
+    </g>
+  </svg>
+{%- endcapture -%}
+
+{%- capture star_flake_svg -%}
+  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      {%- for deg in (0..5) -%}
+        {%- assign srot = deg | times: 60 -%}
+        <g transform="rotate({{ srot }} 32 32)">
+          <line x1="32" y1="32" x2="32" y2="7.5" stroke-width="2.2"/>
+          <path d="M25.6 14.6 L32 20.6 L38.4 14.6" stroke-width="1.9"/>
+          <path d="M28.4 10.4 L32 13.8 L35.6 10.4" stroke-width="1.65"/>
+        </g>
+      {%- endfor -%}
+    </g>
+  </svg>
+{%- endcapture -%}
+
+<div class="ny27-cat-snow ny27-cat-snow--{{ card_slot }}" aria-hidden="true">
+  {%- if card_slot == 'keyboards' -%}
+    <span class="ny27-cat-flake ny27-cat-flake--kb-bl">{{ ornate_flake_svg }}</span>
+    <span class="ny27-cat-flake ny27-cat-flake--kb-tr">{{ ornate_flake_svg }}</span>
+    <span class="ny27-cat-dot" style="left: 16%; bottom: 14%; width: 5px; height: 5px; opacity: 0.85;"></span>
+    <span class="ny27-cat-dot" style="left: 20.5%; bottom: 26%; width: 3.5px; height: 3.5px; opacity: 0.72;"></span>
+    <span class="ny27-cat-dot" style="left: 24%; bottom: 9%; width: 4px; height: 4px; opacity: 0.78;"></span>
+    <span class="ny27-cat-dot ny27-cat-dot--glow" style="left: 57%; top: 13%; width: 7px; height: 7px; opacity: 0.92;"></span>
+    <span class="ny27-cat-dot" style="left: 61%; top: 22%; width: 3.5px; height: 3.5px; opacity: 0.75;"></span>
+    <span class="ny27-cat-dot" style="right: 9%; top: 24%; width: 4px; height: 4px; opacity: 0.72;"></span>
+    <span class="ny27-cat-dot" style="right: 5%; bottom: 18%; width: 5px; height: 5px; opacity: 0.78;"></span>
+    <span class="ny27-cat-dot" style="right: 11%; bottom: 10%; width: 3px; height: 3px; opacity: 0.65;"></span>
+  {%- elsif card_slot == 'switches' -%}
+    <span class="ny27-cat-flake ny27-cat-flake--sw-ml">{{ ornate_flake_svg }}</span>
+    <span class="ny27-cat-dot" style="left: 6%; top: 30%; width: 4px; height: 4px; opacity: 0.78;"></span>
+    <span class="ny27-cat-dot" style="left: 21%; top: 26%; width: 3.5px; height: 3.5px; opacity: 0.7;"></span>
+    <span class="ny27-cat-dot" style="left: 4.5%; bottom: 22%; width: 5px; height: 5px; opacity: 0.82;"></span>
+    <span class="ny27-cat-dot" style="left: 19%; bottom: 16%; width: 4px; height: 4px; opacity: 0.76;"></span>
+    <span class="ny27-cat-dot" style="left: 11%; bottom: 9%; width: 3px; height: 3px; opacity: 0.68;"></span>
+  {%- elsif card_slot == 'accessories' -%}
+    <span class="ny27-cat-flake ny27-cat-flake--acc-mid">{{ star_flake_svg }}</span>
+    <span class="ny27-cat-flake ny27-cat-flake--acc-tr">{{ star_flake_svg }}</span>
+    <span class="ny27-cat-dot ny27-cat-dot--warm" style="left: 31%; top: 41%; width: 5px; height: 5px; opacity: 0.9;"></span>
+    <span class="ny27-cat-dot ny27-cat-dot--warm" style="left: 21%; top: 34%; width: 4px; height: 4px; opacity: 0.78;"></span>
+    <span class="ny27-cat-dot ny27-cat-dot--warm" style="right: 8%; top: 32%; width: 5.5px; height: 5.5px; opacity: 0.88;"></span>
+    <span class="ny27-cat-dot ny27-cat-dot--warm" style="right: 3.5%; top: 46%; width: 4.5px; height: 4.5px; opacity: 0.84;"></span>
+    <span class="ny27-cat-dot ny27-cat-dot--warm" style="right: 11%; bottom: 16%; width: 4px; height: 4px; opacity: 0.76;"></span>
+  {%- elsif card_slot == 'keycaps' -%}
+    <span class="ny27-cat-flake ny27-cat-flake--kc-ml">{{ ornate_flake_svg }}</span>
+    <span class="ny27-cat-flake ny27-cat-flake--kc-bl">{{ star_flake_svg }}</span>
+    <span class="ny27-cat-dot" style="left: 4%; top: 30%; width: 4px; height: 4px; opacity: 0.76;"></span>
+    <span class="ny27-cat-dot" style="left: 13%; top: 32%; width: 3.5px; height: 3.5px; opacity: 0.72;"></span>
+    <span class="ny27-cat-dot" style="left: 3.5%; bottom: 20%; width: 4.5px; height: 4.5px; opacity: 0.82;"></span>
+    <span class="ny27-cat-dot" style="left: 11.5%; bottom: 13%; width: 3.5px; height: 3.5px; opacity: 0.74;"></span>
+    <span class="ny27-cat-dot" style="left: 15%; bottom: 26%; width: 3px; height: 3px; opacity: 0.65;"></span>
+  {%- else -%}
+    <span class="ny27-cat-flake ny27-cat-flake--default">{{ ornate_flake_svg }}</span>
+  {%- endif -%}
+</div>

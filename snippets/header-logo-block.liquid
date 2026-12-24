@@ -89,6 +89,21 @@
     {%- else -%}
       <a href="{{ routes.root_url }}" itemprop="url">{{ shop.name }}</a>
     {%- endif -%}
+    {%- if settings.ny27_enable and settings.ny27_logo_badge -%}
+      {%- assign ny27_logo_txt = settings.ny27_logo_badge_text | default: '2027' | strip -%}
+      {%- if ny27_logo_txt != blank -%}
+        <span class="ny27-logo-badge" aria-hidden="true">
+          <svg class="ny27-logo-badge__gift" viewBox="0 0 24 24" fill="none">
+            <rect x="3.5" y="10.5" width="17" height="10" rx="2" fill="#FFF7D6"/>
+            <rect x="2.5" y="7" width="19" height="4" rx="1.2" fill="#FFE28A"/>
+            <rect x="10.6" y="7" width="2.8" height="13.5" fill="#1D63D8"/>
+            <path d="M12 7C10.5 7 7.5 6.4 7.5 4.5C7.5 3.2 8.7 2.5 9.8 3.1C11 3.7 11.6 5.4 12 7Z" fill="#FFE28A" stroke="#1D63D8" stroke-width="1"/>
+            <path d="M12 7C13.5 7 16.5 6.4 16.5 4.5C16.5 3.2 15.3 2.5 14.2 3.1C13 3.7 12.4 5.4 12 7Z" fill="#FFE28A" stroke="#1D63D8" stroke-width="1"/>
+          </svg>
+          <span>{{ ny27_logo_txt }}</span>
+        </span>
+      {%- endif -%}
+    {%- endif -%}
     {%- if request.page_type == 'index' -%}
       </h1>
     {%- else -%}

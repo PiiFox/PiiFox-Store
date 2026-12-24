@@ -61,8 +61,11 @@ $(function() {
     		  }]
     	  }
       });"
-      class="btn btn--full add-to-cart"
+      class="btn btn--full add-to-cart{% if settings.ny27_enable %} ny27-atc-btn{% endif %}"
       {% unless current_variant.available %} disabled="disabled"{% endunless %}>
+      {%- if settings.ny27_enable -%}
+        {%- render 'ny27-atc-ribbon', id_prefix: 'pform' -%}
+      {%- endif -%}
       <span data-add-to-cart-text data-default-text="{{ default_text }}">
         {{ button_text }}
       </span>

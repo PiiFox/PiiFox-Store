@@ -220,6 +220,9 @@
           {{ block.shopify_attributes }}
         >
           <div class="main-collection-item__overlay"></div>
+          {%- if settings.ny27_enable -%}
+            {%- render 'ny27-category-snowflakes', item_title: item_title, card_index: forloop.index -%}
+          {%- endif -%}
           <div class="main-collection-item__header">
             <h3 class="main-collection-item__title custom-txt-bold" style="color: {{ text_color }};">
               {{ item_title }}

@@ -1,0 +1,162 @@
+{%- if settings.ny27_enable and settings.ny27_nav_accent_line -%}
+  <div class="ny27-header-decor" aria-hidden="true">
+    {%- comment -%} Desktop glowing New Year fairy-light garland {%- endcomment -%}
+    <svg class="ny27-header-decor__garland ny27-header-decor__garland--desktop" viewBox="0 0 1440 34" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="ny27CordGrad" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.45"/>
+          <stop offset="20%" stop-color="#F6DE93" stop-opacity="0.95"/>
+          <stop offset="50%" stop-color="#FFEBA8" stop-opacity="0.95"/>
+          <stop offset="80%" stop-color="#F6DE93" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.45"/>
+        </linearGradient>
+        <radialGradient id="ny27GlowGold" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF8D6" stop-opacity="1"/>
+          <stop offset="40%" stop-color="#F6CE5C" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#F6CE5C" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="ny27GlowBlue" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E0F2FE" stop-opacity="1"/>
+          <stop offset="42%" stop-color="#38BDF8" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="ny27GlowGreen" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#DCFCE7" stop-opacity="1"/>
+          <stop offset="42%" stop-color="#22C55E" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      {%- comment -%} Main scalloped fairy-light cord {%- endcomment -%}
+      <path
+        d="M0 3 Q 90 19 180 4 T 360 4 T 540 4 T 720 4 T 900 4 T 1080 4 T 1260 4 T 1440 4"
+        stroke="url(#ny27CordGrad)"
+        stroke-width="1.4"
+      />
+      <path
+        d="M0 1 Q 180 12 360 2 T 720 2 T 1080 2 T 1440 2"
+        stroke="#F6DE93"
+        stroke-opacity="0.35"
+        stroke-width="0.8"
+      />
+
+      {%- comment -%} Hanging glowing bulbs & micro star pendants {%- endcomment -%}
+      {%- assign bulb_positions = "90,14,gold,1|180,6,blue,2|270,14,gold,3|360,6,green,1|450,14,blue,2|540,6,gold,3|630,14,gold,1|720,6,blue,2|810,14,gold,3|900,6,green,1|990,14,blue,2|1080,6,gold,3|1170,14,gold,1|1260,6,blue,2|1350,14,gold,3" | split: "|" -%}
+      {%- for item in bulb_positions -%}
+        {%- assign parts = item | split: "," -%}
+        {%- assign bx = parts[0] | plus: 0 -%}
+        {%- assign by = parts[1] | plus: 0 -%}
+        {%- assign bcolor = parts[2] -%}
+        {%- assign bgroup = parts[3] -%}
+        {%- assign wire_end = by | plus: 4 -%}
+        {%- assign bulb_cy = by | plus: 7 -%}
+        <g class="ny27-garland-bulb ny27-garland-bulb--{{ bgroup }}">
+          <line x1="{{ bx }}" y1="{{ by }}" x2="{{ bx }}" y2="{{ wire_end }}" stroke="#F3D47A" stroke-width="1" stroke-opacity="0.85"/>
+          {%- if bcolor == 'gold' -%}
+            <circle cx="{{ bx }}" cy="{{ bulb_cy }}" r="10.5" fill="url(#ny27GlowGold)"/>
+            <rect x="{{ bx | minus: 1.6 }}" y="{{ wire_end | minus: 0.5 }}" width="3.2" height="2.2" rx="0.6" fill="#C99B2E"/>
+            <ellipse cx="{{ bx }}" cy="{{ bulb_cy }}" rx="2.7" ry="3.4" fill="#FFF4C2" stroke="#F0BD3C" stroke-width="0.6"/>
+          {%- elsif bcolor == 'blue' -%}
+            <circle cx="{{ bx }}" cy="{{ bulb_cy }}" r="10" fill="url(#ny27GlowBlue)"/>
+            <rect x="{{ bx | minus: 1.6 }}" y="{{ wire_end | minus: 0.5 }}" width="3.2" height="2.2" rx="0.6" fill="#1D63D8"/>
+            <ellipse cx="{{ bx }}" cy="{{ bulb_cy }}" rx="2.5" ry="3.2" fill="#E0F2FE" stroke="#38BDF8" stroke-width="0.6"/>
+          {%- else -%}
+            <circle cx="{{ bx }}" cy="{{ bulb_cy }}" r="9.5" fill="url(#ny27GlowGreen)"/>
+            <rect x="{{ bx | minus: 1.6 }}" y="{{ wire_end | minus: 0.5 }}" width="3.2" height="2.2" rx="0.6" fill="#0A6830"/>
+            <ellipse cx="{{ bx }}" cy="{{ bulb_cy }}" rx="2.5" ry="3.2" fill="#DCFCE7" stroke="#22C55E" stroke-width="0.6"/>
+          {%- endif -%}
+        </g>
+      {%- endfor -%}
+
+      {%- comment -%} Hanging mini 4-point golden stars between bulbs {%- endcomment -%}
+      {%- assign star_xs = "135,315,495,675,855,1035,1215,1395" | split: "," -%}
+      {%- for sx_str in star_xs -%}
+        {%- assign sx = sx_str | plus: 0 -%}
+        <g class="ny27-garland-pendant ny27-garland-pendant--{% cycle '1', '2' %}">
+          <line x1="{{ sx }}" y1="8" x2="{{ sx }}" y2="17" stroke="#F6DE93" stroke-width="0.8" stroke-opacity="0.7"/>
+          <path
+            d="M{{ sx }} 14 L{{ sx | plus: 1.2 }} 17.5 L{{ sx | plus: 4.5 }} 18.7 L{{ sx | plus: 1.2 }} 19.9 L{{ sx }} 23.4 L{{ sx | minus: 1.2 }} 19.9 L{{ sx | minus: 4.5 }} 18.7 L{{ sx | minus: 1.2 }} 17.5 Z"
+            fill="#FFF3BF"
+            stroke="#D4AF37"
+            stroke-width="0.45"
+          />
+        </g>
+      {%- endfor -%}
+    </svg>
+
+    {%- comment -%} Mobile-proportioned glowing New Year fairy-light garland (no horizontal squishing) {%- endcomment -%}
+    <svg class="ny27-header-decor__garland ny27-header-decor__garland--mobile" viewBox="0 0 420 26" preserveAspectRatio="xMidYMin slice" fill="none">
+      <defs>
+        <linearGradient id="ny27CordGradM" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.5"/>
+          <stop offset="25%" stop-color="#F6DE93" stop-opacity="0.95"/>
+          <stop offset="50%" stop-color="#FFEBA8" stop-opacity="0.95"/>
+          <stop offset="75%" stop-color="#F6DE93" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.5"/>
+        </linearGradient>
+        <radialGradient id="ny27GlowGoldM" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF8D6" stop-opacity="1"/>
+          <stop offset="42%" stop-color="#F6CE5C" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#F6CE5C" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="ny27GlowBlueM" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E0F2FE" stop-opacity="1"/>
+          <stop offset="44%" stop-color="#38BDF8" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="ny27GlowGreenM" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#DCFCE7" stop-opacity="1"/>
+          <stop offset="44%" stop-color="#22C55E" stop-opacity="0.68"/>
+          <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <path
+        d="M0 2 Q 52.5 14 105 3 T 210 3 T 315 3 T 420 3"
+        stroke="url(#ny27CordGradM)"
+        stroke-width="1.25"
+      />
+
+      {%- assign m_bulbs = "52,10,gold,1|105,4,blue,2|157,10,gold,3|210,4,green,1|262,10,blue,2|315,4,gold,3|367,10,gold,1" | split: "|" -%}
+      {%- for item in m_bulbs -%}
+        {%- assign parts = item | split: "," -%}
+        {%- assign bx = parts[0] | plus: 0 -%}
+        {%- assign by = parts[1] | plus: 0 -%}
+        {%- assign bcolor = parts[2] -%}
+        {%- assign bgroup = parts[3] -%}
+        {%- assign wire_end = by | plus: 3 -%}
+        {%- assign bulb_cy = by | plus: 5.8 -%}
+        <g class="ny27-garland-bulb ny27-garland-bulb--{{ bgroup }}">
+          <line x1="{{ bx }}" y1="{{ by }}" x2="{{ bx }}" y2="{{ wire_end }}" stroke="#F3D47A" stroke-width="0.9" stroke-opacity="0.85"/>
+          {%- if bcolor == 'gold' -%}
+            <circle cx="{{ bx }}" cy="{{ bulb_cy }}" r="8.2" fill="url(#ny27GlowGoldM)"/>
+            <rect x="{{ bx | minus: 1.4 }}" y="{{ wire_end | minus: 0.4 }}" width="2.8" height="1.9" rx="0.5" fill="#C99B2E"/>
+            <ellipse cx="{{ bx }}" cy="{{ bulb_cy }}" rx="2.3" ry="2.9" fill="#FFF4C2" stroke="#F0BD3C" stroke-width="0.55"/>
+          {%- elsif bcolor == 'blue' -%}
+            <circle cx="{{ bx }}" cy="{{ bulb_cy }}" r="7.8" fill="url(#ny27GlowBlueM)"/>
+            <rect x="{{ bx | minus: 1.4 }}" y="{{ wire_end | minus: 0.4 }}" width="2.8" height="1.9" rx="0.5" fill="#1D63D8"/>
+            <ellipse cx="{{ bx }}" cy="{{ bulb_cy }}" rx="2.1" ry="2.7" fill="#E0F2FE" stroke="#38BDF8" stroke-width="0.55"/>
+          {%- else -%}
+            <circle cx="{{ bx }}" cy="{{ bulb_cy }}" r="7.6" fill="url(#ny27GlowGreenM)"/>
+            <rect x="{{ bx | minus: 1.4 }}" y="{{ wire_end | minus: 0.4 }}" width="2.8" height="1.9" rx="0.5" fill="#0A6830"/>
+            <ellipse cx="{{ bx }}" cy="{{ bulb_cy }}" rx="2.1" ry="2.7" fill="#DCFCE7" stroke="#22C55E" stroke-width="0.55"/>
+          {%- endif -%}
+        </g>
+      {%- endfor -%}
+
+      {%- assign m_stars = "78,183,288,393" | split: "," -%}
+      {%- for sx_str in m_stars -%}
+        {%- assign sx = sx_str | plus: 0 -%}
+        <g class="ny27-garland-pendant ny27-garland-pendant--{% cycle 'm1', 'm2' %}">
+          <line x1="{{ sx }}" y1="6" x2="{{ sx }}" y2="13" stroke="#F6DE93" stroke-width="0.7" stroke-opacity="0.7"/>
+          <path
+            d="M{{ sx }} 11 L{{ sx | plus: 1 }} 13.8 L{{ sx | plus: 3.6 }} 14.8 L{{ sx | plus: 1 }} 15.8 L{{ sx }} 18.6 L{{ sx | minus: 1 }} 15.8 L{{ sx | minus: 3.6 }} 14.8 L{{ sx | minus: 1 }} 13.8 Z"
+            fill="#FFF3BF"
+            stroke="#D4AF37"
+            stroke-width="0.4"
+          />
+        </g>
+      {%- endfor -%}
+    </svg>
+  </div>
+{%- endif -%}

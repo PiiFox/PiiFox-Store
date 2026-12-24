@@ -372,9 +372,38 @@
               <div class="swiper-container best-sellers-swiper">
                 <div class="swiper-wrapper">
                   {% for product in block.settings.collection.products limit: section.settings.products_limit %}
+                    {%- liquid
+                      assign ny27_disc_ui = false
+                      if settings.ny27_enable and settings.ny27_enable_discount_ui
+                        assign ny27_disc_ui = true
+                      endif
+                      assign bs_variant = product.selected_or_first_available_variant
+                      assign bs_price = bs_variant.price | default: product.price
+                      assign bs_compare = bs_variant.compare_at_price | default: product.compare_at_price
+                      assign bs_on_sale = false
+                      assign bs_pct = 0
+                      if bs_compare > bs_price and bs_price > 0
+                        assign bs_on_sale = true
+                        assign bs_pct = bs_compare | minus: bs_price | times: 100.0 | divided_by: bs_compare | round: 1 | ceil
+                      endif
+                    -%}
                     <div class="swiper-slide best-sellers-slide">
-                      <a href="{{ product.url }}" class="best-seller-card">
+                      <a href="{{ product.url }}" class="best-seller-card{% if settings.ny27_enable %} ny27-bs-framed{% endif %}{% if ny27_disc_ui and bs_on_sale %} ny27-sale-card{% endif %}">
+                        {%- if settings.ny27_enable -%}
+                          {%- render 'ny27-bs-card-frame' -%}
+                        {%- endif -%}
                         <div class="best-seller-card-image-wrap">
+                          {%- if ny27_disc_ui and bs_on_sale -%}
+                            <div class="ny27-bs-badge" aria-label="Save {{ bs_pct }}%">
+                              <span class="ny27-bs-badge__label">
+                                <svg class="ny27-bs-badge__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                  <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6L12 1.5Z"/>
+                                </svg>
+                                <span>{{ settings.ny27_discount_badge_label | default: 'Year-End Sale' | strip }}</span>
+                              </span>
+                              <span class="ny27-bs-badge__pct">-{{ bs_pct }}%</span>
+                            </div>
+                          {%- endif -%}
                           {% if product.featured_image %}
                             <img
                               src="{{ product.featured_image | image_url: width: 600 }}"
@@ -391,6 +420,16 @@
                         <div class="best-seller-card-title custom-txt-semibold">
                           {{ product.title }}
                         </div>
+                        {%- if ny27_disc_ui -%}
+                          <div class="ny27-bs-price-row{% if bs_on_sale %} ny27-bs-price-row--sale{% endif %}">
+                            {%- if bs_on_sale -%}
+                              <span class="ny27-bs-price-sale">{{ bs_price | money }}</span>
+                              <span class="ny27-bs-price-compare">{{ bs_compare | money }}</span>
+                            {%- else -%}
+                              <span class="ny27-bs-price-regular">{{ bs_price | money }}</span>
+                            {%- endif -%}
+                          </div>
+                        {%- endif -%}
                         <div class="best-seller-card-btn-wrap">
                           <span class="best-seller-card-btn">
                             {{ section.settings.btn_text | default: 'Learn More' }}
@@ -429,9 +468,38 @@
             <div class="swiper-wrapper">
               {% if current_collection and current_collection.products.size > 0 %}
                 {% for product in current_collection.products limit: products_limit %}
+                  {%- liquid
+                    assign ny27_disc_ui = false
+                    if settings.ny27_enable and settings.ny27_enable_discount_ui
+                      assign ny27_disc_ui = true
+                    endif
+                    assign bs_variant = product.selected_or_first_available_variant
+                    assign bs_price = bs_variant.price | default: product.price
+                    assign bs_compare = bs_variant.compare_at_price | default: product.compare_at_price
+                    assign bs_on_sale = false
+                    assign bs_pct = 0
+                    if bs_compare > bs_price and bs_price > 0
+                      assign bs_on_sale = true
+                      assign bs_pct = bs_compare | minus: bs_price | times: 100.0 | divided_by: bs_compare | round: 1 | ceil
+                    endif
+                  -%}
                   <div class="swiper-slide best-sellers-slide">
-                    <a href="{{ product.url }}" class="best-seller-card">
+                    <a href="{{ product.url }}" class="best-seller-card{% if settings.ny27_enable %} ny27-bs-framed{% endif %}{% if ny27_disc_ui and bs_on_sale %} ny27-sale-card{% endif %}">
+                      {%- if settings.ny27_enable -%}
+                        {%- render 'ny27-bs-card-frame' -%}
+                      {%- endif -%}
                       <div class="best-seller-card-image-wrap">
+                        {%- if ny27_disc_ui and bs_on_sale -%}
+                          <div class="ny27-bs-badge" aria-label="Save {{ bs_pct }}%">
+                            <span class="ny27-bs-badge__label">
+                              <svg class="ny27-bs-badge__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6L12 1.5Z"/>
+                              </svg>
+                              <span>{{ settings.ny27_discount_badge_label | default: 'Year-End Sale' | strip }}</span>
+                            </span>
+                            <span class="ny27-bs-badge__pct">-{{ bs_pct }}%</span>
+                          </div>
+                        {%- endif -%}
                         {% if product.featured_image %}
                           <img
                             src="{{ product.featured_image | image_url: width: 600 }}"
@@ -448,6 +516,16 @@
                       <div class="best-seller-card-title custom-txt-semibold">
                         {{ product.title }}
                       </div>
+                      {%- if ny27_disc_ui -%}
+                        <div class="ny27-bs-price-row{% if bs_on_sale %} ny27-bs-price-row--sale{% endif %}">
+                          {%- if bs_on_sale -%}
+                            <span class="ny27-bs-price-sale">{{ bs_price | money }}</span>
+                            <span class="ny27-bs-price-compare">{{ bs_compare | money }}</span>
+                          {%- else -%}
+                            <span class="ny27-bs-price-regular">{{ bs_price | money }}</span>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
                       <div class="best-seller-card-btn-wrap">
                         <span class="best-seller-card-btn">
                           {{ section.settings.btn_text | default: 'Learn More' }}

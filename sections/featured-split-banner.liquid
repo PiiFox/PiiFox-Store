@@ -409,8 +409,53 @@
   data-section-type="featured-split-banner"
 >
   <div class="page-width">
-    <div class="fsb-card">
+    <div class="fsb-card{% if settings.ny27_enable %} ny27-fsb-card{% endif %}">
+      {%- if settings.ny27_enable and settings.ny27_enable_hero_sparkles -%}
+        {%- render 'ny27-fsb-snow', section_id: section.id -%}
+      {%- endif -%}
       <div class="fsb-text-col">
+        {%- if settings.ny27_enable -%}
+          <div class="ny27-fsb-bg-decor" aria-hidden="true">
+            <svg class="ny27-fsb-firework" viewBox="0 0 120 120" fill="none">
+              <g stroke="url(#ny27FsbFwGrad)" stroke-width="1.3" stroke-linecap="round">
+                <line x1="60" y1="8" x2="60" y2="28"/>
+                <line x1="60" y1="92" x2="60" y2="112"/>
+                <line x1="8" y1="60" x2="28" y2="60"/>
+                <line x1="92" y1="60" x2="112" y2="60"/>
+                <line x1="23" y1="23" x2="37" y2="37"/>
+                <line x1="83" y1="83" x2="97" y2="97"/>
+                <line x1="97" y1="23" x2="83" y2="37"/>
+                <line x1="37" y1="83" x2="23" y2="97"/>
+              </g>
+              <g stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round">
+                <line x1="40" y1="14" x2="46" y2="28"/>
+                <line x1="80" y1="14" x2="74" y2="28"/>
+                <line x1="106" y1="40" x2="92" y2="46"/>
+                <line x1="106" y1="80" x2="92" y2="74"/>
+                <line x1="80" y1="106" x2="74" y2="92"/>
+                <line x1="40" y1="106" x2="46" y2="92"/>
+                <line x1="14" y1="80" x2="28" y2="74"/>
+                <line x1="14" y1="40" x2="28" y2="46"/>
+              </g>
+              <circle cx="60" cy="60" r="3.5" fill="#F3DFAB" fill-opacity="0.75"/>
+              <defs>
+                <linearGradient id="ny27FsbFwGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFF5CC"/>
+                  <stop offset="100%" stop-color="#D4AF37"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="ny27-fsb-watermark">2027</span>
+          </div>
+
+          <div class="ny27-fsb-eyebrow">
+            <svg class="ny27-fsb-eyebrow__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6L12 1.5Z"/>
+            </svg>
+            <span>Year-End Sale</span>
+          </div>
+        {%- endif -%}
+
         {%- if section.settings.title != blank -%}
           <h2 class="fsb-title">{{ section.settings.title | escape }}</h2>
         {%- endif -%}
@@ -440,6 +485,19 @@
       </div>
 
       <div class="fsb-media-col">
+        {%- if settings.ny27_enable -%}
+          <div class="ny27-fsb-media-stars" aria-hidden="true">
+            <svg class="ny27-fsb-mstar ny27-fsb-mstar--1" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6L12 1.5Z"/>
+            </svg>
+            <svg class="ny27-fsb-mstar ny27-fsb-mstar--2" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6L12 1.5Z"/>
+            </svg>
+            <svg class="ny27-fsb-mstar ny27-fsb-mstar--3" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6L12 1.5Z"/>
+            </svg>
+          </div>
+        {%- endif -%}
         {%- if desktop_img != blank -%}
           <picture class="fsb-media-picture">
             {%- if mobile_img != blank and mobile_img != desktop_img -%}

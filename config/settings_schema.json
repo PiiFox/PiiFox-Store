@@ -1153,5 +1153,208 @@
         "label": "t:settings_schema.extras.settings.disable_animations.label"
       }
     ]
+  },
+  {
+    "name": "New Year 2027 Campaign",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Campaign Master Control"
+      },
+      {
+        "type": "checkbox",
+        "id": "ny27_enable",
+        "label": "Enable New Year 2027 Atmosphere",
+        "default": true,
+        "info": "Master switch for all 2026 -> 2027 New Year visual elements. Uncheck to restore the default store instantly."
+      },
+      {
+        "type": "color",
+        "id": "ny27_gold_color",
+        "label": "Champagne Gold Accent",
+        "default": "#D4AF37"
+      },
+      {
+        "type": "header",
+        "content": "1. Top New Year Announcement Bar (No Countdown)"
+      },
+      {
+        "type": "checkbox",
+        "id": "ny27_show_top_bar",
+        "label": "Show Top New Year Bar",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "ny27_topbar_theme",
+        "label": "Top Bar Color Style",
+        "default": "starry_blue_gold",
+        "options": [
+          {
+            "value": "starry_blue_gold",
+            "label": "Starry New Year Blue & Gold (Recommended)"
+          },
+          {
+            "value": "emerald_gold",
+            "label": "Vibrant Emerald & Champagne Gold (Brand Green)"
+          },
+          {
+            "value": "champagne_gold",
+            "label": "Bright Champagne Gold (Luminous Metallic)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "ny27_topbar_badge",
+        "label": "Top Bar Pill Badge",
+        "default": "YEAR END SALE"
+      },
+      {
+        "type": "text",
+        "id": "ny27_topbar_text",
+        "label": "Top Bar Message",
+        "default": "Limited-Time Sitewide Savings · Dec 25 – Jan 10"
+      },
+      {
+        "type": "text",
+        "id": "ny27_topbar_link_text",
+        "label": "Link Label (Optional)",
+        "default": "Explore Now"
+      },
+      {
+        "type": "url",
+        "id": "ny27_topbar_link_url",
+        "label": "Link URL (Optional)"
+      },
+      {
+        "type": "header",
+        "content": "2. Navbar New Year Elements"
+      },
+      {
+        "type": "checkbox",
+        "id": "ny27_logo_badge",
+        "label": "Show Festive Gift Box '2027' Badge Next to Logo",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "ny27_logo_badge_text",
+        "label": "Logo Badge Text",
+        "default": "2027"
+      },
+      {
+        "type": "checkbox",
+        "id": "ny27_nav_accent_line",
+        "label": "Show Glowing Hanging Lights in Navbar",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "3. Hero Banner Champagne Gold Sparkles"
+      },
+      {
+        "type": "checkbox",
+        "id": "ny27_enable_hero_sparkles",
+        "label": "Enable Champagne Gold Stardust on Hero Banner",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "ny27_sparkle_intensity",
+        "label": "Sparkle Density",
+        "default": "balanced",
+        "options": [
+          {
+            "value": "subtle",
+            "label": "Subtle (Minimalist)"
+          },
+          {
+            "value": "balanced",
+            "label": "Balanced (Recommended)"
+          },
+          {
+            "value": "festive",
+            "label": "Festive (Richer Glow)"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "4. New Year Mouse Cursor Effect (Desktop)"
+      },
+      {
+        "type": "checkbox",
+        "id": "ny27_enable_cursor_effect",
+        "label": "Enable Custom New Year Cursor (Desktop Only)",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "ny27_cursor_theme",
+        "label": "Custom Cursor Color Style",
+        "default": "blue_gold",
+        "options": [
+          {
+            "value": "blue_gold",
+            "label": "Starry Blue & Champagne Gold (Recommended)"
+          },
+          {
+            "value": "gold_emerald",
+            "label": "Champagne Gold & Emerald (PiiFox Theme Style)"
+          },
+          {
+            "value": "crimson_gold",
+            "label": "Festive Red & Champagne Gold (Holiday Style)"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "ny27_cursor_fireworks_enable",
+        "label": "Show Mini Fireworks Burst on Click",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "5. New Year Discount Styling (Best Sellers & Product Page)"
+      },
+      {
+        "type": "checkbox",
+        "id": "ny27_enable_discount_ui",
+        "label": "Enable New Year Discount Styles (Auto-detects Compare-at Price)",
+        "default": true,
+        "info": "Automatically styles products whose Compare-at price is higher than Price on Homepage Best Sellers and Product Pages."
+      },
+      {
+        "type": "checkbox",
+        "id": "ny27_discount_preview_mode",
+        "label": "Force Preview Discount UI on All Products (Visual Demo)",
+        "default": false,
+        "info": "Disabled in live pricing mode. Discount badges and prices now strictly follow Shopify Price and Compare-at price."
+      },
+      {
+        "type": "range",
+        "id": "ny27_discount_preview_pct",
+        "label": "Preview Simulated Discount (%)",
+        "min": 5,
+        "max": 50,
+        "step": 5,
+        "unit": "%",
+        "default": 15
+      },
+      {
+        "type": "text",
+        "id": "ny27_discount_badge_label",
+        "label": "Best Sellers Badge Label",
+        "default": "Year-End Sale"
+      },
+      {
+        "type": "text",
+        "id": "ny27_pdp_deal_title",
+        "label": "Product Page Deal Header",
+        "default": "Year-End Sale · Dec 25 – Jan 10"
+      }
+    ]
   }
 ]

@@ -33,6 +33,20 @@
     assign on_sale = true
   endif
 
+  assign ny27_card_ui = false
+  if settings.ny27_enable and settings.ny27_enable_discount_ui
+    assign ny27_card_ui = true
+  endif
+  assign ny27_card_variant = product.selected_or_first_available_variant
+  assign ny27_card_price = ny27_card_variant.price | default: product.price
+  assign ny27_card_compare = ny27_card_variant.compare_at_price | default: product.compare_at_price
+  assign ny27_card_on_sale = false
+  assign ny27_card_pct = 0
+  if ny27_card_compare > ny27_card_price and ny27_card_price > 0
+    assign ny27_card_on_sale = true
+    assign ny27_card_pct = ny27_card_compare | minus: ny27_card_price | times: 100.0 | divided_by: ny27_card_compare | round: 1 | ceil
+  endif
+
   assign product_tags = product.tags | join: ','
   assign has_custom_label = false
   assign has_new_label = false
@@ -60,7 +74,26 @@
   data-PRICE="{{ product.price | money_without_currency }}"
   data-CUSTOM-FILTERS="{{ product.metafields.custom.filters | metafield_text }}"
 >
-  <div class="grid-product__content">
+  <div class="grid-product__content{% if settings.ny27_enable %} ny27-grid-framed{% endif %}{% if ny27_card_ui and ny27_card_on_sale and product.available %} ny27-grid-sale-card{% endif %}">
+    {%- if settings.ny27_enable -%}
+      {%- render 'ny27-bs-card-frame', firework_pos: 'card' -%}
+    {%- endif -%}
+    {%- if ny27_card_ui and ny27_card_on_sale and product.available -%}
+      <div class="ny27-card-tr-group">
+        <svg class="ny27-card-tr-firework ny27-bs-corner__firework" viewBox="0 0 1088 1024" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false">
+          <use href="#ny27-firework-icon" xlink:href="#ny27-firework-icon"/>
+        </svg>
+        <div class="ny27-bs-badge ny27-bs-badge--in-group" aria-label="Save {{ ny27_card_pct }}%">
+          <span class="ny27-bs-badge__label">
+            <svg class="ny27-bs-badge__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6L12 1.5Z"/>
+            </svg>
+            <span>{{ settings.ny27_discount_badge_label | default: 'Year-End Sale' | strip }}</span>
+          </span>
+          <span class="ny27-bs-badge__pct">-{{ ny27_card_pct }}%</span>
+        </div>
+      </div>
+    {%- endif -%}
     {%- if product.available != true -%}
       <div class="grid-product__tag grid-product__tag--sold-out">
         {{ 'products.product.sold_out' | t }}
@@ -346,8 +379,17 @@
         <div class="grid-product__vendor">{{ product.vendor }}</div>
       {%- endif -%}
 
-      <div class="grid-product__price{% if on_sale %} on-sale{% endif %}">
-        {%- if on_sale -%}
+      <div class="grid-product__price{% if ny27_card_ui and ny27_card_on_sale %} on-sale ny27-grid-price-sale{% elsif on_sale %} on-sale{% endif %}">
+        {%- if ny27_card_ui and ny27_card_on_sale -%}
+          <span class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
+          <span class="grid-product__price--sale ny27-card-price-sale">
+            {{ ny27_card_price | money }}
+          </span>
+          <span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
+          <span class="grid-product__price--original ny27-card-price-compare">
+            {{ ny27_card_compare | money }}
+          </span>
+        {%- elsif on_sale -%}
           <span class="visually-hidden">{{ 'products.general.sale_price' | t }}</span>
           <span class="grid-product__price--sale">
             {%- if product.price_varies -%}
@@ -357,6 +399,8 @@
               {{ product.price | money }}
             {%- endif -%}
           </span>
+          <span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
+          <span class="grid-product__price--original">{{ product.compare_at_price | money }}</span>
         {%- else -%}
           {%- if product.price_varies -%}
             {%- assign price = product.price_min | money -%}
@@ -365,13 +409,8 @@
             {{ product.price | money }}
           {%- endif -%}
         {%- endif -%}
-
-        {%- if on_sale -%}
-          <span class="visually-hidden">{{ 'products.general.regular_price' | t }}</span>
-          <span class="grid-product__price--original">{{ product.compare_at_price | money }}</span>
-        {%- endif -%}
         
-        {%- if on_sale -%}
+        {%- if on_sale and ny27_card_ui == false -%}
           {%- if settings.product_save_amount -%}
             {%- if settings.product_save_type == 'dollar' -%}
               {%- capture saved_amount -%}{{ product.compare_at_price | minus: product.price | money }}{%- endcapture -%}
