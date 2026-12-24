@@ -260,49 +260,55 @@
                 right: 2.5% !important;
                 top: 44%;
                 transform: translateY(-50%);
-                width: 20.5% !important;
-                max-width: 320px;
-                min-width: 190px;
+                width: 24% !important;
+                max-width: 440px;
+                min-width: 200px;
                 padding: 0 !important;
                 text-align: left;
               }
-              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title {
-                line-height: 1.25;
-                margin-bottom: 0.5rem;
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title,
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title h2 {
+                font-size: 3.15rem !important;
+                line-height: 1.18 !important;
+                margin: 0 0 0.75rem 0 !important;
               }
               .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe,
               .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe h3 {
-                font-size: 0.9rem !important;
-                line-height: 1.5 !important;
+                font-size: 1.4rem !important;
+                line-height: 1.48 !important;
               }
             }
             @media screen and (min-width: 769px) and (max-width: 1200px) {
               .swiper-{{ section.id }} .slide-{{ block.id }}.h-align-left .slide-content {
                 right: 2% !important;
-                width: 22% !important;
+                width: 23.5% !important;
+              }
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title,
+              .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title h2 {
+                font-size: 2.05rem !important;
               }
               .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe,
               .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe h3 {
-                font-size: 0.82rem !important;
+                font-size: 1.02rem !important;
               }
             }
             @media screen and (min-width: 769px) and (max-width: 995px) {
               .swiper-{{ section.id }} .slide-{{ block.id }}.h-align-left .slide-content {
                 right: 2% !important;
                 top: 46%;
-                width: 22.5% !important;
+                width: 23.5% !important;
                 min-width: 0 !important;
               }
               .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title,
               .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-title h2 {
-                font-size: clamp(1rem, 2vw, 1.25rem) !important;
+                font-size: clamp(1.2rem, 2.3vw, 1.55rem) !important;
                 line-height: 1.2 !important;
-                margin-bottom: 0.28rem !important;
+                margin: 0 0 0.35rem 0 !important;
               }
               .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe,
               .swiper-{{ section.id }} .slide-{{ block.id }} .slide-content .item-describe h3 {
-                font-size: clamp(0.68rem, 1.15vw, 0.78rem) !important;
-                line-height: 1.38 !important;
+                font-size: clamp(0.78rem, 1.3vw, 0.92rem) !important;
+                line-height: 1.4 !important;
               }
             }
             @media screen and (max-width: 768px) {
