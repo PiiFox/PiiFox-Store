@@ -395,6 +395,18 @@
       padding: 5px 12px !important;
     }
   }
+  {%- unless collection.handle == 'keycaps-new' or template.suffix == 'keycaps-new' -%}
+  #keycaps-custom-section-{{ section.id }} .pagination {
+    margin-top: -18px !important;
+    padding: 0 0 40px !important;
+  }
+  @media only screen and (max-width: 768px) {
+    #keycaps-custom-section-{{ section.id }} .pagination {
+      margin-top: 0 !important;
+      padding: 10px 0 32px !important;
+    }
+  }
+  {%- endunless -%}
 {%- endstyle -%}
 
 {% schema %}

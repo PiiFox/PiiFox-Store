@@ -10355,3 +10355,16 @@ body.keycap-overview-modal-open {
     background: rgba(229, 231, 235, 0.35);
   }
 }
+
+/* Collection pagination spacing: move pagination buttons closer to product grid (excluding collections/keycaps-new) */
+.collection-content .pagination {
+  margin-top: -18px !important;
+  padding: 0 0 40px !important;
+}
+
+@media only screen and (max-width: 768px) {
+  .collection-content .pagination {
+    margin-top: 0 !important;
+    padding: 10px 0 32px !important;
+  }
+}
