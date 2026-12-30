@@ -25,12 +25,32 @@
         <div class="grid__item medium-up--four-fifths grid__item--content">
           {%- render 'breadcrumbs' -%}
           {%- liquid
+            assign promo_card_count = 0
+            assign seen_promo_positions = ','
             for block in section.blocks
-              case block.type
-              when 'product_grid'
-                assign paginate_by = block.settings.per_row | times: block.settings.rows_per_page
-              endcase
+              if block.type == 'promo_card' or block.type == 'image_card'
+                assign block_pos = block.settings.position | plus: 0
+                if block_pos >= 1
+                  assign pos_token = ',' | append: block_pos | append: ','
+                  unless seen_promo_positions contains pos_token
+                    assign seen_promo_positions = seen_promo_positions | append: block_pos | append: ','
+                    assign promo_card_count = promo_card_count | plus: 1
+                  endunless
+                endif
+              endif
             endfor
+            assign paginate_by = 48 | minus: promo_card_count
+            if paginate_by < 1
+              assign paginate_by = 1
+            endif
+            if collection.handle == 'keycaps-new' or template.suffix == 'keycaps-new'
+              for block in section.blocks
+                case block.type
+                when 'product_grid'
+                  assign paginate_by = block.settings.per_row | times: block.settings.rows_per_page
+                endcase
+              endfor
+            endif
           -%}
           {%- paginate collection.products by paginate_by -%}
           {%- for block in section.blocks -%}
@@ -683,7 +703,7 @@
           "type": "range",
           "id": "rows_per_page",
           "label": "t:sections.main-collection.blocks.products.settings.rows_per_page.label",
-          "default": 7,
+          "default": 12,
           "min": 3,
           "max": 20,
           "step": 1

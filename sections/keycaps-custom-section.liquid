@@ -12,19 +12,33 @@
     {%- liquid
       assign per_row = section.settings.per_row | default: 4
       assign enable_pin_sort_top = false
-      if collection.handle == 'keycaps-new' or template.suffix == 'keycaps-new'
-        assign enable_pin_sort_top = true
-      endif
       assign has_promo_blocks = false
+      assign promo_card_count = 0
+      assign seen_promo_positions = ','
       for block in section.blocks
         if block.type == 'promo_card' or block.type == 'image_card'
           assign has_promo_blocks = true
-          break
+          assign block_pos = block.settings.position | plus: 0
+          if block_pos >= 1
+            assign pos_token = ',' | append: block_pos | append: ','
+            unless seen_promo_positions contains pos_token
+              assign seen_promo_positions = seen_promo_positions | append: block_pos | append: ','
+              assign promo_card_count = promo_card_count | plus: 1
+            endunless
+          endif
         endif
       endfor
+      assign paginate_by = 48 | minus: promo_card_count
+      if paginate_by < 1
+        assign paginate_by = 1
+      endif
+      if collection.handle == 'keycaps-new' or template.suffix == 'keycaps-new'
+        assign enable_pin_sort_top = true
+        assign paginate_by = 250
+      endif
     -%}
 
-    {%- paginate collection.products by 250 -%}
+    {%- paginate collection.products by paginate_by -%}
       {%- assign slot = 1 -%}
       <div
         class="grid grid--uniform keycaps-collection-grid"
