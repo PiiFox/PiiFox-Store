@@ -76,6 +76,18 @@
             "open_in_new_tab": false
           }
         },
+        "card_8rLwwe": {
+          "type": "card",
+          "settings": {
+            "title": "Explore Fantasy & Magic Keycaps",
+            "subtitle": "Full Catalog",
+            "price": "",
+            "product": "",
+            "collection": "fantasy-magic-theme-keycaps",
+            "custom_url": "",
+            "open_in_new_tab": false
+          }
+        },
         "card_dashboard": {
           "type": "card",
           "settings": {
@@ -88,13 +100,13 @@
             "open_in_new_tab": false
           }
         },
-        "card_def68": {
+        "card_luna75": {
           "type": "card",
           "settings": {
-            "title": "Last Shooting PBT Cherry Profile Keycap Set",
-            "subtitle": "Japanese Mecha",
+            "title": "Zeus PBT + PC Cherry Profile Keycap Set",
+            "subtitle": "Greek Mythology",
             "price": "",
-            "product": "last-shooting-cherry-profile-keycap-set",
+            "product": "zeus-cherry-profile-keycap-set",
             "collection": "",
             "custom_url": "",
             "open_in_new_tab": false
@@ -112,13 +124,13 @@
             "open_in_new_tab": false
           }
         },
-        "card_luna75": {
+        "card_def68": {
           "type": "card",
           "settings": {
-            "title": "Zeus PBT + PC Cherry Profile Keycap Set",
-            "subtitle": "Greek Mythology",
+            "title": "Last Shooting PBT Cherry Profile Keycap Set",
+            "subtitle": "Japanese Mecha",
             "price": "",
-            "product": "zeus-cherry-profile-keycap-set",
+            "product": "last-shooting-cherry-profile-keycap-set",
             "collection": "",
             "custom_url": "",
             "open_in_new_tab": false
@@ -127,10 +139,11 @@
       },
       "block_order": [
         "card_herbary",
+        "card_8rLwwe",
         "card_dashboard",
-        "card_def68",
+        "card_luna75",
         "card_all_keycaps",
-        "card_luna75"
+        "card_def68"
       ],
       "settings": {
         "title": "Handpicked for You",
@@ -138,7 +151,7 @@
         "title_size": 32,
         "subtitle": "",
         "price_color": "#0a6830",
-        "row_position": 3,
+        "row_position": 5,
         "show_border_top": false,
         "border_color": "#ebebeb",
         "show_navigation": true,
