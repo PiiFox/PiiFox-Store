@@ -67,10 +67,10 @@
         "card_herbary": {
           "type": "card",
           "settings": {
-            "title": "Herbary Cherry Profile Keycaps",
-            "subtitle": "Keycaps",
-            "price": "$45.00",
-            "product": "herbary-cherry-profile-keycap-set",
+            "title": "MAGICAT Metallic PBT Cherry Profile Keycap Set",
+            "subtitle": "Magical Fantasy",
+            "price": "",
+            "product": "magicat-cherry-profile-keycap-set",
             "collection": "",
             "custom_url": "",
             "open_in_new_tab": false
@@ -79,10 +79,10 @@
         "card_dashboard": {
           "type": "card",
           "settings": {
-            "title": "Dashboard Blue Cherry Profile Keycaps",
-            "subtitle": "Keycaps",
-            "price": "$45.00",
-            "product": "dashboard-blue-cherry-profile-keycap-set",
+            "title": "Garden Street Village PBT Cherry Profile Keycap Set",
+            "subtitle": "Cozy Cottagecore",
+            "price": "",
+            "product": "garden-street-village-cherry-profile-keycap-set",
             "collection": "",
             "custom_url": "",
             "open_in_new_tab": false
@@ -91,22 +91,10 @@
         "card_def68": {
           "type": "card",
           "settings": {
-            "title": "Defender 68 HE Magnetic Keyboard",
-            "subtitle": "Magnetic Keyboard",
-            "price": "$129.00",
-            "product": "forx-defender68-he-magnetic-keyboard",
-            "collection": "",
-            "custom_url": "",
-            "open_in_new_tab": false
-          }
-        },
-        "card_luna75": {
-          "type": "card",
-          "settings": {
-            "title": "Muse 75 Pro Mechanical Keyboard",
-            "subtitle": "Mechanical Keyboard",
-            "price": "$109.00",
-            "product": "luna-muse75-pro-mechanical-keyboard",
+            "title": "Last Shooting PBT Cherry Profile Keycap Set",
+            "subtitle": "Japanese Mecha",
+            "price": "",
+            "product": "last-shooting-cherry-profile-keycap-set",
             "collection": "",
             "custom_url": "",
             "open_in_new_tab": false
@@ -115,11 +103,23 @@
         "card_all_keycaps": {
           "type": "card",
           "settings": {
-            "title": "Explore All Keycaps Collection",
+            "title": "Explore Art & Culture Keycaps",
             "subtitle": "Full Catalog",
             "price": "",
             "product": "",
-            "collection": "keycaps",
+            "collection": "art-culture-theme-keycaps",
+            "custom_url": "",
+            "open_in_new_tab": false
+          }
+        },
+        "card_luna75": {
+          "type": "card",
+          "settings": {
+            "title": "Zeus PBT + PC Cherry Profile Keycap Set",
+            "subtitle": "Greek Mythology",
+            "price": "",
+            "product": "zeus-cherry-profile-keycap-set",
+            "collection": "",
             "custom_url": "",
             "open_in_new_tab": false
           }
@@ -129,10 +129,9 @@
         "card_herbary",
         "card_dashboard",
         "card_def68",
-        "card_luna75",
-        "card_all_keycaps"
+        "card_all_keycaps",
+        "card_luna75"
       ],
-      "disabled": true,
       "settings": {
         "title": "Handpicked for You",
         "title_color": "#0a6830",
